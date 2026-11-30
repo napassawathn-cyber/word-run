@@ -1,0 +1,1182 @@
+/* รอบวันนี้ — v1 PWA. Progress stays on the device. */
+(() => {
+  "use strict";
+
+  const FORM_ACTION =
+    "https://docs.google.com/forms/d/e/1FAIpQLSewhNJsPBm2w9rUOpm9_6lk0uHqH5n41SUjUawfRagdj8g50Q/formResponse";
+  const FORM_TOPIC = "entry.1661361388";
+  const FORM_MSG = "entry.282695277";
+  const DB_NAME = "word-run";
+  const DB_VER = 1;
+  const CAT_ORDER = ["formal", "bio", "food"];
+  const CAT_TH = { formal: "คำทางการ", bio: "ชีวะ", food: "อาหาร" };
+  const DAY = 24 * 60 * 60 * 1000;
+
+  const $app = () => document.getElementById("app");
+
+  const state = {
+    words: [],
+    byId: new Map(),
+    progress: new Map(),
+    run: null,
+    screen: "boot",
+    outbox: [],
+    revealThai: false,
+    revealHint: false,
+    draftSentence: "",
+    game: null,
+  };
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+  }
+  function escapeRe(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  function todayKey(d = new Date()) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function uid() {
+    return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+  function norm(s) {
+    return String(s ?? "")
+      .trim()
+      .toLowerCase()
+      .replace(/[’']/g, "'")
+      .replace(/[.,;:!?()]/g, "")
+      .replace(/[-–—]/g, " ")
+      .replace(/\s+/g, " ");
+  }
+  function toUS(s) {
+    return s
+      .replace(/isations\b/g, "izations")
+      .replace(/isation\b/g, "ization")
+      .replace(/ising\b/g, "izing")
+      .replace(/ised\b/g, "ized")
+      .replace(/ises\b/g, "izes")
+      .replace(/ise\b/g, "ize")
+      .replace(/\btitre\b/g, "titer")
+      .replace(/\bhaem/g, "hem")
+      .replace(/\bleucocyte/g, "leukocyte")
+      .replace(/\bleucocytes/g, "leukocytes")
+      .replace(/\bglycaemic\b/g, "glycemic")
+      .replace(/\bcolour\b/g, "color")
+      .replace(/\bcolours\b/g, "colors");
+  }
+  function answersMatch(input, expected) {
+    const a = norm(input);
+    const b = norm(expected);
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (toUS(a) === toUS(b)) return true;
+    return false;
+  }
+  function preferredSpellingNote(input, expected) {
+    if (answersMatch(input, expected) && norm(input) !== norm(expected) && toUS(norm(input)) === toUS(norm(expected))) {
+      return `ในแอปนี้สะกดแบบออสเตรเลียว่า ${expected}`;
+    }
+    return "";
+  }
+  function speakerSvg() {
+    return `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="5" width="4" height="6" rx="1"/><path d="M5 6.2 9.5 3.5v9L5 9.8z"/><path d="M11 5.2a3.2 3.2 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+  }
+
+  /* ---------- TTS ---------- */
+  function loadVoices() {
+    return (typeof speechSynthesis !== "undefined" && speechSynthesis.getVoices()) || [];
+  }
+  if (typeof speechSynthesis !== "undefined") {
+    speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    loadVoices();
+  }
+  function pickVoice() {
+    const list = loadVoices();
+    return (
+      list.find((v) => /en-AU/i.test(v.lang)) ||
+      list.find((v) => /en-GB/i.test(v.lang)) ||
+      list.find((v) => /^en/i.test(v.lang)) ||
+      null
+    );
+  }
+  function speak(text, rate = 0.92) {
+    if (typeof speechSynthesis === "undefined" || !text) return Promise.resolve();
+    return new Promise((resolve) => {
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = pickVoice();
+      if (voice) u.voice = voice;
+      u.lang = voice?.lang || "en-AU";
+      u.rate = rate;
+      u.onend = () => resolve();
+      u.onerror = () => resolve();
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+  }
+
+  /* ---------- IndexedDB ---------- */
+  let dbp;
+  function openDb() {
+    if (dbp) return dbp;
+    dbp = new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains("progress")) db.createObjectStore("progress", { keyPath: "id" });
+        if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "key" });
+        if (!db.objectStoreNames.contains("outbox")) db.createObjectStore("outbox", { keyPath: "id" });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return dbp;
+  }
+  function txDone(tx) {
+    return new Promise((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+  async function loadProgress() {
+    const db = await openDb();
+    const tx = db.transaction("progress", "readonly");
+    const req = tx.objectStore("progress").getAll();
+    const rows = await new Promise((res, rej) => {
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => rej(req.error);
+    });
+    await txDone(tx);
+    const map = new Map();
+    for (const row of rows) map.set(row.id, row);
+    state.progress = map;
+  }
+  async function saveProgress(row) {
+    const db = await openDb();
+    const tx = db.transaction("progress", "readwrite");
+    tx.objectStore("progress").put(row);
+    await txDone(tx);
+    state.progress.set(row.id, row);
+  }
+  async function saveAllProgress(rows) {
+    const db = await openDb();
+    const tx = db.transaction("progress", "readwrite");
+    const store = tx.objectStore("progress");
+    for (const row of rows) store.put(row);
+    await txDone(tx);
+    for (const row of rows) state.progress.set(row.id, row);
+  }
+  async function loadOutbox() {
+    const db = await openDb();
+    const tx = db.transaction("outbox", "readonly");
+    const req = tx.objectStore("outbox").getAll();
+    state.outbox = await new Promise((res, rej) => {
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => rej(req.error);
+    });
+    await txDone(tx);
+  }
+  async function addOutbox(item) {
+    const db = await openDb();
+    const tx = db.transaction("outbox", "readwrite");
+    tx.objectStore("outbox").put(item);
+    await txDone(tx);
+    state.outbox.push(item);
+  }
+  async function removeOutbox(id) {
+    const db = await openDb();
+    const tx = db.transaction("outbox", "readwrite");
+    tx.objectStore("outbox").delete(id);
+    await txDone(tx);
+    state.outbox = state.outbox.filter((x) => x.id !== id);
+  }
+
+  /* ---------- SRS ---------- */
+  function blankProgress(id) {
+    return {
+      id, stage: "new", due: 0, interval: 0, ease: 2.5,
+      reps: 0, lapses: 0, streak: 0, last: 0, seen: false,
+    };
+  }
+  function getP(id) {
+    return state.progress.get(id) || blankProgress(id);
+  }
+  function isUnseen(id) {
+    const p = getP(id);
+    return !p.seen && p.stage === "new";
+  }
+  function isDue(id, now) {
+    const p = getP(id);
+    return p.seen && p.due <= now;
+  }
+  function isKnown(id) {
+    const p = getP(id);
+    return p.seen && p.reps >= 1;
+  }
+  function isWellReviewed(id) {
+    const p = getP(id);
+    return p && p.interval >= 7 && p.reps >= 3;
+  }
+  function applyResult(id, correct) {
+    const p = { ...getP(id) };
+    const now = Date.now();
+    p.last = now;
+    p.seen = true;
+    if (!correct) {
+      p.lapses += 1;
+      p.streak = 0;
+      p.ease = Math.max(1.3, (p.ease || 2.5) - 0.2);
+      p.interval = 0;
+      const wait = p.lapses >= 3 ? 4 * 60 * 60 * 1000 : 10 * 60 * 60 * 1000;
+      p.due = now + wait;
+      p.stage = p.reps === 0 ? "learning" : "relearn";
+    } else {
+      p.streak += 1;
+      p.reps += 1;
+      if (p.stage === "new" || p.stage === "learning" || p.stage === "relearn" || p.interval === 0) {
+        p.interval = 1;
+        p.stage = "review";
+      } else {
+        p.ease = Math.min(2.8, (p.ease || 2.5) + 0.08);
+        p.interval = Math.max(2, Math.round(p.interval * p.ease));
+      }
+      p.due = now + p.interval * DAY;
+      if (p.interval >= 7 && p.reps >= 3) p.stage = "known";
+    }
+    return p;
+  }
+
+  /* ---------- Feedback queue ---------- */
+  async function postForm(topic, message) {
+    const body = new URLSearchParams();
+    body.set(FORM_TOPIC, topic);
+    body.set(FORM_MSG, message);
+    await fetch(FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      body,
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    });
+  }
+  async function flushOutbox() {
+    if (!navigator.onLine) return;
+    const items = state.outbox.slice();
+    for (const item of items) {
+      try {
+        await postForm(item.topic, item.message);
+        await removeOutbox(item.id);
+      } catch {
+        /* stay queued */
+      }
+    }
+  }
+  async function queueFeedback(topic, message) {
+    const item = { id: uid(), topic, message, created: Date.now() };
+    if (navigator.onLine) {
+      try {
+        await postForm(topic, message);
+        return "sent";
+      } catch {
+        await addOutbox(item);
+        return "queued";
+      }
+    }
+    await addOutbox(item);
+    return "queued";
+  }
+
+  /* ---------- Diagrams ---------- */
+  const ink = "#F3EFE6";
+  const mute = "#A8B0C0";
+  const teal = "#2F8F8A";
+  const amber = "#E2B86A";
+  function diagrams(id) {
+    const map = {
+      opsonisation: `<svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="70" r="22" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="90" cy="70" r="32" fill="none" stroke="${teal}" stroke-width="2" stroke-dasharray="4 4"/><text x="90" y="18" text-anchor="middle" fill="${mute}" font-size="11">เชื้อ+เคลือบ</text><path d="M150 70 L190 70" stroke="${amber}" stroke-width="2"/><ellipse cx="250" cy="70" rx="36" ry="28" fill="none" stroke="${ink}" stroke-width="2"/><text x="250" y="18" text-anchor="middle" fill="${mute}" font-size="11">เซลล์กินเชื้อ</text></svg>`,
+      phagocytosis: `<svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg"><path d="M70 40 C40 40 30 70 50 95 C80 120 160 110 180 80 C200 50 160 28 120 32 C100 20 85 28 70 40Z" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="168" cy="78" r="12" fill="none" stroke="${teal}" stroke-width="2"/><text x="160" y="20" text-anchor="middle" fill="${mute}" font-size="11">เซลล์กลืนกินเชื้อ</text></svg>`,
+      "antigen-presentation": `<svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg"><ellipse cx="90" cy="72" rx="40" ry="30" fill="none" stroke="${ink}" stroke-width="2"/><rect x="118" y="50" width="16" height="28" rx="3" fill="none" stroke="${teal}" stroke-width="2"/><circle cx="240" cy="72" r="24" fill="none" stroke="${ink}" stroke-width="2"/><text x="90" y="20" text-anchor="middle" fill="${mute}" font-size="11">เซลล์นำเสนอ</text><text x="240" y="20" text-anchor="middle" fill="${mute}" font-size="11">ทีเซลล์</text></svg>`,
+      transpiration: `<svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg"><path d="M160 110 C160 70 90 70 80 40 C130 50 150 20 160 8 C170 20 190 50 240 40 C230 70 160 70 160 110Z" fill="none" stroke="${teal}" stroke-width="2"/><path d="M120 36 L112 14 M160 20 L160 4 M200 36 L208 14" stroke="${amber}" stroke-width="2" stroke-linecap="round"/><text x="160" y="126" text-anchor="middle" fill="${mute}" font-size="11">ไอน้ำออกจากใบ</text></svg>`,
+      stomata: `<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><ellipse cx="130" cy="55" rx="36" ry="18" fill="none" stroke="${ink}" stroke-width="2"/><ellipse cx="190" cy="55" rx="36" ry="18" fill="none" stroke="${ink}" stroke-width="2"/><ellipse cx="160" cy="55" rx="10" ry="22" fill="none" stroke="${teal}" stroke-width="2"/><text x="160" y="18" text-anchor="middle" fill="${mute}" font-size="11">ปากใบ (ช่องกลาง)</text></svg>`,
+      meristem: `<svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg"><path d="M160 20 C148 40 146 60 150 90 L170 90 C174 60 172 40 160 20Z" fill="none" stroke="${ink}" stroke-width="2"/><ellipse cx="160" cy="38" rx="16" ry="12" fill="none" stroke="${teal}" stroke-width="2"/><text x="160" y="116" text-anchor="middle" fill="${mute}" font-size="11">ปลายยอดที่ยังแบ่งตัว</text></svg>`,
+      "xylem-phloem": `<svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="70" r="46" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="160" cy="70" r="24" fill="none" stroke="${teal}" stroke-width="2"/><text x="160" y="74" text-anchor="middle" fill="${ink}" font-size="11">ไซเลม</text><text x="160" y="28" text-anchor="middle" fill="${mute}" font-size="11">โฟลเอ็ม (วงนอก)</text></svg>`,
+      cuticle: `<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><path d="M40 48 Q160 20 280 48" fill="none" stroke="${amber}" stroke-width="3"/><path d="M40 58 Q160 36 280 58 L280 90 Q160 70 40 90Z" fill="none" stroke="${ink}" stroke-width="2"/><text x="160" y="18" text-anchor="middle" fill="${mute}" font-size="11">ชั้นขี้ผึ้งบนผิวใบ</text></svg>`,
+      mesophyll: `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="24" width="240" height="16" fill="none" stroke="${ink}" stroke-width="2"/><rect x="40" y="44" width="240" height="44" fill="none" stroke="${teal}" stroke-width="2"/><rect x="40" y="88" width="240" height="16" fill="none" stroke="${ink}" stroke-width="2"/><text x="160" y="70" text-anchor="middle" fill="${ink}" font-size="12">มีโซฟิลล์</text></svg>`,
+      haemolysis: `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="62" r="16" fill="none" stroke="${teal}" stroke-width="2"/><circle cx="110" cy="40" r="10" fill="none" stroke="${ink}" stroke-width="1.5"/><circle cx="210" cy="44" r="10" fill="none" stroke="${ink}" stroke-width="1.5"/><text x="160" y="16" text-anchor="middle" fill="${mute}" font-size="11">โคโลนีและเม็ดเลือดที่แตก</text></svg>`,
+      denaturation: `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg"><path d="M40 70 C60 20 90 20 110 70 C130 110 150 90 160 70" fill="none" stroke="${ink}" stroke-width="2"/><path d="M180 70 C200 30 230 110 260 40 290 90 300 60 310 70" fill="none" stroke="${amber}" stroke-width="2"/><text x="90" y="18" text-anchor="middle" fill="${mute}" font-size="11">พับตามธรรมชาติ</text><text x="250" y="18" text-anchor="middle" fill="${mute}" font-size="11">คลายตัว</text></svg>`,
+      gelatinisation: `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg"><circle cx="70" cy="70" r="12" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="110" cy="78" r="8" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="230" cy="64" r="28" fill="none" stroke="${teal}" stroke-width="2"/><circle cx="275" cy="80" r="20" fill="none" stroke="${teal}" stroke-width="2"/><text x="160" y="20" text-anchor="middle" fill="${mute}" font-size="11">เม็ดแป้งพองเมื่อร้อน</text></svg>`,
+      emulsion: `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg"><rect x="36" y="28" width="248" height="76" rx="10" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="90" cy="58" r="10" fill="none" stroke="${teal}" stroke-width="2"/><circle cx="140" cy="80" r="8" fill="none" stroke="${teal}" stroke-width="2"/><circle cx="190" cy="54" r="12" fill="none" stroke="${teal}" stroke-width="2"/><circle cx="240" cy="76" r="9" fill="none" stroke="${teal}" stroke-width="2"/><text x="160" y="18" text-anchor="middle" fill="${mute}" font-size="11">หยดน้ำมันในน้ำ</text></svg>`,
+      coagulation: `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg"><path d="M50 40 C90 20 110 80 150 50 C180 30 190 90 230 60 C260 40 280 90 300 70" fill="none" stroke="${teal}" stroke-width="2"/><path d="M40 80 C80 60 100 110 150 90 C190 70 210 110 270 80" fill="none" stroke="${ink}" stroke-width="2"/><text x="160" y="18" text-anchor="middle" fill="${mute}" font-size="11">โปรตีนจับกันเป็นร่างแห</text></svg>`,
+    };
+    return map[id] || "";
+  }
+
+  /* ---------- Run planning ---------- */
+  function wordsByCat(cat) {
+    return state.words.filter((w) => w.category === cat);
+  }
+  function planRun() {
+    const now = Date.now();
+    const due = state.words.filter((w) => isDue(w.id, now));
+    due.sort((a, b) => {
+      const pa = getP(a.id), pb = getP(b.id);
+      return (pa.interval - pb.interval) || (pb.lapses - pa.lapses) || (pa.due - pb.due);
+    });
+    const reviews = due.slice(0, 16);
+    let newTarget = 6;
+    if (reviews.length > 14) newTarget = 5;
+    else if (reviews.length < 6) newTarget = 8;
+    const usedGroups = new Set();
+    const newWords = [];
+    for (const cat of CAT_ORDER) {
+      const candidates = wordsByCat(cat).filter((w) => isUnseen(w.id));
+      for (const w of candidates) {
+        if (newWords.length >= newTarget) break;
+        if (w.related && usedGroups.has(w.related)) continue;
+        newWords.push(w);
+        if (w.related) usedGroups.add(w.related);
+      }
+    }
+    const known = state.words.filter((w) => isKnown(w.id) && !newWords.some((n) => n.id === w.id));
+    const warmupPairs = known.length >= 4 ? shuffle(known).slice(0, Math.min(6, known.length)) : [];
+    const steps = [];
+    if (warmupPairs.length >= 4) steps.push({ type: "warmup", words: warmupPairs, seconds: 45 });
+    for (const w of newWords) steps.push({ type: "teach", wordId: w.id });
+    const gameWords = shuffle([...newWords, ...reviews]);
+    let prevType = "";
+    for (const w of gameWords) {
+      const type = pickGameType(w, prevType);
+      prevType = type;
+      steps.push(makeGameStep(type, w));
+    }
+    const challengePool = shuffle([...newWords, ...reviews.slice(0, 8)]);
+    if (challengePool.length) steps.push({ type: "challenge-start", pool: challengePool.map((w) => w.id) });
+    steps.push({ type: "done" });
+    return {
+      date: todayKey(),
+      startedAt: Date.now(),
+      newIds: newWords.map((w) => w.id),
+      reviewIds: reviews.map((w) => w.id),
+      steps,
+      index: 0,
+      results: [],
+      challengeStreak: 0,
+      challengeTries: 0,
+      warmupFinished: 0,
+      warmupTotal: warmupPairs.length,
+      requeued: new Set(),
+    };
+  }
+  function pickGameType(word, prev) {
+    const types = [];
+    if (word.informal || word.paraphrase) types.push("rewrite", "spot");
+    types.push("cloze", "listen");
+    if (word.collocation) types.push("collocate");
+    if ((word.family && word.family.length >= 2) || word.familyPrompt) types.push("family");
+    const pool = types.filter((t) => t !== prev);
+    const use = pool.length ? pool : types;
+    if (word.category === "formal" && use.includes("rewrite") && Math.random() < 0.45) return "rewrite";
+    return use[Math.floor(Math.random() * use.length)];
+  }
+  function makeGameStep(type, word) {
+    const step = { type: "game", game: type, wordId: word.id, timed: false };
+    if (type === "collocate" && isWellReviewed(word.id)) {
+      step.timed = true;
+      step.seconds = 40;
+    }
+    return step;
+  }
+  function countsForHome() {
+    const now = Date.now();
+    const due = state.words.filter((w) => isDue(w.id, now));
+    const unseen = { formal: 0, bio: 0, food: 0 };
+    for (const w of state.words) if (isUnseen(w.id)) unseen[w.category]++;
+    const reviewN = Math.min(16, due.length);
+    let newN = 6;
+    if (reviewN > 14) newN = 5;
+    else if (reviewN < 6) newN = 8;
+    newN = Math.min(newN, CAT_ORDER.reduce((n, c) => n + unseen[c], 0));
+    const dueBy = { formal: 0, bio: 0, food: 0 };
+    for (const w of due.slice(0, reviewN)) dueBy[w.category]++;
+    let left = newN;
+    const newBy = { formal: 0, bio: 0, food: 0 };
+    for (const c of CAT_ORDER) {
+      const take = Math.min(left, unseen[c]);
+      newBy[c] = take;
+      left -= take;
+    }
+    const byCat = {};
+    for (const c of CAT_ORDER) byCat[c] = { review: dueBy[c], neu: newBy[c], total: dueBy[c] + newBy[c] };
+    return { due: due.length, unseen, reviewN, newN, byCat };
+  }
+
+  /* ---------- View chrome ---------- */
+  function topbar({ left = "", right = "", brand = "รอบวันนี้" } = {}) {
+    return `<div class="topbar"><div class="left">${left}</div><div class="brand">${esc(brand)}</div><div class="right">${right}</div></div>`;
+  }
+  function backBtn(label, action) {
+    return `<button class="linkish" data-act="${esc(action)}">${esc(label)}</button>`;
+  }
+  function progressBar(ratio, label, value) {
+    const pct = Math.round(Math.max(0, Math.min(1, ratio)) * 100);
+    return `<div class="progress-label"><span class="lbl">${esc(label)}</span><span class="val">${esc(value)}</span></div>
+      <div class="track" aria-hidden="true"><span style="width:${pct}%"></span></div>`;
+  }
+  function listenBtn(text, label = "ฟัง") {
+    return `<button type="button" class="listen" data-speak="${esc(text)}">${speakerSvg()}${esc(label)}</button>`;
+  }
+  function ringSvg(ratio) {
+    const r = 30, c = 2 * Math.PI * r;
+    const off = c * (1 - Math.max(0, Math.min(1, ratio)));
+    return `<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="#3A455C" stroke-width="8"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="#7EBEA8" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>`;
+  }
+  function stepInfo() {
+    const run = state.run;
+    if (!run) return { i: 0, n: 0 };
+    const total = run.steps.filter((s) => s.type !== "done" && s.type !== "challenge-start").length;
+    const done = Math.min(run.index, total);
+    return { i: done, n: total };
+  }
+
+  function renderHome() {
+    const plan = countsForHome();
+    const ratio = plan.reviewN + plan.newN === 0 ? 0 : plan.reviewN / Math.max(1, plan.reviewN + plan.newN);
+    const rows = CAT_ORDER.map((c, idx) => {
+      const row = plan.byCat[c];
+      const hint = row.total ? `${row.review} ทบทวน · ${row.neu} คำใหม่` : "ยังไม่มีในรอบนี้";
+      return `<li class="${idx === 0 ? "on" : ""}"><div class="num">${idx + 1}</div><div class="body"><div class="title">${esc(CAT_TH[c])}  ${row.total} คำ</div><div class="hint">${idx === 0 ? "เริ่มที่นี่ก่อน" : esc(hint)}</div></div></li>`;
+    }).join("");
+    const canStart = plan.reviewN + plan.newN > 0;
+    $app().innerHTML = `
+      ${topbar({ brand: "" })}
+      <h1>รอบวันนี้</h1>
+      <p class="sub">ประมาณ 15–20 นาที · ส่วนใหญ่เป็นทบทวน</p>
+      <div class="card"><div class="ring-row">
+        <div class="ring">${ringSvg(ratio)}</div>
+        <div class="plan-lines">
+          <p class="amber">แผนรอบนี้</p>
+          <p class="big">ทบทวน ${plan.reviewN} คำ</p>
+          <p class="big">คำใหม่ ${plan.newN} คำ  (ไม่เกิน 5–8)</p>
+          <p class="muted">ส่วนใหญ่เป็นทบทวน</p>
+        </div>
+      </div></div>
+      <ul class="steps">${rows}</ul>
+      <button class="btn" data-act="start" ${canStart ? "" : "disabled"}>${canStart ? "เริ่มรอบ 15 นาที" : "ยังไม่มีคำในรอบนี้"}</button>
+      <p class="foot-note">ไม่ต้องทำทุกวันติดกัน ก็กลับมาทบทวนได้</p>
+      <div class="nav-row">
+        <button type="button" data-act="weak">คำที่ยังไม่แม่น</button>
+        <button type="button" data-act="feedback">ขอ / ติชม</button>
+        <button type="button" data-act="install">วิธีติดตั้ง</button>
+        <button type="button" data-act="backup">สำรองข้อมูล</button>
+      </div>`;
+  }
+
+  function tileClass(t, g) {
+    if (t.state === "ok") return "ok used";
+    if (t.state === "bad") return "bad";
+    if (g.selected && g.selected.key === t.key) return "sel";
+    return "";
+  }
+  function renderWarmup() {
+    const g = state.game;
+    const left = Math.max(0, g.remaining);
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("ออก", "abort"), right: `<span class="timer ${left <= 10 ? "warn" : ""}">เหลือ ${left} วินาที</span>` })}
+      <h1 class="tight">อุ่นเครื่อง</h1>
+      <p class="sub">จับคู่คำกับความหมายของคำที่เคยเจอแล้ว  หมดเวลาไม่ถือว่าแพ้</p>
+      ${progressBar(g.matched / g.pairs.length, `จับคู่ได้ ${g.matched} จาก ${g.pairs.length}`, `${g.matched} / ${g.pairs.length}`)}
+      <div style="height:10px"></div>
+      <div class="match">${g.tiles.map((t) => `<button type="button" data-tile="${t.key}" class="${tileClass(t, g)}">${esc(t.label)}</button>`).join("")}</div>
+      <p class="foot-note">แตะด้านหนึ่ง แล้วแตะคู่ของมัน</p>`;
+  }
+
+  function renderTeach(word, pos, total) {
+    const src = word.category === "formal" ? "คำทางการ" : word.source;
+    const pic = word.picture !== "none" && word.pictureId ? diagrams(word.pictureId) : "";
+    const thaiOpen = state.revealThai;
+    const hintOpen = state.revealHint;
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("ออก", "abort"), right: `<span class="meta-chip">คำใหม่ ${pos} จาก ${total}</span>` })}
+      <p class="sub" style="margin-bottom:8px">${esc(src)} · ครั้งแรก</p>
+      <div class="word-row">
+        <h1 class="word">${esc(word.word)}</h1>
+        ${listenBtn(word.word)}
+      </div>
+      <div class="card"><p class="kicker">ความหมาย</p><p style="margin:0;font-weight:500">${esc(word.definition)}</p></div>
+      <button type="button" class="reveal ${thaiOpen ? "open" : ""}" data-act="thai">${thaiOpen ? `<span class="lab">คำแปลไทย</span><span class="body">${esc(word.thai || "—")}</span>` : "ดูคำแปลไทย"}</button>
+      <button type="button" class="reveal ${hintOpen ? "open" : ""}" data-act="hint">${hintOpen ? `<span class="lab">ช่วยจำ</span><span class="body">${esc(word.hint)}</span>` : "ดูวิธีช่วยจำ"}</button>
+      ${pic ? `<div class="diagram">${pic}</div>` : ""}
+      <div class="card">
+        <p class="kicker">${word.category === "formal" ? "ประโยคตัวอย่าง" : "ประโยคจากวิชา (ตัวอย่าง)"}</p>
+        <p style="margin:0 0 8px;font-weight:500">${esc(word.example)}</p>
+        <p class="meta-line">คำคู่: ${esc(word.collocation)}</p>
+        ${word.family && word.family.length ? `<div class="chip-row">${word.family.map((f) => `<span class="chip">${esc(f)}</span>`).join("")}</div>` : ""}
+      </div>
+      <p class="sub" style="margin:4px 0 8px">แต่งประโยคสั้น ๆ  (หลังดูตัวอย่างแล้ว)</p>
+      <textarea class="field" id="sentence" placeholder="พิมพ์ประโยคสั้น ๆ…">${esc(state.draftSentence)}</textarea>
+      <button class="btn" data-act="next-teach">ต่อคำถัดไป</button>`;
+    const ta = document.getElementById("sentence");
+    if (ta) ta.addEventListener("input", () => { state.draftSentence = ta.value; });
+  }
+
+  function clozeMarkup(sentence, answer) {
+    const re = new RegExp(`(\\b${escapeRe(answer)}\\b)`, "i");
+    const m = sentence.match(re);
+    if (!m) return esc(sentence) + ` <span class="blank">&nbsp;</span>`;
+    const i = m.index;
+    return esc(sentence.slice(0, i)) + `<span class="blank">&nbsp;</span>` + esc(sentence.slice(i + m[0].length));
+  }
+  function rewriteMarkup(sentence, phrase) {
+    const re = new RegExp(escapeRe(phrase), "i");
+    const m = sentence.match(re);
+    if (!m) return esc(sentence);
+    const i = m.index;
+    return esc(sentence.slice(0, i)) + `<span class="mark">${esc(m[0])}</span>` + esc(sentence.slice(i + m[0].length));
+  }
+  function spotMarkup(sentence, phrase, selected) {
+    const re = new RegExp(`(${escapeRe(phrase)})`, "i");
+    const parts = sentence.split(re);
+    return parts.map((part, idx) => {
+      if (!part) return "";
+      if (idx % 2 === 1) {
+        const sel = selected === "__target__" ? "sel" : "";
+        return `<span class="tappable ${sel}" data-spot="__target__">${esc(part)}</span>`;
+      }
+      return part.split(/(\s+)/).map((tok) => {
+        if (/^\s+$/.test(tok) || !tok) return esc(tok);
+        const clean = tok.replace(/[.,;:!?]/g, "");
+        if (!clean) return esc(tok);
+        const sel = selected === clean ? "sel" : "";
+        return `<span class="tappable ${sel}" data-spot="${esc(clean)}">${esc(tok)}</span>`;
+      }).join("");
+    }).join("");
+  }
+  function rewriteSentence(word) {
+    if (word.informal) {
+      const ans = word.clozeAnswer || word.word;
+      const re = new RegExp(`\\b${escapeRe(ans)}\\b`, "i");
+      if (re.test(word.example)) return word.example.replace(re, word.informal);
+      return `The work was ${word.informal}.`;
+    }
+    return `This is also called ${word.paraphrase}.`;
+  }
+
+  function renderGame() {
+    const run = state.run;
+    const step = run.steps[run.index];
+    const word = state.byId.get(step.wordId);
+    const g = state.game;
+    const info = stepInfo();
+    const remainingLabel = step.timed && g && typeof g.remaining === "number"
+      ? `<span class="timer ${g.remaining <= 10 ? "warn" : ""}">เหลือ ${g.remaining} วินาที</span>`
+      : "";
+    const head = topbar({
+      left: backBtn("ออก", "abort"),
+      right: remainingLabel || `<span class="meta-chip">ข้อ ${Math.min(info.i + 1, info.n)} จาก ${info.n} ในรอบนี้</span>`,
+    });
+    const bar = progressBar(info.i / Math.max(1, info.n), `ข้อ ${Math.min(info.i + 1, info.n)} จาก ${info.n} ในรอบนี้`, `${Math.min(info.i + 1, info.n)} / ${info.n}`);
+    const cat = `${CAT_TH[word.category]}${word.source && word.category !== "formal" ? " · " + word.source : ""}`;
+    let body = "";
+    if (step.game === "cloze") {
+      body = `<p class="sub" style="margin-bottom:8px">${esc(cat)} · เติมคำในประโยค</p>
+        <h1 class="tight">เติมคำในช่องว่าง</h1>
+        <p class="prompt">${clozeMarkup(word.example, word.clozeAnswer || word.word)}</p>
+        <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์คำที่นึกได้…" />
+        <button class="btn" data-act="check">ตรวจคำ</button>`;
+    } else if (step.game === "listen") {
+      body = `<p class="sub" style="margin-bottom:8px">แบบฟังแบบ IELTS</p>
+        <h1 class="tight">ฟังแล้วเติมคำ</h1>
+        <p class="sub">เติมไม่เกิน 2 คำ</p>
+        <div class="card" style="display:flex;gap:12px;align-items:center">
+          ${listenBtn(word.example, "")}
+          <div><div style="font-weight:650">ฟังบรรยายสั้น ๆ อีกครั้ง</div><div class="meta-line">คลิปเดียว ไม่ใช่ข้อสอบเต็มชุด</div></div>
+        </div>
+        <p class="prompt">${clozeMarkup(word.example, word.clozeAnswer || word.word)}</p>
+        <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์คำที่นึกได้…" />
+        <button class="btn" data-act="check">ตรวจคำ</button>
+        <p class="foot-note">นึกคำก่อน แล้วค่อยแตะฟังซ้ำได้</p>`;
+    } else if (step.game === "rewrite") {
+      const phrase = word.informal || word.paraphrase;
+      body = `<p class="sub" style="margin-bottom:8px">เปลี่ยนเป็นคำเดียว</p>
+        <h1 class="tight">เปลี่ยนเป็นคำเดียว</h1>
+        <p class="sub">แทนวลีที่ขีดเส้นด้วยคำทางการคำเดียว</p>
+        <p class="prompt">${rewriteMarkup(rewriteSentence(word), phrase)}</p>
+        <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์คำเดียว…" />
+        <p class="sub">อย่าตอบเป็นประโยคอธิบายยาว  ให้หาคำเดียว</p>
+        <button class="btn" data-act="check">ตรวจคำ</button>
+        <p class="foot-note">แบบเดียวกับที่ต้องถอดความในงานเขียน</p>`;
+    } else if (step.game === "spot") {
+      const phrase = word.informal || word.paraphrase;
+      body = `<p class="sub" style="margin-bottom:8px">จับคำที่ไม่เหมาะ</p>
+        <h1 class="tight">จับคำที่ไม่เหมาะ</h1>
+        <p class="sub">แตะส่วนที่อ่อนหรือไม่เป็นทางการ แล้วพิมพ์คำที่ถูก</p>
+        <p class="prompt">${spotMarkup(rewriteSentence(word), phrase, g && g.spot)}</p>
+        <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์คำที่ควรใช้…" />
+        <button class="btn" data-act="check">ตรวจคำ</button>`;
+    } else if (step.game === "collocate") {
+      body = `<p class="sub" style="margin-bottom:8px">คำที่มักอยู่ด้วยกัน</p>
+        <h1 class="tight">เลือกคำคู่ที่ใช้ธรรมชาติ</h1>
+        <p class="sub">${esc(word.word)}</p>
+        <div class="choices">${g.options.map((o, i) => `<button type="button" data-choice="${i}">${esc(o)}</button>`).join("")}</div>`;
+    } else if (step.game === "family") {
+      body = `<p class="sub" style="margin-bottom:8px">รูปคำในครอบครัว</p>
+        <h1 class="tight">เลือกหรือพิมพ์รูปที่ถูก</h1>
+        <p class="prompt">${clozeMarkup(g.prompt, g.answer)}</p>
+        ${g.options ? `<div class="choices">${g.options.map((o, i) => `<button type="button" data-choice="${i}">${esc(o)}</button>`).join("")}</div>` : ""}
+        <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์รูปคำ…" />
+        <button class="btn" data-act="check">ตรวจคำ</button>`;
+    }
+    $app().innerHTML = `${head}${bar}<div style="height:14px"></div>${body}${renderFeedbackBanner()}`;
+    const input = document.getElementById("answer");
+    if (input) {
+      input.value = (g && g.typed) || "";
+      input.addEventListener("input", () => { if (state.game) state.game.typed = input.value; });
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkAnswer(); } });
+      if (!g || !g.checked) setTimeout(() => input.focus(), 50);
+    }
+  }
+  function renderFeedbackBanner() {
+    const g = state.game;
+    if (!g || !g.checked) return "";
+    if (g.correct) {
+      const note = g.note ? `<div class="model">${esc(g.note)}</div>` : "";
+      return `<div class="banner ok">ถูกแล้ว${note}</div><button class="btn" data-act="advance">ไปต่อ</button>`;
+    }
+    if (g.timedOut) {
+      return `<div class="banner info">หมดเวลาแล้ว ไม่ถือว่าแพ้<div class="model">${esc(g.model || "")}</div></div><button class="btn" data-act="advance">ไปต่อ</button>`;
+    }
+    const hintBtn = !g.hintShown
+      ? `<button class="btn ghost" data-act="show-hint">ดูคำใบ้</button>`
+      : `<div class="banner info"><span class="kicker">คำใบ้</span><div>${esc(g.hintText)}</div></div>`;
+    return `<div class="banner bad">ยังไม่ถูก<div class="model">ประโยคตัวอย่าง: ${esc(g.model)}</div></div>${hintBtn}
+      <button class="btn ghost" data-act="reveal-ans">ดูคำตอบแล้วไปต่อ</button>
+      <button class="btn" data-act="retry">ลองอีกครั้ง</button>`;
+  }
+
+  function renderChallengeStart(pool) {
+    $app().innerHTML = `
+      ${topbar({ right: `<span class="meta-chip">โจทย์ท้ายรอบ</span>` })}
+      <h1>โจทย์ท้ายรอบนี้</h1>
+      <p class="sub">ใช้คำให้ถูก 3 ข้อติดกัน จากคำในรอบวันนี้  ไม่มีแต้มหรือเหรียญ</p>
+      <div class="card amber-ring"><p class="kicker">โจทย์ท้ายรอบ</p>
+        <p style="margin:0;font-weight:650">ใช้คำถูก 3 ข้อติด</p>
+        <p class="meta-line">${pool.length} คำที่สุ่มมาจากรอบนี้</p></div>
+      <button class="btn" data-act="challenge-go">เริ่มโจทย์ท้ายรอบ</button>
+      <p class="foot-note">ท้าทายด้วยความยากของโจทย์ ไม่ใช้แต้มหรือเหรียญ</p>`;
+  }
+  function renderChallenge() {
+    const run = state.run;
+    const g = state.game;
+    const word = state.byId.get(g.wordId);
+    const streak = run.challengeStreak;
+    const pips = [0, 1, 2].map((i) => `<div class="pip ${i < streak ? "on" : ""} ${i === streak ? "now" : ""}"></div>`).join("");
+    $app().innerHTML = `
+      ${topbar({ right: `<span class="meta-chip">โจทย์ท้ายรอบ</span>` })}
+      <p class="sub" style="margin-bottom:8px">ใช้คำถูก 3 ข้อติดกัน</p>
+      ${progressBar(streak / 3, `ข้อติดกัน ${streak} จาก 3`, `${streak} / 3`)}
+      <div class="pips" style="margin-top:12px">${pips}</div>
+      <p class="kicker">${esc(CAT_TH[word.category])}${word.category !== "formal" ? " · " + esc(word.source) : ""}</p>
+      <h1 class="tight">พิมพ์คำจากความหมาย</h1>
+      <p class="prompt">${esc(word.definition)}</p>
+      <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์คำที่นึกได้…" />
+      <button class="btn" data-act="check-challenge">ตรวจคำ</button>
+      ${renderChallengeBanner()}
+      <p class="foot-note">ไม่มีแต้มหรือเหรียญ  ผ่านเมื่อใช้คำได้ติดกัน</p>`;
+    const input = document.getElementById("answer");
+    if (input) {
+      input.value = g.typed || "";
+      input.addEventListener("input", () => { state.game.typed = input.value; });
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkChallenge(); } });
+      if (!g.checked) setTimeout(() => input.focus(), 50);
+    }
+  }
+  function renderChallengeBanner() {
+    const g = state.game;
+    if (!g || !g.checked) return "";
+    if (g.correct) return `<div class="banner ok">ถูกแล้ว  คำนี้คือ ${esc(g.expected)}</div><button class="btn" data-act="challenge-next">ไปต่อ</button>`;
+    return `<div class="banner bad">ยังไม่ถูก  คำที่ต้องการคือ ${esc(g.expected)}<div class="model">${esc(g.model)}</div></div>
+      <button class="btn" data-act="challenge-next">ไปต่อ  (รอบติดกันเริ่มใหม่)</button>`;
+  }
+
+  function renderDone() {
+    const run = state.run;
+    const reviewN = run.reviewIds.length;
+    const newN = run.newIds.length;
+    const wrongIds = [...new Set(run.results.filter((r) => r.correct === false).map((r) => r.id))];
+    const chPassed = run.challengeStreak >= 3;
+    const weak = wrongIds.map((id) => state.byId.get(id)).filter(Boolean);
+    $app().innerHTML = `
+      ${topbar({ right: `<span class="meta-chip ok">จบรอบแล้ว</span>` })}
+      <h1>จบรอบวันนี้</h1>
+      <p class="sub">${chPassed ? "ผ่านโจทย์ท้ายรอบแล้ว" : run.challengeTries ? "ยังไม่ครบ 3 ข้อติด แต่รอบวันนี้จบได้" : "รอบวันนี้ครบแล้ว"}</p>
+      <div class="stats-two">
+        <div class="card"><div class="kicker">ทบทวน</div><div class="num">${reviewN}</div></div>
+        <div class="card"><div class="kicker">คำใหม่</div><div class="num">${newN}</div></div>
+      </div>
+      ${progressBar(1, "รอบนี้ครบแล้ว", `${reviewN + newN} คำ`)}
+      <div style="height:14px"></div>
+      ${weak.length ? `<div class="card"><p class="kicker">คำที่ยังไม่แม่น</p>${weak.slice(0, 8).map((w) => `<div style="margin-top:8px"><strong>${esc(w.word)}</strong> · ${esc(CAT_TH[w.category])}<div class="meta-line">${esc(w.definition)}</div></div>`).join("")}</div>` : `<div class="card"><p style="margin:0">ในรอบนี้ยังไม่มีคำที่ผิดซ้ำ</p></div>`}
+      <p class="sub">พักได้เลย รอบหน้าระบบจะเอาคำที่ยังไม่แม่นกลับมาทบทวนให้เอง</p>
+      <button class="btn" data-act="home">ปิดรอบวันนี้</button>`;
+  }
+
+  function renderFeedback() {
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("กลับ", "home") })}
+      <h1>ขอ / ติชม</h1>
+      <p class="sub">เขียนไว้ได้เลย ไม่ได้ส่งถึงใครทันที จะถูกรวบรวมไปอ่านเป็นรอบ</p>
+      <label class="lab" for="topic">หัวข้อ</label>
+      <select class="field" id="topic">
+        <option>หมวดหมู่ใหม่</option>
+        <option>อยากเน้นหมวดไหนมากขึ้นหรือน้อยลง</option>
+        <option>หน้าตาแอป</option>
+        <option>รูปแบบแอป</option>
+        <option>อื่น ๆ</option>
+      </select>
+      <label class="lab" for="msg">ข้อความ</label>
+      <textarea class="field" id="msg" placeholder="พิมพ์สิ่งที่อยากขอหรืออยากติชม…"></textarea>
+      <button class="btn" data-act="send-feedback">บันทึกข้อความ</button>
+      <p class="foot-note" id="fb-note"></p>`;
+  }
+  function renderInstall() {
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("กลับ", "home") })}
+      <h1>วิธีติดตั้งบน iPhone</h1>
+      <div class="install card"><ol>
+        <li>เปิดลิงก์นี้ใน <strong>Safari</strong> เท่านั้น ไม่ใช่ Chrome</li>
+        <li>แตะปุ่มแชร์ แล้วเลือก <strong>Add to Home Screen</strong> จากนั้นเปิดไอคอนที่หน้าจอโฮม</li>
+        <li>อย่าล้างข้อมูลเว็บไซต์ของ Safari สำหรับแอปนี้ เพราะความคืบหน้าเก็บในเครื่อง ควรสำรองข้อมูลไว้ด้วย</li>
+        <li>หลังเปิดครั้งแรก รายการคำที่เคยโหลดแล้วใช้ได้แม้เน็ตไม่ค่อยดี การอัปเดตรายการคำครั้งใหม่ต้องมีเน็ตสักครั้ง</li>
+      </ol></div>
+      <p class="sub">เสียงอ่านใช้เสียงในเครื่องของ iPhone ไม่มีค่าใช้จ่ายเพิ่ม</p>`;
+  }
+  function renderBackup() {
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("กลับ", "home") })}
+      <h1>สำรองข้อมูล</h1>
+      <p class="sub">ความคืบหน้าอยู่บนเครื่องนี้เท่านั้น ส่งออกไฟล์ไว้ใน Files หรือ iCloud จะได้ย้ายเครื่องได้</p>
+      <button class="btn" data-act="export">ส่งออกไฟล์สำรอง</button>
+      <p class="lab">นำเข้าไฟล์สำรอง</p>
+      <input class="field" type="file" id="import-file" accept="application/json,.json" />
+      <p class="foot-note" id="backup-note">การนำเข้าจะรวมกับข้อมูลเดิมของคำแต่ละคำ ไม่ล้างประวัติทั้งก้อน</p>`;
+    const input = document.getElementById("import-file");
+    if (input) input.addEventListener("change", onImportFile);
+  }
+  function renderWeak() {
+    const weak = state.words
+      .map((w) => ({ w, p: getP(w.id) }))
+      .filter((x) => x.p.seen && (x.p.lapses > 0 || x.p.stage === "relearn"))
+      .sort((a, b) => b.p.lapses - a.p.lapses || a.p.interval - b.p.interval)
+      .slice(0, 30);
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("กลับ", "home") })}
+      <h1>คำที่ยังไม่แม่น</h1>
+      <p class="sub">ระบบจะเอาคำเหล่านี้กลับมาทบทวนบ่อยขึ้น</p>
+      ${weak.length === 0 ? `<div class="card">ยังไม่มีคำที่ถูกทำเครื่องหมายว่าไม่แม่น</div>` : `<ul class="weak-list">${weak.map(({ w, p }) => `<li><div class="w">${esc(w.word)}</div><div class="d">${esc(w.definition)}</div><div class="meta-line">${esc(CAT_TH[w.category])} · พลาด ${p.lapses} ครั้ง</div></li>`).join("")}</ul>`}`;
+  }
+
+  /* ---------- Game setup / checking ---------- */
+  function beginCurrentStep() {
+    const run = state.run;
+    const step = run.steps[run.index];
+    state.revealThai = false;
+    state.revealHint = false;
+    state.draftSentence = "";
+    state.game = null;
+    if (!step || step.type === "done") return renderDone();
+    if (step.type === "warmup") return startWarmup(step);
+    if (step.type === "teach") {
+      const list = run.steps.filter((s) => s.type === "teach");
+      const pos = list.findIndex((s) => s === step) + 1;
+      return renderTeach(state.byId.get(step.wordId), pos, list.length);
+    }
+    if (step.type === "game") return startGame(step);
+    if (step.type === "challenge-start") return renderChallengeStart(step.pool.map((id) => state.byId.get(id)).filter(Boolean));
+    if (step.type === "challenge") return startChallengeItem();
+    renderHome();
+  }
+  function startWarmup(step) {
+    const pairs = step.words.map((w) => ({
+      id: w.id,
+      word: w.word,
+      meaning: w.category === "formal" ? (w.informal || w.definition) : w.definition,
+    }));
+    const tiles = shuffle([
+      ...pairs.map((p) => ({ key: "w-" + p.id, pair: p.id, side: "word", label: p.word, state: "" })),
+      ...pairs.map((p) => ({ key: "m-" + p.id, pair: p.id, side: "meaning", label: p.meaning, state: "" })),
+    ]);
+    state.game = { kind: "warmup", pairs, tiles, selected: null, matched: 0, remaining: step.seconds || 45, timedOut: false };
+    renderWarmup();
+    startTimer(() => {
+      state.game.timedOut = true;
+      if (state.run) state.run.warmupFinished = state.game.matched;
+      showWarmupEnd();
+    });
+  }
+  function showWarmupEnd() {
+    clearTimer();
+    const g = state.game;
+    $app().innerHTML = `
+      ${topbar({ right: `<span class="meta-chip">อุ่นเครื่อง</span>` })}
+      <h1>จบการอุ่นเครื่อง</h1>
+      <p class="sub">หมดเวลาไม่ถือว่าแพ้  จับคู่ได้ ${g.matched} จาก ${g.pairs.length} คู่</p>
+      <button class="btn" data-act="advance">ไปต่อ</button>`;
+  }
+  function onWarmupTile(key) {
+    const g = state.game;
+    if (!g || g.timedOut) return;
+    const tile = g.tiles.find((t) => t.key === key);
+    if (!tile || tile.state === "ok") return;
+    if (!g.selected) { g.selected = tile; renderWarmup(); return; }
+    if (g.selected.key === tile.key) { g.selected = null; renderWarmup(); return; }
+    if (g.selected.pair === tile.pair && g.selected.side !== tile.side) {
+      tile.state = "ok";
+      g.selected.state = "ok";
+      g.selected = null;
+      g.matched += 1;
+      renderWarmup();
+      if (g.matched === g.pairs.length) {
+        if (state.run) state.run.warmupFinished = g.matched;
+        setTimeout(showWarmupEnd, 350);
+      }
+    } else {
+      tile.state = "bad";
+      g.selected.state = "bad";
+      const first = g.selected;
+      renderWarmup();
+      setTimeout(() => {
+        tile.state = "";
+        first.state = "";
+        g.selected = null;
+        if (state.game === g) renderWarmup();
+      }, 450);
+    }
+  }
+
+  let timerId = null;
+  function startTimer(onEnd) {
+    clearTimer();
+    timerId = setInterval(() => {
+      if (!state.game || typeof state.game.remaining !== "number") return;
+      state.game.remaining -= 1;
+      if (state.game.remaining <= 0) {
+        state.game.remaining = 0;
+        clearTimer();
+        onEnd();
+      } else if (state.game.kind === "warmup") {
+        renderWarmup();
+      } else if (state.game.kind === "collocate") {
+        const el = document.querySelector(".timer");
+        if (el) {
+          el.textContent = `เหลือ ${state.game.remaining} วินาที`;
+          el.classList.toggle("warn", state.game.remaining <= 10);
+        }
+      }
+    }, 1000);
+  }
+  function clearTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+  }
+
+  function startGame(step) {
+    const word = state.byId.get(step.wordId);
+    const g = { kind: step.game, wordId: word.id, checked: false, correct: false, typed: "", hintShown: false };
+    if (step.game === "collocate") {
+      g.options = collocateOptions(word);
+      g.answer = word.collocation;
+      if (step.timed) { g.remaining = step.seconds || 40; g.timed = true; }
+    }
+    if (step.game === "family") {
+      const fam = familyExercise(word);
+      g.prompt = fam.prompt;
+      g.answer = fam.answer;
+      g.options = fam.options;
+    }
+    state.game = g;
+    renderGame();
+    if (step.game === "listen") speak(word.example, 0.9);
+    if (g.timed) {
+      startTimer(() => {
+        if (!state.game || state.game.checked) return;
+        state.game.checked = true;
+        state.game.correct = false;
+        state.game.timedOut = true;
+        state.game.model = `${word.word} · ${word.collocation}`;
+        renderGame();
+      });
+    }
+  }
+  function collocateOptions(word) {
+    const correct = word.collocation;
+    const pool = state.words.filter((w) => w.id !== word.id && w.collocation && w.collocation !== correct).map((w) => w.collocation);
+    return shuffle([correct, ...shuffle(pool).slice(0, 3)]);
+  }
+  function familyExercise(word) {
+    if (word.familyPrompt && word.familyAnswer) {
+      const opts = shuffle([...new Set([word.familyAnswer, ...word.family])]).slice(0, 4);
+      if (!opts.includes(word.familyAnswer)) opts[0] = word.familyAnswer;
+      return { prompt: word.familyPrompt, answer: word.familyAnswer, options: shuffle(opts) };
+    }
+    const forms = word.family && word.family.length ? word.family : [word.word];
+    const answer = forms.find((f) => f.toLowerCase() !== word.word.toLowerCase()) || forms[0];
+    return { prompt: "The related form needed here is _____.", answer, options: shuffle(forms.slice(0, 4)) };
+  }
+
+  async function markAndMaybeRequeue(word, correct, game) {
+    if (state.game && state.game.timedOut && !correct) return;
+    const row = applyResult(word.id, correct);
+    await saveProgress(row);
+    state.run.results.push({ id: word.id, correct, game });
+    if (!correct && state.run && !state.run.requeued.has(word.id)) {
+      state.run.requeued.add(word.id);
+      const insertAt = Math.min(state.run.index + 3, state.run.steps.length - 1);
+      state.run.steps.splice(insertAt, 0, makeGameStep(pickGameType(word, game), word));
+    }
+  }
+  function hintFor(word, game) {
+    if (game === "collocate") return `คำคู่ที่มักใช้ด้วยกัน: ${word.collocation}`;
+    if (game === "family") return `ดูรูปในครอบครัว: ${word.family.join(", ")}`;
+    if (game === "rewrite" || game === "spot") return `ขึ้นต้นด้วย “${word.word[0]}…”`;
+    return `ขึ้นต้นด้วย “${(word.clozeAnswer || word.word)[0]}…” · คำคู่: ${word.collocation}`;
+  }
+  async function checkAnswer(choiceIndex) {
+    const run = state.run;
+    const step = run.steps[run.index];
+    if (!step || step.type !== "game") return;
+    const word = state.byId.get(step.wordId);
+    const g = state.game;
+    if (!g || (g.checked && g.correct)) return;
+    let expected = word.word;
+    let input = (g.typed || "").trim();
+    if (step.game === "cloze" || step.game === "listen") expected = word.clozeAnswer || word.word;
+    if (step.game === "rewrite" || step.game === "spot") expected = word.word;
+    if (step.game === "family") expected = g.answer;
+    if (step.game === "collocate") {
+      expected = word.collocation;
+      input = typeof choiceIndex === "number" ? g.options[choiceIndex] : input;
+      if (typeof choiceIndex === "number") g.picked = choiceIndex;
+    }
+    const typedOk = answersMatch(input, expected);
+    const correct = typedOk;
+    g.checked = true;
+    g.correct = correct;
+    g.expected = expected;
+    g.model = word.example;
+    g.note = preferredSpellingNote(input, expected);
+    g.hintText = hintFor(word, step.game);
+    clearTimer();
+    await markAndMaybeRequeue(word, correct, step.game);
+    renderGame();
+    if ((step.game === "collocate" || step.game === "family") && g.options) {
+      document.querySelectorAll("[data-choice]").forEach((btn) => {
+        const i = Number(btn.getAttribute("data-choice"));
+        const val = g.options[i];
+        if (answersMatch(val, expected)) btn.classList.add("ok");
+        else if (i === g.picked) btn.classList.add("bad");
+      });
+    }
+    if (correct) setTimeout(() => { if (state.game === g && g.correct) advance(); }, 900);
+  }
+  function startChallengeItem() {
+    const run = state.run;
+    const start = run.steps.find((s) => s.type === "challenge-start");
+    const pool = start ? start.pool : [...run.newIds, ...run.reviewIds];
+    const lastId = state.game && state.game.wordId;
+    const choices = pool.filter((id) => id !== lastId);
+    const wordId = (choices.length ? shuffle(choices) : pool)[0];
+    state.game = { kind: "challenge", wordId, checked: false, typed: "", expected: state.byId.get(wordId).word };
+    renderChallenge();
+  }
+  async function checkChallenge() {
+    const g = state.game;
+    const word = state.byId.get(g.wordId);
+    if (!g || g.checked) return;
+    const ok = answersMatch(g.typed, word.word);
+    g.checked = true;
+    g.correct = ok;
+    g.expected = word.word;
+    g.model = word.example;
+    g.note = preferredSpellingNote(g.typed, word.word);
+    const run = state.run;
+    run.challengeTries += 1;
+    if (ok) run.challengeStreak += 1;
+    else run.challengeStreak = 0;
+    await saveProgress(applyResult(word.id, ok));
+    run.results.push({ id: word.id, correct: ok, game: "challenge" });
+    renderChallenge();
+  }
+  function afterChallengeItem() {
+    const run = state.run;
+    if (run.challengeStreak >= 3 || run.challengeTries >= 8) {
+      run.index = run.steps.findIndex((s) => s.type === "done");
+      beginCurrentStep();
+      return;
+    }
+    startChallengeItem();
+  }
+  function advance() {
+    clearTimer();
+    const run = state.run;
+    if (!run) return renderHome();
+    run.index += 1;
+    if (run.index >= run.steps.length) run.index = run.steps.length - 1;
+    beginCurrentStep();
+  }
+
+  function exportBackup() {
+    const payload = { app: "word-run", version: 1, exported: new Date().toISOString(), progress: [...state.progress.values()] };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `word-run-backup-${todayKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    const note = document.getElementById("backup-note");
+    if (note) note.textContent = "ส่งออกแล้ว  เก็บไฟล์นี้ไว้ใน Files หรือ iCloud";
+  }
+  async function onImportFile(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    const note = document.getElementById("backup-note");
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const rows = Array.isArray(data.progress) ? data.progress : Array.isArray(data) ? data : [];
+      if (!rows.length) throw new Error("empty");
+      await saveAllProgress(rows.filter((r) => r && r.id));
+      await loadProgress();
+      if (note) note.textContent = `นำเข้าแล้ว ${rows.length} คำ  ประวัติคำอื่นยังอยู่ครบ`;
+    } catch {
+      if (note) note.textContent = "อ่านไฟล์ไม่สำเร็จ  ตรวจว่าเป็นไฟล์สำรองจากแอปนี้";
+    }
+    ev.target.value = "";
+  }
+
+  function onClick(ev) {
+    const speakBtn = ev.target.closest("[data-speak]");
+    if (speakBtn) { ev.preventDefault(); speak(speakBtn.getAttribute("data-speak")); return; }
+    const tile = ev.target.closest("[data-tile]");
+    if (tile && state.game && state.game.kind === "warmup") { ev.preventDefault(); onWarmupTile(tile.getAttribute("data-tile")); return; }
+    const spot = ev.target.closest("[data-spot]");
+    if (spot && state.game) { ev.preventDefault(); state.game.spot = spot.getAttribute("data-spot"); renderGame(); return; }
+    const choice = ev.target.closest("[data-choice]");
+    if (choice) {
+      ev.preventDefault();
+      const i = Number(choice.getAttribute("data-choice"));
+      if (state.game && !state.game.checked) {
+        state.game.picked = i;
+        if (state.game.kind === "collocate" || state.game.kind === "family") checkAnswer(i);
+      }
+      return;
+    }
+    const actBtn = ev.target.closest("[data-act]");
+    if (!actBtn) return;
+    ev.preventDefault();
+    handleAct(actBtn.getAttribute("data-act"));
+  }
+  async function handleAct(act) {
+    if (act === "home") { clearTimer(); state.run = null; renderHome(); return; }
+    if (act === "abort") {
+      clearTimer();
+      if (confirm("ออกจากรอบนี้? ความคืบหน้าที่บันทึกแล้วยังอยู่ คำที่ยังไม่ถึงจะรอในรอบถัดไป")) {
+        state.run = null;
+        renderHome();
+      }
+      return;
+    }
+    if (act === "start") {
+      state.run = planRun();
+      if (!state.run.newIds.length && !state.run.reviewIds.length) { renderHome(); return; }
+      beginCurrentStep();
+      return;
+    }
+    if (act === "thai" || act === "hint") {
+      if (act === "thai") state.revealThai = !state.revealThai;
+      if (act === "hint") state.revealHint = !state.revealHint;
+      const run = state.run;
+      const step = run && run.steps[run.index];
+      if (step && step.type === "teach") {
+        const list = run.steps.filter((s) => s.type === "teach");
+        const pos = list.findIndex((s) => s === step) + 1;
+        renderTeach(state.byId.get(step.wordId), pos, list.length);
+      }
+      return;
+    }
+    if (act === "next-teach") {
+      const run = state.run;
+      const step = run.steps[run.index];
+      const word = state.byId.get(step.wordId);
+      const p = getP(word.id);
+      p.seen = true;
+      p.stage = p.stage === "new" ? "learning" : p.stage;
+      p.last = Date.now();
+      await saveProgress(p);
+      advance();
+      return;
+    }
+    if (act === "check") { await checkAnswer(); return; }
+    if (act === "advance") { advance(); return; }
+    if (act === "show-hint") { if (state.game) state.game.hintShown = true; renderGame(); return; }
+    if (act === "retry") {
+      if (state.game) { state.game.checked = false; state.game.correct = false; state.game.typed = ""; state.game.picked = undefined; }
+      renderGame();
+      return;
+    }
+    if (act === "reveal-ans") { advance(); return; }
+    if (act === "challenge-go") { startChallengeItem(); return; }
+    if (act === "check-challenge") { await checkChallenge(); return; }
+    if (act === "challenge-next") { afterChallengeItem(); return; }
+    if (act === "feedback") { renderFeedback(); return; }
+    if (act === "install") { renderInstall(); return; }
+    if (act === "backup") { renderBackup(); return; }
+    if (act === "weak") { renderWeak(); return; }
+    if (act === "export") { exportBackup(); return; }
+    if (act === "send-feedback") {
+      const topic = document.getElementById("topic")?.value || "อื่น ๆ";
+      const message = (document.getElementById("msg")?.value || "").trim();
+      const note = document.getElementById("fb-note");
+      if (!message) { if (note) note.textContent = "พิมพ์ข้อความก่อนนะ"; return; }
+      const result = await queueFeedback(topic, message);
+      if (note) note.textContent = result === "sent" ? "บันทึกแล้ว จะถูกรวบรวมไปอ่านเป็นรอบ" : "ตอนนี้ไม่มีเน็ต ข้อความถูกเก็บไว้ในเครื่อง จะส่งเมื่อมีเน็ต";
+      const box = document.getElementById("msg");
+      if (box) box.value = "";
+    }
+  }
+
+  async function boot() {
+    try {
+      const res = await fetch("words.json");
+      if (!res.ok) throw new Error("words");
+      const data = await res.json();
+      state.words = data.words || [];
+      state.byId = new Map(state.words.map((w) => [w.id, w]));
+      await openDb();
+      await loadProgress();
+      await loadOutbox();
+      window.addEventListener("online", () => flushOutbox());
+      await flushOutbox();
+      if ("serviceWorker" in navigator) {
+        try { await navigator.serviceWorker.register("./sw.js"); } catch { /* first load may be offline */ }
+      }
+      $app().addEventListener("click", onClick);
+      renderHome();
+    } catch (err) {
+      $app().innerHTML = `<div class="card"><h1>เปิดแอปไม่สำเร็จ</h1><p>ลองเปิดใหม่อีกครั้ง เมื่อมีเน็ตสักครู่ แล้วแอปจะจำรายการคำไว้ใช้ต่อได้</p></div>`;
+      console.error(err);
+    }
+  }
+  boot();
+})();

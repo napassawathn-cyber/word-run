@@ -1,0 +1,432 @@
+# Food cards from Food and Nutritional Chemistry only (v1).
+# Australian spelling (gelatinisation, caramelisation, glycaemic, crystallisation).
+
+def food():
+    cards = []
+    S = "Food and Nutritional Chemistry"
+
+    def add(**k):
+        k.setdefault("category", "food")
+        k.setdefault("source", S)
+        k.setdefault("picture", "none")
+        cards.append(k)
+
+    add(
+        id="food-denaturation", word="denaturation",
+        definition="the unfolding of a protein so that it loses its usual shape and, often, its function.",
+        thai="การเสียสภาพธรรมชาติของโปรตีน",
+        example="Heating the egg white causes denaturation of the proteins.",
+        collocation="protein denaturation",
+        family=["denaturation", "denature", "denatured"],
+        familyPrompt="The enzyme was _____ at 80 °C and lost activity.",
+        familyAnswer="denatured",
+        hint="de = undo + nature = the native shape → the protein leaves its natural fold",
+        paraphrase="the unfolding of a protein so it loses its usual shape",
+        picture="process", pictureId="denaturation",
+        related="denaturation-coagulation",
+    )
+    add(
+        id="food-bioavailability", word="bioavailability",
+        definition="how much of a nutrient the body can absorb and use.",
+        thai="ชีวปริมาณออกฤทธิ์ (ความสามารถที่ร่างกายดูดซึมและใช้ได้)",
+        example="Iron from meat has higher bioavailability than iron from spinach.",
+        collocation="higher bioavailability",
+        family=["bioavailability", "bioavailable"],
+        familyPrompt="Haem iron is more _____ than non-haem iron.",
+        familyAnswer="bioavailable",
+        hint="bio = living + available = able to be used → how much of the nutrient is actually available to the body",
+        paraphrase="the share of a nutrient that the body can actually absorb and use",
+    )
+    add(
+        id="food-maillard-reaction", word="Maillard reaction",
+        definition="a reaction between reducing sugars and amino acids that browns food and develops flavour during heating.",
+        thai="ปฏิกิริยาเมลลาร์ด (ทำให้เกิดสีน้ำตาลและกลิ่นรส)",
+        example="The brown colour of toasted bread comes from the Maillard reaction.",
+        collocation="the Maillard reaction",
+        family=["Maillard reaction", "Maillard browning"],
+        hint="named after Louis Maillard — not the same as caramelisation, because amino acids are involved as well as sugars",
+        paraphrase="the browning reaction between sugars and proteins that also makes roasted flavours",
+        related="maillard-caramelisation",
+    )
+    add(
+        id="food-gelatinisation", word="gelatinisation",
+        definition="the swelling of starch granules as they take up water and lose their crystalline structure when heated.",
+        thai="การเจลาติไนเซชัน (แป้งดูดน้ำและพองตัวเมื่อถูกความร้อน)",
+        example="Starch gelatinisation occurs when the granules absorb water and swell on heating.",
+        collocation="starch gelatinisation",
+        family=["gelatinisation", "gelatinise", "gelatinised"],
+        familyPrompt="The granules _____ at about 65 °C in this starch.",
+        familyAnswer="gelatinise",
+        hint="gelatin + -isation = becoming gel-like as starch swells; Australian spelling uses s, and this is not the same as gelation of a protein",
+        paraphrase="starch granules taking up water and swelling when heated",
+        picture="process", pictureId="gelatinisation",
+        related="gelatinisation-retrogradation",
+    )
+    add(
+        id="food-water-activity", word="water activity",
+        definition="a measure of how freely the water in a food is available for microbes and chemical reactions, written as aw.",
+        thai="ค่ากิจกรรมของน้ำ (aw)",
+        example="Lowering the water activity of a food can slow microbial growth.",
+        collocation="lowering the water activity",
+        family=["water activity"],
+        hint="not the same as moisture content — it is the water that is free enough to be used, often written aw",
+        paraphrase="how much of the water in a food is free for microbes or reactions to use",
+        related="water-activity-hygroscopic",
+    )
+    add(
+        id="food-emulsion", word="emulsion",
+        definition="a mixture in which tiny droplets of one liquid are spread through another, such as oil in water.",
+        thai="อิมัลชัน / ของเหลวสองชนิดที่หยดเล็กกระจายในอีกชนิด",
+        example="Mayonnaise is a stable oil-in-water emulsion.",
+        collocation="oil-in-water emulsion",
+        family=["emulsion", "emulsify", "emulsifier"],
+        familyPrompt="Lecithin can _____ oil in water.",
+        familyAnswer="emulsify",
+        hint="emulgere = to milk out — milk is a natural emulsion of fat droplets in water",
+        paraphrase="tiny droplets of one liquid held in another liquid",
+        picture="process", pictureId="emulsion",
+        related="emulsion-coalescence",
+    )
+    add(
+        id="food-rancidity", word="rancidity",
+        definition="the development of off-flavours and off-odours in fats and oils, usually by oxidation or by hydrolysis.",
+        thai="การหืน",
+        example="Exposure to light accelerated oxidative rancidity in the oil.",
+        collocation="oxidative rancidity",
+        family=["rancidity", "rancid"],
+        familyPrompt="The oil smelled _____ after two weeks at room temperature.",
+        familyAnswer="rancid",
+        hint="rancid = stale or sour fat — the fat has broken down and smells off",
+        paraphrase="fats going off and developing stale or sour flavours",
+        related="rancidity-peroxidation",
+    )
+    add(
+        id="food-antioxidant", word="antioxidant",
+        definition="a substance that slows oxidation, often by reacting with free radicals.",
+        thai="สารต้านออกซิเดชัน",
+        example="Tocopherols act as antioxidants in many vegetable oils.",
+        collocation="act as antioxidants",
+        family=["antioxidant", "antioxidants", "antioxidative"],
+        hint="anti = against + oxidant = something that oxidises → it fights oxidation",
+        paraphrase="a compound that slows down oxidative damage",
+        related="antioxidant-free-radical",
+    )
+    add(
+        id="food-hydrolysis", word="hydrolysis",
+        definition="the breaking of a chemical bond by reaction with water.",
+        thai="ไฮโดรลิซิส / การแยกพันธะด้วยน้ำ",
+        example="Acid hydrolysis of sucrose yields glucose and fructose.",
+        collocation="acid hydrolysis",
+        family=["hydrolysis", "hydrolyse", "hydrolytic"],
+        familyPrompt="_____ rancidity releases free fatty acids.",
+        familyAnswer="Hydrolytic",
+        hint="hydro = water + lysis = breaking → a bond is broken with the help of water",
+        paraphrase="splitting a molecule by adding water across a bond",
+        related="hydrolysis-reducing-sugar",
+    )
+    add(
+        id="food-caramelisation", word="caramelisation",
+        definition="the browning of sugars by heat, without the need for amino acids.",
+        thai="การคาราเมลไลซ์ / การน้ำตาลไหม้เป็นคาราเมล",
+        example="Caramelisation of sucrose requires higher temperatures than the Maillard reaction.",
+        collocation="caramelisation of sucrose",
+        family=["caramelisation", "caramelise", "caramel"],
+        familyPrompt="The sugar began to _____ at 160 °C.",
+        familyAnswer="caramelise",
+        hint="caramel + -isation; unlike the Maillard reaction, amino acids are not required; Australian spelling uses s",
+        paraphrase="sugars browning from heat alone, without protein",
+        related="maillard-caramelisation",
+    )
+    add(
+        id="food-retrogradation", word="retrogradation",
+        definition="the realignment of starch molecules as a gel ages, which can make it firmer or cause it to weep.",
+        thai="รีโทรเกรเดชันของแป้ง (แป้งจัดเรียงใหม่เมื่อเจลมีอายุ)",
+        example="Bread staling is partly caused by starch retrogradation.",
+        collocation="starch retrogradation",
+        family=["retrogradation", "retrograde"],
+        hint="retro = backwards + grade = step → the starch chains step back into more ordered structures after gelatinisation",
+        paraphrase="starch chains lining up again as a gel ages, which can stale bread",
+        related="gelatinisation-retrogradation",
+    )
+    add(
+        id="food-peroxidation", word="peroxidation",
+        definition="a chain reaction in which oxygen attacks unsaturated lipids and forms lipid peroxides.",
+        thai="เปอร์ออกซิเดชันของลิพิด",
+        example="Lipid peroxidation is faster when the oil is rich in unsaturated fatty acids.",
+        collocation="lipid peroxidation",
+        family=["peroxidation", "peroxide", "peroxidise"],
+        familyPrompt="The _____ value is one measure of early oxidation.",
+        familyAnswer="peroxide",
+        hint="peroxide = a compound with an O–O bond; peroxidation is the process that makes those products in fats",
+        paraphrase="oxygen attacking unsaturated fats in a chain reaction",
+        related="rancidity-peroxidation",
+    )
+    add(
+        id="food-hydrogenation", word="hydrogenation",
+        definition="the addition of hydrogen to unsaturated bonds in fats, which makes them more saturated and often more solid.",
+        thai="ไฮโดรจีเนชัน / การเติมไฮโดรเจนในไขมัน",
+        example="Partial hydrogenation of vegetable oil can produce trans fatty acids.",
+        collocation="partial hydrogenation",
+        family=["hydrogenation", "hydrogenate", "hydrogenated"],
+        familyPrompt="_____ fats are usually firmer at room temperature.",
+        familyAnswer="Hydrogenated",
+        hint="hydrogen + -ation = adding hydrogen across a double bond",
+        paraphrase="adding hydrogen to an oil to make it more saturated and firmer",
+        related="hydrogenation-unsaturated",
+    )
+    add(
+        id="food-carotenoid", word="carotenoid",
+        definition="a group of yellow, orange, or red plant pigments, some of which can be converted to vitamin A.",
+        thai="แคโรทีนอยด์",
+        example="Carotenoids give carrots and pumpkin their orange colour.",
+        collocation="plant carotenoids",
+        family=["carotenoid", "carotene", "carotenoids"],
+        hint="named from carrot (carota) — the orange pigment family",
+        paraphrase="the yellow-to-red plant pigments, some of which can form vitamin A",
+        related="carotenoid-polyphenol",
+    )
+    add(
+        id="food-polyphenol", word="polyphenol",
+        definition="a large group of plant compounds with several phenol groups; many act as antioxidants and contribute colour or astringency.",
+        thai="โพลีฟีนอล",
+        example="Tea and berries are rich in polyphenols.",
+        collocation="rich in polyphenols",
+        family=["polyphenol", "polyphenols", "polyphenolic"],
+        hint="poly = many + phenol = an aromatic ring with an –OH group",
+        paraphrase="plant compounds with many phenol groups, often antioxidant",
+        related="carotenoid-polyphenol",
+    )
+    add(
+        id="food-enzymatic-browning", word="enzymatic browning",
+        definition="the brown discoloration of cut fruit or vegetables caused by enzymes, especially polyphenol oxidase, acting on phenolic compounds in the presence of oxygen.",
+        thai="การเกิดสีน้ำตาลโดยเอนไซม์",
+        example="Lemon juice can slow enzymatic browning of sliced apples.",
+        collocation="slow enzymatic browning",
+        family=["enzymatic browning", "enzymic browning"],
+        hint="enzymatic = caused by an enzyme; this browning happens on a cut surface when oxygen and phenolics meet the enzyme — different from Maillard browning, which needs heat",
+        paraphrase="cut fruit going brown because an enzyme reacts with air",
+        related="maillard-caramelisation",
+    )
+    add(
+        id="food-glycaemic", word="glycaemic",
+        definition="relating to sugar in the blood; the glycaemic index ranks how quickly a carbohydrate food raises blood glucose.",
+        thai="ที่เกี่ยวกับน้ำตาลในเลือด (เช่น ค่าดัชนีไกลซีมิก)",
+        example="Foods with a high glycaemic index raise blood glucose more rapidly.",
+        collocation="glycaemic index",
+        family=["glycaemic", "glycaemia", "hyperglycaemia"],
+        hint="glyc = sugar + -aemic = in the blood; Australian spelling is glycaemic, not glycemic",
+        paraphrase="to do with blood sugar, as in the glycaemic index",
+    )
+    add(
+        id="food-fortification", word="fortification",
+        definition="the deliberate addition of one or more nutrients to a food to improve its nutritional value.",
+        thai="การเสริมสารอาหารในอาหาร",
+        example="Fortification of flour with folic acid is used in some countries to reduce neural-tube defects.",
+        collocation="fortification of flour",
+        family=["fortification", "fortify", "fortified"],
+        familyPrompt="The milk was _____ with vitamin D.",
+        familyAnswer="fortified",
+        hint="fortify = make stronger — here, the food is made nutritionally stronger by adding a nutrient",
+        paraphrase="adding a nutrient to a food on purpose to improve it",
+    )
+    add(
+        id="food-amphiphilic", word="amphiphilic",
+        definition="having both a water-loving part and a water-hating part in the same molecule, as in an emulsifier.",
+        thai="แอมฟิฟิลิก (มีทั้งส่วนชอบน้ำและส่วนไม่ชอบน้ำ)",
+        example="Lecithin is amphiphilic, so it can sit at an oil–water interface.",
+        collocation="amphiphilic emulsifier",
+        family=["amphiphilic", "amphiphile"],
+        hint="amphi = both + philic = loving → it ‘loves’ both oil and water, one end each",
+        paraphrase="a molecule with one end that likes water and one end that likes oil",
+        related="amphiphilic-hydrophobic",
+    )
+    add(
+        id="food-peptide", word="peptide",
+        definition="a short chain of amino acids joined by peptide bonds; proteins are long polypeptides.",
+        thai="เปปไทด์",
+        example="Hydrolysis of the protein released small peptides and free amino acids.",
+        collocation="small peptides",
+        family=["peptide", "peptides", "polypeptide"],
+        familyPrompt="A _____ is a long peptide chain.",
+        familyAnswer="polypeptide",
+        hint="peptos = digested or cooked → a short digested piece of a protein",
+        paraphrase="a short chain of amino acids",
+        related="peptide-hydrolysis",
+    )
+    add(
+        id="food-micronutrient", word="micronutrient",
+        definition="a nutrient needed only in small amounts, such as a vitamin or a mineral.",
+        thai="จุลสารอาหาร (วิตามินและแร่ธาตุ)",
+        example="Iodine is a micronutrient required for thyroid hormone synthesis.",
+        collocation="a micronutrient required",
+        family=["micronutrient", "micronutrients"],
+        hint="micro = small + nutrient → needed in small amounts, unlike protein, fat, or carbohydrate",
+        paraphrase="a vitamin or mineral needed only in small amounts",
+    )
+    add(
+        id="food-reducing-sugar", word="reducing sugar",
+        definition="a sugar that can donate electrons, because it has a free anomeric carbon; such sugars can take part in the Maillard reaction.",
+        thai="น้ำตาลรีดิวซ์",
+        example="Glucose is a reducing sugar, whereas sucrose is not until it is hydrolysed.",
+        collocation="a reducing sugar",
+        family=["reducing sugar", "reducing sugars"],
+        hint="reducing = it can reduce another substance (donate electrons); look for a free aldehyde or ketone group",
+        paraphrase="a sugar that can donate electrons and take part in Maillard browning",
+        related="hydrolysis-reducing-sugar",
+    )
+    add(
+        id="food-volatile", word="volatile",
+        definition="easily evaporated at ordinary temperatures; many aroma compounds are volatile.",
+        thai="ระเหยง่าย",
+        example="Many of the volatile compounds responsible for fresh-bread aroma are lost during stale storage.",
+        collocation="volatile compounds",
+        family=["volatile", "volatility", "volatilise"],
+        familyPrompt="The _____ of these flavour compounds is high at oven temperature.",
+        familyAnswer="volatility",
+        hint="volare = to fly → the molecule can ‘fly off’ into the air as an aroma",
+        paraphrase="a compound that evaporates easily and often carries aroma",
+    )
+    add(
+        id="food-unsaturated", word="unsaturated",
+        definition="containing one or more carbon–carbon double bonds, as in many plant oils.",
+        thai="ไม่อิ่มตัว (มีพันธะคู่)",
+        example="Highly unsaturated oils are more prone to peroxidation.",
+        collocation="unsaturated oils",
+        family=["unsaturated", "unsaturation", "saturate"],
+        familyPrompt="_____ of the fatty-acid chain increases the risk of oxidation.",
+        familyAnswer="Unsaturation",
+        hint="un- + saturated = not ‘full’ of hydrogen — a double bond is still open for more hydrogen (or for oxygen to attack)",
+        paraphrase="a fat or oil that still has double bonds and is not full of hydrogen",
+        related="hydrogenation-unsaturated",
+    )
+    add(
+        id="food-coagulation", word="coagulation",
+        definition="the clumping of denatured proteins into a solid or semi-solid network, as when an egg sets.",
+        thai="การจับตัวเป็นก้อนของโปรตีน",
+        example="Gentle heating causes coagulation of the egg proteins and sets the custard.",
+        collocation="coagulation of proteins",
+        family=["coagulation", "coagulate", "coagulated"],
+        familyPrompt="The milk _____ after acid was added.",
+        familyAnswer="coagulated",
+        hint="coagulate = clot or set — after proteins unfold, they can lock together into a network",
+        paraphrase="denatured proteins clumping together and setting, as in a cooked egg",
+        picture="process", pictureId="coagulation",
+        related="denaturation-coagulation",
+    )
+    add(
+        id="food-syneresis", word="syneresis",
+        definition="the leaking of liquid from a gel as the network contracts.",
+        thai="การขับน้ำออกจากเจล",
+        example="Syneresis in yoghurt appears as a layer of whey on the surface.",
+        collocation="syneresis in yoghurt",
+        family=["syneresis"],
+        hint="syn = together + eresis = a taking — the gel tightens and liquid is taken out",
+        paraphrase="liquid weeping out of a gel as it tightens, as in yoghurt",
+        related="gelatinisation-retrogradation",
+    )
+    add(
+        id="food-hydrophobic", word="hydrophobic",
+        definition="tending to avoid water; such groups cluster away from the aqueous phase.",
+        thai="ไม่ชอบน้ำ",
+        example="Hydrophobic amino-acid side chains often sit in the core of a folded protein.",
+        collocation="hydrophobic side chains",
+        family=["hydrophobic", "hydrophobicity", "hydrophobe"],
+        hint="hydro = water + phobic = fearing → water-fearing; the opposite is hydrophilic",
+        paraphrase="water-fearing; these parts of a molecule turn away from water",
+        related="amphiphilic-hydrophobic",
+    )
+    add(
+        id="food-crystallisation", word="crystallisation",
+        definition="the formation of a regular crystal structure from a liquid, solution, or melt, as when sugar or fat solidifies in an ordered way.",
+        thai="การตกผลึก",
+        example="Uncontrolled crystallisation of lactose can give ice cream a sandy texture.",
+        collocation="crystallisation of lactose",
+        family=["crystallisation", "crystallise", "crystalline"],
+        familyPrompt="The fat _____ in a more stable form after tempering.",
+        familyAnswer="crystallised",
+        hint="crystal + -isation = becoming a crystal; Australian spelling uses s",
+        paraphrase="molecules lining up into a regular solid, as in sugar or fat crystals",
+    )
+    add(
+        id="food-hygroscopic", word="hygroscopic",
+        definition="able to take up moisture from the surrounding air.",
+        thai="ดูดความชื้นจากอากาศได้",
+        example="Powdered sucrose is hygroscopic and can cake if it is stored in humid air.",
+        collocation="hygroscopic powder",
+        family=["hygroscopic", "hygroscopicity"],
+        hint="hygro = moisture + scopic = looking or taking towards → it pulls water out of the air",
+        paraphrase="able to pull moisture out of the air and become damp or caked",
+        related="water-activity-hygroscopic",
+    )
+    add(
+        id="food-amylose", word="amylose",
+        definition="the mostly unbranched, helical form of starch, made of glucose units joined by α-1,4 links.",
+        thai="อะไมโลส (แป้งสายตรง)",
+        example="Starches with a higher amylose content often form firmer gels.",
+        collocation="amylose content",
+        family=["amylose", "amylopectin", "amylose-rich"],
+        hint="amylon = starch + -ose = a sugar-like polymer; amylose is the straighter chain, amylopectin is the branched one",
+        paraphrase="the mostly straight-chain form of starch",
+        related="gelatinisation-retrogradation",
+    )
+    add(
+        id="food-digestibility", word="digestibility",
+        definition="how readily a food or nutrient can be broken down and absorbed in the digestive tract.",
+        thai="ความสามารถในการถูกย่อย",
+        example="Heat treatment can improve the digestibility of some legume proteins.",
+        collocation="improve the digestibility",
+        family=["digestibility", "digestible", "digest"],
+        familyPrompt="Raw starch is less _____ than cooked starch.",
+        familyAnswer="digestible",
+        hint="digest + -ability = how able the food is to be digested",
+        paraphrase="how easily a food can be broken down and absorbed",
+        related="bioavailability-digestibility",
+    )
+    add(
+        id="food-free-radical", word="free radical",
+        definition="an atom or molecule with an unpaired electron, which makes it highly reactive; free radicals can start lipid peroxidation.",
+        thai="อนุมูลอิสระ",
+        example="Antioxidants can donate an electron and so terminate a free-radical chain reaction.",
+        collocation="free-radical chain reaction",
+        family=["free radical", "free radicals", "free-radical"],
+        hint="free = not paired + radical = a reactive group → an unpaired electron looking for a partner, which can start a chain of damage",
+        paraphrase="a highly reactive molecule with an unpaired electron",
+        related="antioxidant-free-radical",
+    )
+    add(
+        id="food-chelation", word="chelation",
+        definition="the binding of a metal ion by a molecule that holds it at more than one point, like a claw.",
+        thai="คีเลชัน / การจับไอออนโลหะแบบตะกร้อ",
+        example="Phytic acid reduces iron bioavailability by chelation of the metal ion.",
+        collocation="chelation of the metal",
+        family=["chelation", "chelate", "chelating"],
+        familyPrompt="Citrate can _____ calcium in solution.",
+        familyAnswer="chelate",
+        hint="chele = claw → the molecule grips the metal ion as a claw would",
+        paraphrase="a molecule gripping a metal ion in a claw-like hold",
+    )
+    add(
+        id="food-viscosity", word="viscosity",
+        definition="a measure of a fluid’s resistance to flow; a more viscous fluid is thicker.",
+        thai="ความหนืด",
+        example="Starch gelatinisation increases the viscosity of the sauce.",
+        collocation="increases the viscosity",
+        family=["viscosity", "viscous", "viscoelastic"],
+        familyPrompt="The sauce became more _____ as it cooled.",
+        familyAnswer="viscous",
+        hint="viscum = birdlime, a sticky paste → how thick and slow-flowing a liquid is",
+        paraphrase="how thick a liquid is and how much it resists flow",
+    )
+    add(
+        id="food-water-holding-capacity", word="water-holding capacity",
+        definition="the amount of water a food matrix, such as meat or a gel, can retain under a defined condition.",
+        thai="ความสามารถในการอุ้มน้ำ",
+        example="Protein denaturation during cooking can reduce the water-holding capacity of meat.",
+        collocation="water-holding capacity of meat",
+        family=["water-holding capacity", "water holding capacity"],
+        hint="how much water the food can hold on to, not the same as water activity (which is how free that water is)",
+        paraphrase="how much water a food structure can keep hold of",
+        related="water-activity-hygroscopic",
+    )
+
+    return cards
