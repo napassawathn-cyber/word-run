@@ -132,7 +132,7 @@ def formal():
         family=["examine", "examination", "examined"],
         familyPrompt="Closer _____ of the plates revealed mixed growth.",
         familyAnswer="examination",
-        hint="ex = out + amine = weigh or test → test it thoroughly",
+        hint="from Latin examen, a means of weighing or testing — look at it carefully, as if weighing it",
         informal="look closely at",
     )
     add(
@@ -144,7 +144,7 @@ def formal():
         family=["consider", "consideration", "considerable"],
         familyPrompt="This factor deserves further _____.",
         familyAnswer="consideration",
-        hint="con = together + sider = look at (from ‘sidus’, star) → look at it from all sides",
+        hint="from Latin considerare = to look at closely — think it over from all sides before you judge",
         informal="think carefully about",
     )
     add(
@@ -156,7 +156,7 @@ def formal():
         family=["discuss", "discussion", "discussed"],
         familyPrompt="A brief _____ of error sources is included below.",
         familyAnswer="discussion",
-        hint="dis = apart + cuss = shake → shake the idea out in the open",
+        hint="dis = apart + Latin quatere = to shake → shake an idea apart in order to examine it",
         informal="talk about",
     )
     add(
@@ -223,7 +223,7 @@ def formal():
         thai="เพิ่มขึ้น",
         example="Absorbance increased in a linear fashion with concentration.",
         collocation="increase with concentration",
-        family=["increase", "increased", "increase"],
+        family=["increase", "increased", "increasing"],
         hint="in = into + crease = grow → grow larger",
         informal="go up",
         related="increase-decrease",
@@ -249,7 +249,7 @@ def formal():
         family=["maintain", "maintenance", "maintained"],
         familyPrompt="Regular _____ of the pH meter is required.",
         familyAnswer="maintenance",
-        hint="main = keep in hand + tain = hold → hold it steady",
+        hint="Latin manu = hand + tenere = hold → hold it in the hand and keep it going",
         informal="keep at the same level",
         related="maintain-sustain",
     )
@@ -321,7 +321,7 @@ def formal():
         family=["commence", "commencement", "commenced"],
         familyPrompt="_____ of the trial is scheduled for Monday.",
         familyAnswer="Commencement",
-        hint="com = together + mence = begin → begin formally",
+        hint="from Latin initiare = to begin (with com-) → begin in a formal or planned way",
         informal="start",
     )
     add(
@@ -486,7 +486,7 @@ def formal():
         family=["inhibit", "inhibition", "inhibitor"],
         familyPrompt="The zone of _____ was measured in millimetres.",
         familyAnswer="inhibition",
-        hint="in = in + habit = hold → hold the process in",
+        hint="in- + Latin habere = to hold → hold the process back",
         informal="hold back / slow down",
         related="attenuate-inhibit",
     )
@@ -632,7 +632,7 @@ def formal():
         family=["interpret", "interpretation", "interpreted"],
         familyPrompt="An alternative _____ is that the assay lacked power.",
         familyAnswer="interpretation",
-        hint="inter = between + pret = explain → explain what sits between the data and the claim",
+        hint="from Latin interpres = a go-between or explainer — say what the data mean",
         informal="explain the meaning of",
     )
     add(
@@ -843,7 +843,7 @@ def formal():
         family=["relevant", "relevance", "irrelevant"],
         familyPrompt="The _____ of this test to food safety is clear.",
         familyAnswer="relevance",
-        hint="re = again + lev = lift or raise → raised again because it matters here",
+        hint="from Latin relevare = to raise up — something lifted up as worth attending to here",
         informal="closely connected to the topic",
     )
     add(
@@ -935,7 +935,7 @@ def formal():
         family=["compile", "compilation", "compiled"],
         familyPrompt="A _____ of the raw counts is in Appendix A.",
         familyAnswer="compilation",
-        hint="com = together + pile = stack → stack the pieces together",
+        hint="from Latin compilare = to collect or gather together",
         informal="collect and organise",
     )
     add(
@@ -1078,7 +1078,7 @@ def formal():
         family=["restore", "restoration", "restored"],
         familyPrompt="Complete _____ of activity was not achieved.",
         familyAnswer="restoration",
-        hint="re = again + store = place → place it back as it was",
+        hint="re = again + Latin staurare = set up → put it back as it was (the ‘store’ is not the English word for a shop)",
         informal="put back to an earlier state",
     )
     add(
@@ -1090,7 +1090,7 @@ def formal():
         family=["prohibit", "prohibition", "prohibited"],
         familyPrompt="There is a strict _____ on open flames in this room.",
         familyAnswer="prohibition",
-        hint="pro = in front + habit = hold → hold it back by a rule",
+        hint="pro- + Latin habere = to hold → hold it back by a rule",
         informal="officially not allow",
     )
     add(

@@ -13,7 +13,7 @@ def food():
 
     add(
         id="food-denaturation", word="denaturation",
-        definition="the unfolding of a protein so that it loses its usual shape and, often, its function.",
+        definition="the unfolding of a protein so that it loses its usual shape and, often, its function, without breaking the amino-acid sequence.",
         thai="การเสียสภาพธรรมชาติของโปรตีน",
         example="Heating the egg white causes denaturation of the proteins.",
         collocation="protein denaturation",
@@ -64,7 +64,7 @@ def food():
     )
     add(
         id="food-water-activity", word="water activity",
-        definition="a measure of how freely the water in a food is available for microbes and chemical reactions, written as aw.",
+        definition="a measure (aw) of how available the water in a food is for microbes and reactions: the vapour pressure of that water compared with pure water.",
         thai="ค่ากิจกรรมของน้ำ (aw)",
         example="Lowering the water activity of a food can slow microbial growth.",
         collocation="lowering the water activity",
@@ -249,7 +249,7 @@ def food():
         family=["peptide", "peptides", "polypeptide"],
         familyPrompt="A _____ is a long peptide chain.",
         familyAnswer="polypeptide",
-        hint="peptos = digested or cooked → a short digested piece of a protein",
+        hint="from Greek pepsis = digestion — a short chain of amino acids (a protein is a long polypeptide)",
         paraphrase="a short chain of amino acids",
         related="peptide-hydrolysis",
     )
@@ -354,7 +354,7 @@ def food():
         example="Powdered sucrose is hygroscopic and can cake if it is stored in humid air.",
         collocation="hygroscopic powder",
         family=["hygroscopic", "hygroscopicity"],
-        hint="hygro = moisture + scopic = looking or taking towards → it pulls water out of the air",
+        hint="hygro = moisture; named from a hygroscope, an instrument that shows dampness — the powder takes up water from the air",
         paraphrase="able to pull moisture out of the air and become damp or caked",
         related="water-activity-hygroscopic",
     )
@@ -389,7 +389,7 @@ def food():
         example="Antioxidants can donate an electron and so terminate a free-radical chain reaction.",
         collocation="free-radical chain reaction",
         family=["free radical", "free radicals", "free-radical"],
-        hint="free = not paired + radical = a reactive group → an unpaired electron looking for a partner, which can start a chain of damage",
+        hint="a radical not bound in a molecule, with an unpaired electron, so it is highly reactive and can start a chain of damage",
         paraphrase="a highly reactive molecule with an unpaired electron",
         related="antioxidant-free-radical",
     )

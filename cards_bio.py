@@ -28,7 +28,7 @@ def bio():
     )
     add(
         id="bio-virulence", word="virulence", source=M,
-        definition="how severely a microbe can cause disease.",
+        definition="the degree to which a microbe can cause disease.",
         thai="ความรุนแรงในการก่อโรค",
         example="This strain has higher virulence than the laboratory strain.",
         collocation="higher virulence",
@@ -53,8 +53,8 @@ def bio():
     )
     add(
         id="bio-commensal", word="commensal", source=M,
-        definition="an organism that lives on or in a host and normally causes no harm.",
-        thai="จุลินทรีย์ที่อาศัยร่วมโดยไม่ก่อโรค",
+        definition="an organism that lives with a host, benefits from the host, and normally neither helps nor harms it.",
+        thai="จุลินทรีย์ที่ได้ประโยชน์จากโฮสต์ โดยโฮสต์ไม่เป็นประโยชน์หรือโทษ",
         example="Many skin commensals can become opportunistic pathogens if the barrier is broken.",
         collocation="skin commensals",
         family=["commensal", "commensals", "commensalism"],
@@ -92,7 +92,7 @@ def bio():
         example="The antibody titre rose sharply after the second dose.",
         collocation="antibody titre",
         family=["titre", "titres"],
-        hint="related to ‘title’ or ‘heading’ a value — it is the highest dilution that still gives a reaction; Australian spelling is titre, not titer",
+        hint="from French titre = a standard, or the fineness of gold — here, a standard measure of concentration; Australian spelling is titre, not titer",
         paraphrase="how concentrated an antibody or virus is, measured by dilution",
     )
     add(
@@ -148,7 +148,7 @@ def bio():
         family=["isolate", "isolation", "isolated"],
         familyPrompt="_____ of a pure culture took 48 hours.",
         familyAnswer="Isolation",
-        hint="in = not + solus-related ‘isle’ / isolated = set apart → an organism set apart from the mixed specimen",
+        hint="from Italian isola / Latin insula = island → set apart, like something on its own island",
         paraphrase="a pure culture taken out from a mixed sample",
         related="inoculum-isolate",
     )
@@ -191,7 +191,7 @@ def bio():
         id="bio-selective-medium", word="selective medium", source=M,
         definition="a growth medium that allows some organisms to grow while suppressing others.",
         thai="อาหารเลี้ยงเชื้อแบบเลือก",
-        example="MacConkey agar is a selective medium for Gram-negative enteric bacteria.",
+        example="MacConkey agar is a selective medium for Gram-negative enteric bacteria, and it also distinguishes lactose fermenters.",
         collocation="a selective medium",
         family=["selective medium", "selective", "selectivity"],
         hint="selective = it chooses — the medium chooses who may grow",
@@ -226,8 +226,8 @@ def bio():
         id="bio-assay", word="assay", source=M,
         definition="a laboratory test that measures the presence or amount of a substance or activity.",
         thai="การทดสอบวัดปริมาณหรือกิจกรรม",
-        example="An ELISA assay was used to detect toxin in the culture supernatant.",
-        collocation="an ELISA assay",
+        example="An enzyme-linked immunosorbent assay (ELISA) was used to detect toxin in the culture supernatant.",
+        collocation="run an assay",
         family=["assay", "assayed", "assaying"],
         hint="from French ‘essayer’ = to try or test → a formal lab test, not a casual check",
         paraphrase="a lab test that measures how much of something is there",
@@ -284,7 +284,7 @@ def bio():
     )
     add(
         id="bio-cytokine", word="cytokine", source=I,
-        definition="a signalling protein that immune cells use to communicate.",
+        definition="a soluble signalling protein that cells, especially immune cells, use to communicate.",
         thai="ไซโตไคน์ (สารสื่อของเซลล์ภูมิคุ้มกัน)",
         example="Macrophages release cytokines to recruit other immune cells to the infection site.",
         collocation="release cytokines",

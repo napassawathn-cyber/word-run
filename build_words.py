@@ -9,6 +9,7 @@ from pathlib import Path
 from cards_formal import formal
 from cards_bio import bio
 from cards_food import food
+from pronunciations import PRON
 
 ROOT = Path(__file__).resolve().parent
 DROP_FORMAL = {"formal-therefore", "formal-widespread", "formal-sustain"}
@@ -111,6 +112,9 @@ def normalise(card: dict) -> dict:
         raise ValueError(f"{out['id']} has picture flag but no pictureId")
     form = form_in_example(out)
     out["clozeAnswer"] = form or out["word"]
+    if out["id"] not in PRON:
+        raise ValueError(f"{out['id']} missing pronunciation")
+    out["pronunciation"] = PRON[out["id"]]
     return out
 
 

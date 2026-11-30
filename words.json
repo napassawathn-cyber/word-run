@@ -29,7 +29,8 @@
       "related": null,
       "familyPrompt": "The _____ of the trial delayed the results by a week.",
       "familyAnswer": "postponement",
-      "clozeAnswer": "postpone"
+      "clozeAnswer": "postpone",
+      "pronunciation": "pos-PONE"
     },
     {
       "id": "formal-investigate",
@@ -53,7 +54,8 @@
       "related": null,
       "familyPrompt": "A full _____ of the contamination is now under way.",
       "familyAnswer": "investigation",
-      "clozeAnswer": "investigate"
+      "clozeAnswer": "investigate",
+      "pronunciation": "in-VES-ti-gate"
     },
     {
       "id": "formal-obtain",
@@ -77,7 +79,8 @@
       "related": "obtain-acquire",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "obtained"
+      "clozeAnswer": "obtained",
+      "pronunciation": "uhb-TAIN"
     },
     {
       "id": "formal-continue",
@@ -101,7 +104,8 @@
       "related": null,
       "familyPrompt": "A _____ of this trend would raise the final count.",
       "familyAnswer": "continuation",
-      "clozeAnswer": "continued"
+      "clozeAnswer": "continued",
+      "pronunciation": "con-TIN-yoo"
     },
     {
       "id": "formal-conduct",
@@ -125,7 +129,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "conducted"
+      "clozeAnswer": "conducted",
+      "pronunciation": "con-DUCT"
     },
     {
       "id": "formal-establish",
@@ -149,7 +154,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "established"
+      "clozeAnswer": "established",
+      "pronunciation": "i-STAB-lish"
     },
     {
       "id": "formal-ensure",
@@ -173,7 +179,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "ensure"
+      "clozeAnswer": "ensure",
+      "pronunciation": "en-SHOR"
     },
     {
       "id": "formal-require",
@@ -197,7 +204,8 @@
       "related": null,
       "familyPrompt": "Sterile technique is a basic _____ in this practical.",
       "familyAnswer": "requirement",
-      "clozeAnswer": "requires"
+      "clozeAnswer": "requires",
+      "pronunciation": "ri-QUIRE"
     },
     {
       "id": "formal-provide",
@@ -221,7 +229,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "provides"
+      "clozeAnswer": "provides",
+      "pronunciation": "pruh-VIDE"
     },
     {
       "id": "formal-demonstrate",
@@ -245,7 +254,8 @@
       "related": null,
       "familyPrompt": "This is a clear _____ of product inhibition.",
       "familyAnswer": "demonstration",
-      "clozeAnswer": "demonstrate"
+      "clozeAnswer": "demonstrate",
+      "pronunciation": "DEM-uhn-strate"
     },
     {
       "id": "formal-examine",
@@ -261,7 +271,7 @@
         "examination",
         "examined"
       ],
-      "hint": "ex = out + amine = weigh or test → test it thoroughly",
+      "hint": "from Latin examen, a means of weighing or testing — look at it carefully, as if weighing it",
       "picture": "none",
       "pictureId": null,
       "informal": "look closely at",
@@ -269,7 +279,8 @@
       "related": null,
       "familyPrompt": "Closer _____ of the plates revealed mixed growth.",
       "familyAnswer": "examination",
-      "clozeAnswer": "examined"
+      "clozeAnswer": "examined",
+      "pronunciation": "ig-ZAM-in"
     },
     {
       "id": "formal-consider",
@@ -285,7 +296,7 @@
         "consideration",
         "considerable"
       ],
-      "hint": "con = together + sider = look at (from ‘sidus’, star) → look at it from all sides",
+      "hint": "from Latin considerare = to look at closely — think it over from all sides before you judge",
       "picture": "none",
       "pictureId": null,
       "informal": "think carefully about",
@@ -293,7 +304,8 @@
       "related": null,
       "familyPrompt": "This factor deserves further _____.",
       "familyAnswer": "consideration",
-      "clozeAnswer": "consider"
+      "clozeAnswer": "consider",
+      "pronunciation": "con-SID-er"
     },
     {
       "id": "formal-discuss",
@@ -309,7 +321,7 @@
         "discussion",
         "discussed"
       ],
-      "hint": "dis = apart + cuss = shake → shake the idea out in the open",
+      "hint": "dis = apart + Latin quatere = to shake → shake an idea apart in order to examine it",
       "picture": "none",
       "pictureId": null,
       "informal": "talk about",
@@ -317,7 +329,8 @@
       "related": null,
       "familyPrompt": "A brief _____ of error sources is included below.",
       "familyAnswer": "discussion",
-      "clozeAnswer": "discusses"
+      "clozeAnswer": "discusses",
+      "pronunciation": "di-SCUSS"
     },
     {
       "id": "formal-request",
@@ -341,7 +354,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "requested"
+      "clozeAnswer": "requested",
+      "pronunciation": "ri-QUEST"
     },
     {
       "id": "formal-determine",
@@ -365,7 +379,8 @@
       "related": "determine-calculate",
       "familyPrompt": "Accurate _____ of moisture is essential here.",
       "familyAnswer": "determination",
-      "clozeAnswer": "determined"
+      "clozeAnswer": "determined",
+      "pronunciation": "di-TER-min"
     },
     {
       "id": "formal-indicate",
@@ -389,7 +404,8 @@
       "related": null,
       "familyPrompt": "This is a useful _____ of spoilage.",
       "familyAnswer": "indicator",
-      "clozeAnswer": "indicates"
+      "clozeAnswer": "indicates",
+      "pronunciation": "IN-di-cate"
     },
     {
       "id": "formal-propose",
@@ -413,7 +429,8 @@
       "related": null,
       "familyPrompt": "The _____ was to repeat the trial at a lower dose.",
       "familyAnswer": "proposal",
-      "clozeAnswer": "propose"
+      "clozeAnswer": "propose",
+      "pronunciation": "pruh-POSE"
     },
     {
       "id": "formal-decrease",
@@ -437,7 +454,8 @@
       "related": "increase-decrease",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "decreased"
+      "clozeAnswer": "decreased",
+      "pronunciation": "di-CREASE"
     },
     {
       "id": "formal-increase",
@@ -450,7 +468,8 @@
       "collocation": "increase with concentration",
       "family": [
         "increase",
-        "increased"
+        "increased",
+        "increasing"
       ],
       "hint": "in = into + crease = grow → grow larger",
       "picture": "none",
@@ -460,7 +479,8 @@
       "related": "increase-decrease",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "increased"
+      "clozeAnswer": "increased",
+      "pronunciation": "in-CREASE"
     },
     {
       "id": "formal-eliminate",
@@ -484,7 +504,8 @@
       "related": null,
       "familyPrompt": "Complete _____ of the contaminant was not achieved.",
       "familyAnswer": "elimination",
-      "clozeAnswer": "eliminate"
+      "clozeAnswer": "eliminate",
+      "pronunciation": "i-LIM-i-nate"
     },
     {
       "id": "formal-maintain",
@@ -500,7 +521,7 @@
         "maintenance",
         "maintained"
       ],
-      "hint": "main = keep in hand + tain = hold → hold it steady",
+      "hint": "Latin manu = hand + tenere = hold → hold it in the hand and keep it going",
       "picture": "none",
       "pictureId": null,
       "informal": "keep at the same level",
@@ -508,7 +529,8 @@
       "related": "maintain-sustain",
       "familyPrompt": "Regular _____ of the pH meter is required.",
       "familyAnswer": "maintenance",
-      "clozeAnswer": "maintains"
+      "clozeAnswer": "maintains",
+      "pronunciation": "mayn-TAIN"
     },
     {
       "id": "formal-constitute",
@@ -532,7 +554,8 @@
       "related": null,
       "familyPrompt": "Starch is a major _____ of the flour.",
       "familyAnswer": "constituent",
-      "clozeAnswer": "constitute"
+      "clozeAnswer": "constitute",
+      "pronunciation": "CON-sti-tyoot"
     },
     {
       "id": "formal-calculate",
@@ -556,7 +579,8 @@
       "related": "determine-calculate",
       "familyPrompt": "Show each _____ clearly in the results table.",
       "familyAnswer": "calculation",
-      "clozeAnswer": "calculated"
+      "clozeAnswer": "calculated",
+      "pronunciation": "CAL-cyu-late"
     },
     {
       "id": "formal-approximately",
@@ -580,7 +604,8 @@
       "related": null,
       "familyPrompt": "Give an _____ if the exact figure is not known.",
       "familyAnswer": "approximation",
-      "clozeAnswer": "approximately"
+      "clozeAnswer": "approximately",
+      "pronunciation": "uh-PROX-si-mit-lee"
     },
     {
       "id": "formal-sufficient",
@@ -604,7 +629,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "sufficient"
+      "clozeAnswer": "sufficient",
+      "pronunciation": "suh-FISH-uhnt"
     },
     {
       "id": "formal-utilise",
@@ -628,7 +654,8 @@
       "related": null,
       "familyPrompt": "Better _____ of the leftover fraction would reduce waste.",
       "familyAnswer": "utilisation",
-      "clozeAnswer": "utilise"
+      "clozeAnswer": "utilise",
+      "pronunciation": "YOO-ti-lize"
     },
     {
       "id": "formal-commence",
@@ -644,7 +671,7 @@
         "commencement",
         "commenced"
       ],
-      "hint": "com = together + mence = begin → begin formally",
+      "hint": "from Latin initiare = to begin (with com-) → begin in a formal or planned way",
       "picture": "none",
       "pictureId": null,
       "informal": "start",
@@ -652,7 +679,8 @@
       "related": null,
       "familyPrompt": "_____ of the trial is scheduled for Monday.",
       "familyAnswer": "Commencement",
-      "clozeAnswer": "commence"
+      "clozeAnswer": "commence",
+      "pronunciation": "cuh-MENCE"
     },
     {
       "id": "formal-conclude",
@@ -676,7 +704,8 @@
       "related": null,
       "familyPrompt": "The main _____ is stated in the final paragraph.",
       "familyAnswer": "conclusion",
-      "clozeAnswer": "conclude"
+      "clozeAnswer": "conclude",
+      "pronunciation": "con-CLUDE"
     },
     {
       "id": "formal-assess",
@@ -700,7 +729,8 @@
       "related": null,
       "familyPrompt": "Risk _____ must be completed before the practical.",
       "familyAnswer": "assessment",
-      "clozeAnswer": "assess"
+      "clozeAnswer": "assess",
+      "pronunciation": "uh-SESS"
     },
     {
       "id": "formal-analyse",
@@ -724,7 +754,8 @@
       "related": null,
       "familyPrompt": "Further _____ is needed to confirm the peak identity.",
       "familyAnswer": "analysis",
-      "clozeAnswer": "analysed"
+      "clozeAnswer": "analysed",
+      "pronunciation": "AN-uh-lize"
     },
     {
       "id": "formal-significant",
@@ -748,7 +779,8 @@
       "related": "significant-substantial",
       "familyPrompt": "The _____ of this change is still unclear.",
       "familyAnswer": "significance",
-      "clozeAnswer": "significant"
+      "clozeAnswer": "significant",
+      "pronunciation": "sig-NIF-i-kuhnt"
     },
     {
       "id": "formal-subsequent",
@@ -771,7 +803,8 @@
       "related": "prior-subsequent",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Subsequent"
+      "clozeAnswer": "Subsequent",
+      "pronunciation": "SUB-si-kwuhnt"
     },
     {
       "id": "formal-prior",
@@ -795,7 +828,8 @@
       "related": "prior-subsequent",
       "familyPrompt": "Safety takes _____ over speed in this procedure.",
       "familyAnswer": "priority",
-      "clozeAnswer": "prior"
+      "clozeAnswer": "prior",
+      "pronunciation": "PRY-or"
     },
     {
       "id": "formal-initial",
@@ -819,7 +853,8 @@
       "related": null,
       "familyPrompt": "_____ the reaction by adding the enzyme.",
       "familyAnswer": "Initiate",
-      "clozeAnswer": "initial"
+      "clozeAnswer": "initial",
+      "pronunciation": "i-NISH-uhl"
     },
     {
       "id": "formal-consequently",
@@ -843,7 +878,8 @@
       "related": "consequently-therefore",
       "familyPrompt": "A possible _____ is underestimation of the true value.",
       "familyAnswer": "consequence",
-      "clozeAnswer": "consequently"
+      "clozeAnswer": "consequently",
+      "pronunciation": "CON-si-kwuhnt-lee"
     },
     {
       "id": "formal-substantial",
@@ -867,7 +903,8 @@
       "related": "significant-substantial",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "substantial"
+      "clozeAnswer": "substantial",
+      "pronunciation": "sub-STAN-shuhl"
     },
     {
       "id": "formal-essential",
@@ -891,7 +928,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "essential"
+      "clozeAnswer": "essential",
+      "pronunciation": "i-SEN-shuhl"
     },
     {
       "id": "formal-inherent",
@@ -915,7 +953,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "inherent"
+      "clozeAnswer": "inherent",
+      "pronunciation": "in-HEHR-uhnt"
     },
     {
       "id": "formal-attenuate",
@@ -939,7 +978,8 @@
       "related": "attenuate-inhibit",
       "familyPrompt": "_____ of the pathogen is a classic vaccine strategy.",
       "familyAnswer": "Attenuation",
-      "clozeAnswer": "attenuate"
+      "clozeAnswer": "attenuate",
+      "pronunciation": "uh-TEN-yoo-ate"
     },
     {
       "id": "formal-inhibit",
@@ -955,7 +995,7 @@
         "inhibition",
         "inhibitor"
       ],
-      "hint": "in = in + habit = hold → hold the process in",
+      "hint": "in- + Latin habere = to hold → hold the process back",
       "picture": "none",
       "pictureId": null,
       "informal": "hold back / slow down",
@@ -963,7 +1003,8 @@
       "related": "attenuate-inhibit",
       "familyPrompt": "The zone of _____ was measured in millimetres.",
       "familyAnswer": "inhibition",
-      "clozeAnswer": "inhibit"
+      "clozeAnswer": "inhibit",
+      "pronunciation": "in-HIB-it"
     },
     {
       "id": "formal-facilitate",
@@ -987,7 +1028,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "facilitates"
+      "clozeAnswer": "facilitates",
+      "pronunciation": "fuh-SIL-i-tate"
     },
     {
       "id": "formal-enhance",
@@ -1011,7 +1053,8 @@
       "related": null,
       "familyPrompt": "Flavour _____ was greatest at 80 °C.",
       "familyAnswer": "enhancement",
-      "clozeAnswer": "enhance"
+      "clozeAnswer": "enhance",
+      "pronunciation": "en-HAHNCE"
     },
     {
       "id": "formal-omit",
@@ -1035,7 +1078,8 @@
       "related": "omit-exclude",
       "familyPrompt": "This _____ may have biased the count downwards.",
       "familyAnswer": "omission",
-      "clozeAnswer": "omits"
+      "clozeAnswer": "omits",
+      "pronunciation": "oh-MIT"
     },
     {
       "id": "formal-precede",
@@ -1059,7 +1103,8 @@
       "related": null,
       "familyPrompt": "In the _____ step, the sample was cooled on ice.",
       "familyAnswer": "preceding",
-      "clozeAnswer": "precedes"
+      "clozeAnswer": "precedes",
+      "pronunciation": "pri-SEED"
     },
     {
       "id": "formal-exceed",
@@ -1083,7 +1128,8 @@
       "related": null,
       "familyPrompt": "_____ heat will denature the enzyme.",
       "familyAnswer": "Excessive",
-      "clozeAnswer": "exceed"
+      "clozeAnswer": "exceed",
+      "pronunciation": "ik-SEED"
     },
     {
       "id": "formal-restrict",
@@ -1107,7 +1153,8 @@
       "related": null,
       "familyPrompt": "A dietary _____ was applied during the trial.",
       "familyAnswer": "restriction",
-      "clozeAnswer": "restricted"
+      "clozeAnswer": "restricted",
+      "pronunciation": "ri-STRICT"
     },
     {
       "id": "formal-acquire",
@@ -1131,7 +1178,8 @@
       "related": "obtain-acquire",
       "familyPrompt": "Data _____ took longer than planned.",
       "familyAnswer": "acquisition",
-      "clozeAnswer": "acquired"
+      "clozeAnswer": "acquired",
+      "pronunciation": "uh-QUIRE"
     },
     {
       "id": "formal-derive",
@@ -1155,7 +1203,8 @@
       "related": null,
       "familyPrompt": "A _____ of this compound is used as a standard.",
       "familyAnswer": "derivative",
-      "clozeAnswer": "derived"
+      "clozeAnswer": "derived",
+      "pronunciation": "di-RIVE"
     },
     {
       "id": "formal-illustrate",
@@ -1179,7 +1228,8 @@
       "related": null,
       "familyPrompt": "This is an _____ example of product inhibition.",
       "familyAnswer": "illustrative",
-      "clozeAnswer": "illustrates"
+      "clozeAnswer": "illustrates",
+      "pronunciation": "IL-uh-strate"
     },
     {
       "id": "formal-emphasise",
@@ -1203,7 +1253,8 @@
       "related": null,
       "familyPrompt": "The _____ in this unit is on safe laboratory practice.",
       "familyAnswer": "emphasis",
-      "clozeAnswer": "emphasise"
+      "clozeAnswer": "emphasise",
+      "pronunciation": "EM-fuh-size"
     },
     {
       "id": "formal-clarify",
@@ -1227,7 +1278,8 @@
       "related": null,
       "familyPrompt": "Further _____ was requested by the marker.",
       "familyAnswer": "clarification",
-      "clozeAnswer": "clarify"
+      "clozeAnswer": "clarify",
+      "pronunciation": "CLA-ri-fy"
     },
     {
       "id": "formal-interpret",
@@ -1243,7 +1295,7 @@
         "interpretation",
         "interpreted"
       ],
-      "hint": "inter = between + pret = explain → explain what sits between the data and the claim",
+      "hint": "from Latin interpres = a go-between or explainer — say what the data mean",
       "picture": "none",
       "pictureId": null,
       "informal": "explain the meaning of",
@@ -1251,7 +1303,8 @@
       "related": null,
       "familyPrompt": "An alternative _____ is that the assay lacked power.",
       "familyAnswer": "interpretation",
-      "clozeAnswer": "interpret"
+      "clozeAnswer": "interpret",
+      "pronunciation": "in-TER-pret"
     },
     {
       "id": "formal-predict",
@@ -1275,7 +1328,8 @@
       "related": null,
       "familyPrompt": "This outcome was not _____.",
       "familyAnswer": "predictable",
-      "clozeAnswer": "predicts"
+      "clozeAnswer": "predicts",
+      "pronunciation": "pri-DICT"
     },
     {
       "id": "formal-confirm",
@@ -1299,7 +1353,8 @@
       "related": "confirm-verify",
       "familyPrompt": "_____ by PCR is still required.",
       "familyAnswer": "Confirmation",
-      "clozeAnswer": "confirm"
+      "clozeAnswer": "confirm",
+      "pronunciation": "con-FIRM"
     },
     {
       "id": "formal-distinguish",
@@ -1323,7 +1378,8 @@
       "related": null,
       "familyPrompt": "Make a clear _____ between accuracy and precision.",
       "familyAnswer": "distinction",
-      "clozeAnswer": "distinguish"
+      "clozeAnswer": "distinguish",
+      "pronunciation": "di-STING-gwish"
     },
     {
       "id": "formal-identify",
@@ -1347,7 +1403,8 @@
       "related": null,
       "familyPrompt": "Species _____ took two days.",
       "familyAnswer": "identification",
-      "clozeAnswer": "identify"
+      "clozeAnswer": "identify",
+      "pronunciation": "i-DEN-ti-fy"
     },
     {
       "id": "formal-outline",
@@ -1371,7 +1428,8 @@
       "related": "outline-summarise",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "outlines"
+      "clozeAnswer": "outlines",
+      "pronunciation": "OUT-line"
     },
     {
       "id": "formal-summarise",
@@ -1395,7 +1453,8 @@
       "related": "outline-summarise",
       "familyPrompt": "A one-page _____ is enough for the appendix.",
       "familyAnswer": "summary",
-      "clozeAnswer": "summarises"
+      "clozeAnswer": "summarises",
+      "pronunciation": "SUM-uh-rize"
     },
     {
       "id": "formal-substitute",
@@ -1419,7 +1478,8 @@
       "related": null,
       "familyPrompt": "No suitable _____ was available on the day.",
       "familyAnswer": "substitute",
-      "clozeAnswer": "substituted"
+      "clozeAnswer": "substituted",
+      "pronunciation": "SUB-sti-tyoot"
     },
     {
       "id": "formal-compensate",
@@ -1443,7 +1503,8 @@
       "related": null,
       "familyPrompt": "This is only partial _____ for the lost activity.",
       "familyAnswer": "compensation",
-      "clozeAnswer": "compensate"
+      "clozeAnswer": "compensate",
+      "pronunciation": "COM-pen-sate"
     },
     {
       "id": "formal-contribute",
@@ -1467,7 +1528,8 @@
       "related": null,
       "familyPrompt": "Lipid oxidation is a major _____ to off-flavour.",
       "familyAnswer": "contributor",
-      "clozeAnswer": "contribute"
+      "clozeAnswer": "contribute",
+      "pronunciation": "con-TRIB-yoot"
     },
     {
       "id": "formal-fluctuate",
@@ -1491,7 +1553,8 @@
       "related": null,
       "familyPrompt": "Daily _____ in pH were recorded.",
       "familyAnswer": "fluctuations",
-      "clozeAnswer": "fluctuated"
+      "clozeAnswer": "fluctuated",
+      "pronunciation": "FLUK-choo-ate"
     },
     {
       "id": "formal-consistent",
@@ -1515,7 +1578,8 @@
       "related": null,
       "familyPrompt": "The _____ of the two methods was acceptable.",
       "familyAnswer": "consistency",
-      "clozeAnswer": "consistent"
+      "clozeAnswer": "consistent",
+      "pronunciation": "con-SIS-tuhnt"
     },
     {
       "id": "formal-discrepancy",
@@ -1539,7 +1603,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "discrepancy"
+      "clozeAnswer": "discrepancy",
+      "pronunciation": "di-SKREP-uhn-see"
     },
     {
       "id": "formal-hypothesis",
@@ -1563,7 +1628,8 @@
       "related": null,
       "familyPrompt": "The authors _____ that pH is the main factor.",
       "familyAnswer": "hypothesise",
-      "clozeAnswer": "hypothesis"
+      "clozeAnswer": "hypothesis",
+      "pronunciation": "hy-POTH-i-sis"
     },
     {
       "id": "formal-implication",
@@ -1587,7 +1653,8 @@
       "related": null,
       "familyPrompt": "These results _____ a need for tighter temperature control.",
       "familyAnswer": "imply",
-      "clozeAnswer": "implication"
+      "clozeAnswer": "implication",
+      "pronunciation": "im-pli-CAY-shuhn"
     },
     {
       "id": "formal-limitation",
@@ -1611,7 +1678,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "limitation"
+      "clozeAnswer": "limitation",
+      "pronunciation": "lim-i-TAY-shuhn"
     },
     {
       "id": "formal-methodology",
@@ -1635,7 +1703,8 @@
       "related": null,
       "familyPrompt": "A _____ weakness is the lack of a true blank.",
       "familyAnswer": "methodological",
-      "clozeAnswer": "methodology"
+      "clozeAnswer": "methodology",
+      "pronunciation": "meth-uh-DOL-uh-jee"
     },
     {
       "id": "formal-phenomenon",
@@ -1659,7 +1728,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "phenomenon"
+      "clozeAnswer": "phenomenon",
+      "pronunciation": "fuh-NOM-uh-non"
     },
     {
       "id": "formal-relevant",
@@ -1675,7 +1745,7 @@
         "relevance",
         "irrelevant"
       ],
-      "hint": "re = again + lev = lift or raise → raised again because it matters here",
+      "hint": "from Latin relevare = to raise up — something lifted up as worth attending to here",
       "picture": "none",
       "pictureId": null,
       "informal": "closely connected to the topic",
@@ -1683,7 +1753,8 @@
       "related": null,
       "familyPrompt": "The _____ of this test to food safety is clear.",
       "familyAnswer": "relevance",
-      "clozeAnswer": "relevant"
+      "clozeAnswer": "relevant",
+      "pronunciation": "REL-uh-vuhnt"
     },
     {
       "id": "formal-valid",
@@ -1707,7 +1778,8 @@
       "related": "valid-reliable",
       "familyPrompt": "We still need to _____ the new assay against the reference method.",
       "familyAnswer": "validate",
-      "clozeAnswer": "valid"
+      "clozeAnswer": "valid",
+      "pronunciation": "VAL-id"
     },
     {
       "id": "formal-reliable",
@@ -1731,7 +1803,8 @@
       "related": "valid-reliable",
       "familyPrompt": "The _____ of the counts improved after staff training.",
       "familyAnswer": "reliability",
-      "clozeAnswer": "reliable"
+      "clozeAnswer": "reliable",
+      "pronunciation": "ri-LY-uh-buhl"
     },
     {
       "id": "formal-negligible",
@@ -1755,7 +1828,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "negligible"
+      "clozeAnswer": "negligible",
+      "pronunciation": "NEG-li-juh-buhl"
     },
     {
       "id": "formal-tentative",
@@ -1779,7 +1853,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "tentative"
+      "clozeAnswer": "tentative",
+      "pronunciation": "TEN-tuh-tiv"
     },
     {
       "id": "formal-explicit",
@@ -1803,7 +1878,8 @@
       "related": "explicit-implicit",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "explicit"
+      "clozeAnswer": "explicit",
+      "pronunciation": "ik-SPLIS-it"
     },
     {
       "id": "formal-implicit",
@@ -1827,7 +1903,8 @@
       "related": "explicit-implicit",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "implicit"
+      "clozeAnswer": "implicit",
+      "pronunciation": "im-PLIS-it"
     },
     {
       "id": "formal-allocate",
@@ -1851,7 +1928,8 @@
       "related": null,
       "familyPrompt": "The _____ of bench space was uneven.",
       "familyAnswer": "allocation",
-      "clozeAnswer": "allocated"
+      "clozeAnswer": "allocated",
+      "pronunciation": "AL-uh-cate"
     },
     {
       "id": "formal-compile",
@@ -1867,7 +1945,7 @@
         "compilation",
         "compiled"
       ],
-      "hint": "com = together + pile = stack → stack the pieces together",
+      "hint": "from Latin compilare = to collect or gather together",
       "picture": "none",
       "pictureId": null,
       "informal": "collect and organise",
@@ -1875,7 +1953,8 @@
       "related": null,
       "familyPrompt": "A _____ of the raw counts is in Appendix A.",
       "familyAnswer": "compilation",
-      "clozeAnswer": "compiled"
+      "clozeAnswer": "compiled",
+      "pronunciation": "cuhm-PILE"
     },
     {
       "id": "formal-extract",
@@ -1899,7 +1978,8 @@
       "related": null,
       "familyPrompt": "Solvent _____ was repeated twice.",
       "familyAnswer": "extraction",
-      "clozeAnswer": "extracted"
+      "clozeAnswer": "extracted",
+      "pronunciation": "ik-STRACT"
     },
     {
       "id": "formal-infer",
@@ -1923,7 +2003,8 @@
       "related": null,
       "familyPrompt": "This _____ is only valid if the blank is stable.",
       "familyAnswer": "inference",
-      "clozeAnswer": "infer"
+      "clozeAnswer": "infer",
+      "pronunciation": "in-FER"
     },
     {
       "id": "formal-justify",
@@ -1947,7 +2028,8 @@
       "related": null,
       "familyPrompt": "A brief _____ of the sample size is needed.",
       "familyAnswer": "justification",
-      "clozeAnswer": "justify"
+      "clozeAnswer": "justify",
+      "pronunciation": "JUS-ti-fy"
     },
     {
       "id": "formal-modify",
@@ -1971,7 +2053,8 @@
       "related": "modify-transform",
       "familyPrompt": "A minor _____ reduced the run time.",
       "familyAnswer": "modification",
-      "clozeAnswer": "modified"
+      "clozeAnswer": "modified",
+      "pronunciation": "MOD-i-fy"
     },
     {
       "id": "formal-monitor",
@@ -1995,7 +2078,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "monitored"
+      "clozeAnswer": "monitored",
+      "pronunciation": "MON-i-ter"
     },
     {
       "id": "formal-minimise",
@@ -2019,7 +2103,8 @@
       "related": null,
       "familyPrompt": "Keep the delay to a _____.",
       "familyAnswer": "minimum",
-      "clozeAnswer": "minimise"
+      "clozeAnswer": "minimise",
+      "pronunciation": "MIN-i-mize"
     },
     {
       "id": "formal-verify",
@@ -2043,7 +2128,8 @@
       "related": "confirm-verify",
       "familyPrompt": "Independent _____ of the counts is recommended.",
       "familyAnswer": "verification",
-      "clozeAnswer": "verified"
+      "clozeAnswer": "verified",
+      "pronunciation": "VE-ri-fy"
     },
     {
       "id": "formal-yield",
@@ -2067,7 +2153,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "yielded"
+      "clozeAnswer": "yielded",
+      "pronunciation": "YEELD"
     },
     {
       "id": "formal-underlie",
@@ -2091,7 +2178,8 @@
       "related": null,
       "familyPrompt": "The _____ mechanism is still unclear.",
       "familyAnswer": "underlying",
-      "clozeAnswer": "underlie"
+      "clozeAnswer": "underlie",
+      "pronunciation": "un-der-LIE"
     },
     {
       "id": "formal-transform",
@@ -2115,7 +2203,8 @@
       "related": "modify-transform",
       "familyPrompt": "This _____ is not reversible on cooling.",
       "familyAnswer": "transformation",
-      "clozeAnswer": "transforms"
+      "clozeAnswer": "transforms",
+      "pronunciation": "trans-FORM"
     },
     {
       "id": "formal-submit",
@@ -2139,7 +2228,8 @@
       "related": null,
       "familyPrompt": "Late _____ will not be marked.",
       "familyAnswer": "submission",
-      "clozeAnswer": "submitted"
+      "clozeAnswer": "submitted",
+      "pronunciation": "sub-MIT"
     },
     {
       "id": "formal-restore",
@@ -2155,7 +2245,7 @@
         "restoration",
         "restored"
       ],
-      "hint": "re = again + store = place → place it back as it was",
+      "hint": "re = again + Latin staurare = set up → put it back as it was (the ‘store’ is not the English word for a shop)",
       "picture": "none",
       "pictureId": null,
       "informal": "put back to an earlier state",
@@ -2163,7 +2253,8 @@
       "related": null,
       "familyPrompt": "Complete _____ of activity was not achieved.",
       "familyAnswer": "restoration",
-      "clozeAnswer": "restore"
+      "clozeAnswer": "restore",
+      "pronunciation": "ri-STORE"
     },
     {
       "id": "formal-prohibit",
@@ -2179,7 +2270,7 @@
         "prohibition",
         "prohibited"
       ],
-      "hint": "pro = in front + habit = hold → hold it back by a rule",
+      "hint": "pro- + Latin habere = to hold → hold it back by a rule",
       "picture": "none",
       "pictureId": null,
       "informal": "officially not allow",
@@ -2187,7 +2278,8 @@
       "related": null,
       "familyPrompt": "There is a strict _____ on open flames in this room.",
       "familyAnswer": "prohibition",
-      "clozeAnswer": "prohibited"
+      "clozeAnswer": "prohibited",
+      "pronunciation": "pruh-HIB-it"
     },
     {
       "id": "formal-residual",
@@ -2211,7 +2303,8 @@
       "related": null,
       "familyPrompt": "A sticky _____ was left on the glassware.",
       "familyAnswer": "residue",
-      "clozeAnswer": "Residual"
+      "clozeAnswer": "Residual",
+      "pronunciation": "ri-ZIJ-oo-uhl"
     },
     {
       "id": "formal-criterion",
@@ -2234,7 +2327,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "criterion"
+      "clozeAnswer": "criterion",
+      "pronunciation": "cry-TEER-ee-uhn"
     },
     {
       "id": "formal-variable",
@@ -2258,7 +2352,8 @@
       "related": null,
       "familyPrompt": "There was little _____ between replicates.",
       "familyAnswer": "variation",
-      "clozeAnswer": "variable"
+      "clozeAnswer": "variable",
+      "pronunciation": "VAIR-ee-uh-buhl"
     },
     {
       "id": "formal-predominant",
@@ -2282,7 +2377,8 @@
       "related": null,
       "familyPrompt": "Gram-positive rods were _____ in the smear.",
       "familyAnswer": "predominant",
-      "clozeAnswer": "predominant"
+      "clozeAnswer": "predominant",
+      "pronunciation": "pri-DOM-i-nuhnt"
     },
     {
       "id": "formal-conventional",
@@ -2306,7 +2402,8 @@
       "related": "conventional-novel",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "conventional"
+      "clozeAnswer": "conventional",
+      "pronunciation": "con-VEN-shuh-nuhl"
     },
     {
       "id": "formal-novel",
@@ -2330,7 +2427,8 @@
       "related": "conventional-novel",
       "familyPrompt": "The _____ of the approach is its shorter run time.",
       "familyAnswer": "novelty",
-      "clozeAnswer": "novel"
+      "clozeAnswer": "novel",
+      "pronunciation": "NOV-uhl"
     },
     {
       "id": "formal-intervene",
@@ -2354,7 +2452,8 @@
       "related": null,
       "familyPrompt": "No further _____ was required.",
       "familyAnswer": "intervention",
-      "clozeAnswer": "intervene"
+      "clozeAnswer": "intervene",
+      "pronunciation": "in-ter-VEEN"
     },
     {
       "id": "formal-reveal",
@@ -2378,7 +2477,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "revealed"
+      "clozeAnswer": "revealed",
+      "pronunciation": "ri-VEEL"
     },
     {
       "id": "formal-exclude",
@@ -2402,7 +2502,8 @@
       "related": "omit-exclude",
       "familyPrompt": "The _____ criteria are listed in Table 2.",
       "familyAnswer": "exclusion",
-      "clozeAnswer": "excluded"
+      "clozeAnswer": "excluded",
+      "pronunciation": "ik-SKLOOD"
     },
     {
       "id": "bio-inoculum",
@@ -2426,14 +2527,15 @@
       "related": "inoculum-isolate",
       "familyPrompt": "_____ the plate with a sterile loop.",
       "familyAnswer": "Inoculate",
-      "clozeAnswer": "inoculum"
+      "clozeAnswer": "inoculum",
+      "pronunciation": "i-NOK-yuh-luhm"
     },
     {
       "id": "bio-virulence",
       "word": "virulence",
       "category": "bio",
       "source": "Diagnostic Microbiology",
-      "definition": "how severely a microbe can cause disease.",
+      "definition": "the degree to which a microbe can cause disease.",
       "thai": "ความรุนแรงในการก่อโรค",
       "example": "This strain has higher virulence than the laboratory strain.",
       "collocation": "higher virulence",
@@ -2450,7 +2552,8 @@
       "related": null,
       "familyPrompt": "The laboratory strain is relatively _____.",
       "familyAnswer": "avirulent",
-      "clozeAnswer": "virulence"
+      "clozeAnswer": "virulence",
+      "pronunciation": "VI-ruh-luhns"
     },
     {
       "id": "bio-susceptibility",
@@ -2474,15 +2577,16 @@
       "related": "sensitivity-specificity",
       "familyPrompt": "The isolate was _____ to gentamicin.",
       "familyAnswer": "susceptible",
-      "clozeAnswer": "susceptibility"
+      "clozeAnswer": "susceptibility",
+      "pronunciation": "suh-sep-tuh-BIL-i-tee"
     },
     {
       "id": "bio-commensal",
       "word": "commensal",
       "category": "bio",
       "source": "Diagnostic Microbiology",
-      "definition": "an organism that lives on or in a host and normally causes no harm.",
-      "thai": "จุลินทรีย์ที่อาศัยร่วมโดยไม่ก่อโรค",
+      "definition": "an organism that lives with a host, benefits from the host, and normally neither helps nor harms it.",
+      "thai": "จุลินทรีย์ที่ได้ประโยชน์จากโฮสต์ โดยโฮสต์ไม่เป็นประโยชน์หรือโทษ",
       "example": "Many skin commensals can become opportunistic pathogens if the barrier is broken.",
       "collocation": "skin commensals",
       "family": [
@@ -2498,7 +2602,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "commensals"
+      "clozeAnswer": "commensals",
+      "pronunciation": "kuh-MEN-suhl"
     },
     {
       "id": "bio-fastidious",
@@ -2521,7 +2626,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "fastidious"
+      "clozeAnswer": "fastidious",
+      "pronunciation": "fa-STID-ee-uhs"
     },
     {
       "id": "bio-haemolysis",
@@ -2545,7 +2651,8 @@
       "related": null,
       "familyPrompt": "The isolate was strongly _____ on blood agar.",
       "familyAnswer": "haemolytic",
-      "clozeAnswer": "haemolysis"
+      "clozeAnswer": "haemolysis",
+      "pronunciation": "hee-MOL-i-sis"
     },
     {
       "id": "bio-titre",
@@ -2560,7 +2667,7 @@
         "titre",
         "titres"
       ],
-      "hint": "related to ‘title’ or ‘heading’ a value — it is the highest dilution that still gives a reaction; Australian spelling is titre, not titer",
+      "hint": "from French titre = a standard, or the fineness of gold — here, a standard measure of concentration; Australian spelling is titre, not titer",
       "picture": "none",
       "pictureId": null,
       "informal": null,
@@ -2568,7 +2675,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "titre"
+      "clozeAnswer": "titre",
+      "pronunciation": "TY-tuh"
     },
     {
       "id": "bio-colonisation",
@@ -2592,7 +2700,8 @@
       "related": "colonisation-contamination",
       "familyPrompt": "The organism can _____ medical devices.",
       "familyAnswer": "colonise",
-      "clozeAnswer": "colonisation"
+      "clozeAnswer": "colonisation",
+      "pronunciation": "col-uh-ny-SA-tion"
     },
     {
       "id": "bio-opportunistic",
@@ -2616,7 +2725,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "opportunistic"
+      "clozeAnswer": "opportunistic",
+      "pronunciation": "op-uh-too-NIS-tic"
     },
     {
       "id": "bio-specimen",
@@ -2639,7 +2749,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "specimen"
+      "clozeAnswer": "specimen",
+      "pronunciation": "SPESS-i-muhn"
     },
     {
       "id": "bio-aseptic",
@@ -2662,7 +2773,8 @@
       "related": "aseptic-contamination",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Aseptic"
+      "clozeAnswer": "Aseptic",
+      "pronunciation": "ay-SEP-tic"
     },
     {
       "id": "bio-isolate",
@@ -2678,7 +2790,7 @@
         "isolation",
         "isolated"
       ],
-      "hint": "in = not + solus-related ‘isle’ / isolated = set apart → an organism set apart from the mixed specimen",
+      "hint": "from Italian isola / Latin insula = island → set apart, like something on its own island",
       "picture": "none",
       "pictureId": null,
       "informal": null,
@@ -2686,7 +2798,8 @@
       "related": "inoculum-isolate",
       "familyPrompt": "_____ of a pure culture took 48 hours.",
       "familyAnswer": "Isolation",
-      "clozeAnswer": "isolate"
+      "clozeAnswer": "isolate",
+      "pronunciation": "EYE-suh-late"
     },
     {
       "id": "bio-serotype",
@@ -2710,7 +2823,8 @@
       "related": null,
       "familyPrompt": "The isolate was _____ as Enteritidis.",
       "familyAnswer": "serotyped",
-      "clozeAnswer": "serotypes"
+      "clozeAnswer": "serotypes",
+      "pronunciation": "SEER-uh-type"
     },
     {
       "id": "bio-facultative",
@@ -2732,7 +2846,8 @@
       "related": "facultative-anaerobe",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "facultative"
+      "clozeAnswer": "facultative",
+      "pronunciation": "FAK-uhl-tuh-tiv"
     },
     {
       "id": "bio-enrichment",
@@ -2756,7 +2871,8 @@
       "related": null,
       "familyPrompt": "_____ media help fastidious organisms to grow.",
       "familyAnswer": "Enriched",
-      "clozeAnswer": "enrichment"
+      "clozeAnswer": "enrichment",
+      "pronunciation": "en-RICH-muhnt"
     },
     {
       "id": "bio-selective-medium",
@@ -2765,7 +2881,7 @@
       "source": "Diagnostic Microbiology",
       "definition": "a growth medium that allows some organisms to grow while suppressing others.",
       "thai": "อาหารเลี้ยงเชื้อแบบเลือก",
-      "example": "MacConkey agar is a selective medium for Gram-negative enteric bacteria.",
+      "example": "MacConkey agar is a selective medium for Gram-negative enteric bacteria, and it also distinguishes lactose fermenters.",
       "collocation": "a selective medium",
       "family": [
         "selective medium",
@@ -2780,7 +2896,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "selective medium"
+      "clozeAnswer": "selective medium",
+      "pronunciation": "se-LEC-tive MEE-dee-uhm"
     },
     {
       "id": "bio-viable",
@@ -2804,7 +2921,8 @@
       "related": null,
       "familyPrompt": "Heat treatment reduced _____ by two log units.",
       "familyAnswer": "viability",
-      "clozeAnswer": "viable"
+      "clozeAnswer": "viable",
+      "pronunciation": "VY-uh-buhl"
     },
     {
       "id": "bio-anaerobe",
@@ -2828,7 +2946,8 @@
       "related": "facultative-anaerobe",
       "familyPrompt": "The culture was grown under _____ conditions.",
       "familyAnswer": "anaerobic",
-      "clozeAnswer": "anaerobic"
+      "clozeAnswer": "anaerobic",
+      "pronunciation": "AN-uh-robe"
     },
     {
       "id": "bio-assay",
@@ -2837,8 +2956,8 @@
       "source": "Diagnostic Microbiology",
       "definition": "a laboratory test that measures the presence or amount of a substance or activity.",
       "thai": "การทดสอบวัดปริมาณหรือกิจกรรม",
-      "example": "An ELISA assay was used to detect toxin in the culture supernatant.",
-      "collocation": "an ELISA assay",
+      "example": "An enzyme-linked immunosorbent assay (ELISA) was used to detect toxin in the culture supernatant.",
+      "collocation": "run an assay",
       "family": [
         "assay",
         "assayed",
@@ -2852,7 +2971,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "assay"
+      "clozeAnswer": "assay",
+      "pronunciation": "ASS-ay"
     },
     {
       "id": "bio-specificity",
@@ -2876,7 +2996,8 @@
       "related": "sensitivity-specificity",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "specificity"
+      "clozeAnswer": "specificity",
+      "pronunciation": "spess-i-FIS-i-tee"
     },
     {
       "id": "bio-sensitivity",
@@ -2899,7 +3020,8 @@
       "related": "sensitivity-specificity",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "sensitivity"
+      "clozeAnswer": "sensitivity",
+      "pronunciation": "sen-si-TIV-i-tee"
     },
     {
       "id": "bio-coagulase",
@@ -2923,7 +3045,8 @@
       "related": "coagulase-coagulation",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "coagulase"
+      "clozeAnswer": "coagulase",
+      "pronunciation": "coh-AG-yuh-laze"
     },
     {
       "id": "bio-opsonisation",
@@ -2947,14 +3070,15 @@
       "related": null,
       "familyPrompt": "An antibody can act as an _____.",
       "familyAnswer": "opsonin",
-      "clozeAnswer": "Opsonisation"
+      "clozeAnswer": "Opsonisation",
+      "pronunciation": "op-so-ni-SA-tion"
     },
     {
       "id": "bio-cytokine",
       "word": "cytokine",
       "category": "bio",
       "source": "Immunology",
-      "definition": "a signalling protein that immune cells use to communicate.",
+      "definition": "a soluble signalling protein that cells, especially immune cells, use to communicate.",
       "thai": "ไซโตไคน์ (สารสื่อของเซลล์ภูมิคุ้มกัน)",
       "example": "Macrophages release cytokines to recruit other immune cells to the infection site.",
       "collocation": "release cytokines",
@@ -2971,7 +3095,8 @@
       "related": "cytokine-chemotaxis",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "cytokines"
+      "clozeAnswer": "cytokines",
+      "pronunciation": "SY-tuh-kine"
     },
     {
       "id": "bio-epitope",
@@ -2994,7 +3119,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "epitopes"
+      "clozeAnswer": "epitopes",
+      "pronunciation": "EP-i-tope"
     },
     {
       "id": "bio-adjuvant",
@@ -3017,7 +3143,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "adjuvants"
+      "clozeAnswer": "adjuvants",
+      "pronunciation": "AJ-uh-vuhnt"
     },
     {
       "id": "bio-complement",
@@ -3041,7 +3168,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Complement"
+      "clozeAnswer": "Complement",
+      "pronunciation": "COM-pli-muhnt"
     },
     {
       "id": "bio-phagocytosis",
@@ -3065,7 +3193,8 @@
       "related": "opsonisation-phagocytosis",
       "familyPrompt": "Neutrophils are professional _____.",
       "familyAnswer": "phagocytes",
-      "clozeAnswer": "phagocytosis"
+      "clozeAnswer": "phagocytosis",
+      "pronunciation": "fag-uh-sy-TOH-sis"
     },
     {
       "id": "bio-hypersensitivity",
@@ -3088,7 +3217,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "hypersensitivity"
+      "clozeAnswer": "hypersensitivity",
+      "pronunciation": "hy-per-sen-si-TIV-i-tee"
     },
     {
       "id": "bio-immunoglobulin",
@@ -3111,7 +3241,8 @@
       "related": "immunoglobulin-isotype",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "immunoglobulin"
+      "clozeAnswer": "immunoglobulin",
+      "pronunciation": "im-yuh-noh-GLOB-yuh-lin"
     },
     {
       "id": "bio-affinity",
@@ -3134,7 +3265,8 @@
       "related": "affinity-avidity",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Affinity"
+      "clozeAnswer": "Affinity",
+      "pronunciation": "uh-FIN-i-tee"
     },
     {
       "id": "bio-tolerance",
@@ -3158,7 +3290,8 @@
       "related": "tolerance-autoimmunity",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "tolerance"
+      "clozeAnswer": "tolerance",
+      "pronunciation": "TOL-uh-ruhns"
     },
     {
       "id": "bio-autoimmunity",
@@ -3182,7 +3315,8 @@
       "related": "tolerance-autoimmunity",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "autoimmunity"
+      "clozeAnswer": "autoimmunity",
+      "pronunciation": "aw-toh-i-MYOO-ni-tee"
     },
     {
       "id": "bio-isotype",
@@ -3206,7 +3340,8 @@
       "related": "immunoglobulin-isotype",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "isotype"
+      "clozeAnswer": "isotype",
+      "pronunciation": "EYE-suh-type"
     },
     {
       "id": "bio-neutralisation",
@@ -3230,7 +3365,8 @@
       "related": null,
       "familyPrompt": "The antiserum can _____ the toxin in vitro.",
       "familyAnswer": "neutralise",
-      "clozeAnswer": "Neutralising"
+      "clozeAnswer": "Neutralising",
+      "pronunciation": "new-truh-ly-SA-tion"
     },
     {
       "id": "bio-leucocyte",
@@ -3254,7 +3390,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "leucocyte"
+      "clozeAnswer": "leucocyte",
+      "pronunciation": "LOO-kuh-site"
     },
     {
       "id": "bio-antigen-presentation",
@@ -3278,7 +3415,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "antigen presentation"
+      "clozeAnswer": "antigen presentation",
+      "pronunciation": "AN-ti-jen pre-zen-TAY-shuhn"
     },
     {
       "id": "bio-apoptosis",
@@ -3301,7 +3439,8 @@
       "related": null,
       "familyPrompt": "_____ cells are cleared by phagocytes.",
       "familyAnswer": "Apoptotic",
-      "clozeAnswer": "apoptosis"
+      "clozeAnswer": "apoptosis",
+      "pronunciation": "ap-op-TOH-sis"
     },
     {
       "id": "bio-innate",
@@ -3323,7 +3462,8 @@
       "related": "innate-adaptive",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "innate"
+      "clozeAnswer": "innate",
+      "pronunciation": "i-NATE"
     },
     {
       "id": "bio-adaptive",
@@ -3347,7 +3487,8 @@
       "related": "innate-adaptive",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "adaptive"
+      "clozeAnswer": "adaptive",
+      "pronunciation": "uh-DAP-tiv"
     },
     {
       "id": "bio-anergy",
@@ -3370,7 +3511,8 @@
       "related": "tolerance-autoimmunity",
       "familyPrompt": "The lymphocytes became _____ after repeated stimulation without costimulation.",
       "familyAnswer": "anergic",
-      "clozeAnswer": "anergy"
+      "clozeAnswer": "anergy",
+      "pronunciation": "AN-er-jee"
     },
     {
       "id": "bio-monoclonal",
@@ -3394,7 +3536,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "monoclonal"
+      "clozeAnswer": "monoclonal",
+      "pronunciation": "mon-uh-CLOH-nuhl"
     },
     {
       "id": "bio-chemotaxis",
@@ -3418,7 +3561,8 @@
       "related": "cytokine-chemotaxis",
       "familyPrompt": "The chemokine is a _____ signal for the cells.",
       "familyAnswer": "chemotactic",
-      "clozeAnswer": "chemotaxis"
+      "clozeAnswer": "chemotaxis",
+      "pronunciation": "kee-moh-TAX-is"
     },
     {
       "id": "bio-attenuation",
@@ -3442,7 +3586,8 @@
       "related": "attenuate-inhibit",
       "familyPrompt": "Live vaccines are made by _____ of the wild-type organism.",
       "familyAnswer": "attenuation",
-      "clozeAnswer": "attenuated"
+      "clozeAnswer": "attenuated",
+      "pronunciation": "uh-ten-yoo-AY-shuhn"
     },
     {
       "id": "bio-transpiration",
@@ -3466,7 +3611,8 @@
       "related": "transpiration-stomata",
       "familyPrompt": "Water _____ through the stomata when they are open.",
       "familyAnswer": "transpires",
-      "clozeAnswer": "transpiration"
+      "clozeAnswer": "transpiration",
+      "pronunciation": "tran-spi-RAY-shuhn"
     },
     {
       "id": "bio-meristem",
@@ -3489,7 +3635,8 @@
       "related": null,
       "familyPrompt": "_____ tissue remains able to divide.",
       "familyAnswer": "Meristematic",
-      "clozeAnswer": "meristem"
+      "clozeAnswer": "meristem",
+      "pronunciation": "MER-i-stem"
     },
     {
       "id": "bio-osmoregulation",
@@ -3513,7 +3660,8 @@
       "related": "osmoregulation-homeostasis",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "osmoregulation"
+      "clozeAnswer": "osmoregulation",
+      "pronunciation": "oz-moh-reg-yuh-LAY-shuhn"
     },
     {
       "id": "bio-stomata",
@@ -3537,7 +3685,8 @@
       "related": "transpiration-stomata",
       "familyPrompt": "_____ conductance falls when the plant is drought-stressed.",
       "familyAnswer": "Stomatal",
-      "clozeAnswer": "stomata"
+      "clozeAnswer": "stomata",
+      "pronunciation": "STOH-muh-tuh"
     },
     {
       "id": "bio-homeostasis",
@@ -3560,7 +3709,8 @@
       "related": "osmoregulation-homeostasis",
       "familyPrompt": "This is a _____ response to a rise in temperature.",
       "familyAnswer": "homeostatic",
-      "clozeAnswer": "homeostasis"
+      "clozeAnswer": "homeostasis",
+      "pronunciation": "hoh-mee-oh-STAY-sis"
     },
     {
       "id": "bio-xylem",
@@ -3582,7 +3732,8 @@
       "related": "xylem-phloem",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "xylem"
+      "clozeAnswer": "xylem",
+      "pronunciation": "ZY-lem"
     },
     {
       "id": "bio-phloem",
@@ -3604,7 +3755,8 @@
       "related": "xylem-phloem",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "phloem"
+      "clozeAnswer": "phloem",
+      "pronunciation": "FLOH-em"
     },
     {
       "id": "bio-photoperiod",
@@ -3627,7 +3779,8 @@
       "related": null,
       "familyPrompt": "Flowering in this species is under _____ control.",
       "familyAnswer": "photoperiodic",
-      "clozeAnswer": "photoperiod"
+      "clozeAnswer": "photoperiod",
+      "pronunciation": "foh-toh-PEER-ee-uhd"
     },
     {
       "id": "bio-turgor",
@@ -3650,7 +3803,8 @@
       "related": "turgor-cuticle",
       "familyPrompt": "Well-watered cells become _____.",
       "familyAnswer": "turgid",
-      "clozeAnswer": "turgor"
+      "clozeAnswer": "turgor",
+      "pronunciation": "TUR-guh"
     },
     {
       "id": "bio-auxin",
@@ -3673,7 +3827,8 @@
       "related": "auxin-tropism",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "auxin"
+      "clozeAnswer": "auxin",
+      "pronunciation": "AWK-sin"
     },
     {
       "id": "bio-cambium",
@@ -3696,7 +3851,8 @@
       "related": "meristem-cambium",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "cambium"
+      "clozeAnswer": "cambium",
+      "pronunciation": "KAM-bee-uhm"
     },
     {
       "id": "bio-lignification",
@@ -3720,7 +3876,8 @@
       "related": null,
       "familyPrompt": "_____ cells give the stem its rigidity.",
       "familyAnswer": "Lignified",
-      "clozeAnswer": "Lignification"
+      "clozeAnswer": "Lignification",
+      "pronunciation": "lig-ni-fi-CAY-shuhn"
     },
     {
       "id": "bio-diploid",
@@ -3743,7 +3900,8 @@
       "related": "diploid-gamete",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "diploid"
+      "clozeAnswer": "diploid",
+      "pronunciation": "DIP-loyd"
     },
     {
       "id": "bio-gamete",
@@ -3767,7 +3925,8 @@
       "related": "diploid-gamete",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "gametes"
+      "clozeAnswer": "gametes",
+      "pronunciation": "GAM-eet"
     },
     {
       "id": "bio-morphology",
@@ -3791,7 +3950,8 @@
       "related": null,
       "familyPrompt": "The two species are _____ distinct.",
       "familyAnswer": "morphologically",
-      "clozeAnswer": "morphology"
+      "clozeAnswer": "morphology",
+      "pronunciation": "mor-PHOL-uh-jee"
     },
     {
       "id": "bio-sessile",
@@ -3813,7 +3973,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "sessile"
+      "clozeAnswer": "sessile",
+      "pronunciation": "SESS-ile"
     },
     {
       "id": "bio-mutualism",
@@ -3837,7 +3998,8 @@
       "related": null,
       "familyPrompt": "This is a _____ relationship: both partners gain.",
       "familyAnswer": "mutualistic",
-      "clozeAnswer": "mutualism"
+      "clozeAnswer": "mutualism",
+      "pronunciation": "MYOO-choo-uh-liz-uhm"
     },
     {
       "id": "bio-tropism",
@@ -3861,7 +4023,8 @@
       "related": "auxin-tropism",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Phototropism"
+      "clozeAnswer": "Phototropism",
+      "pronunciation": "TROH-piz-uhm"
     },
     {
       "id": "bio-translocation",
@@ -3885,7 +4048,8 @@
       "related": "xylem-phloem",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Translocation"
+      "clozeAnswer": "Translocation",
+      "pronunciation": "trans-loh-CAY-shuhn"
     },
     {
       "id": "bio-cuticle",
@@ -3908,7 +4072,8 @@
       "related": "turgor-cuticle",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "cuticle"
+      "clozeAnswer": "cuticle",
+      "pronunciation": "KYOO-ti-kuhl"
     },
     {
       "id": "bio-mesophyll",
@@ -3930,7 +4095,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "mesophyll"
+      "clozeAnswer": "mesophyll",
+      "pronunciation": "MEZ-uh-fil"
     },
     {
       "id": "bio-abscission",
@@ -3954,14 +4120,15 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "abscission zone"
+      "clozeAnswer": "abscission zone",
+      "pronunciation": "ab-SISH-uhn"
     },
     {
       "id": "food-denaturation",
       "word": "denaturation",
       "category": "food",
       "source": "Food and Nutritional Chemistry",
-      "definition": "the unfolding of a protein so that it loses its usual shape and, often, its function.",
+      "definition": "the unfolding of a protein so that it loses its usual shape and, often, its function, without breaking the amino-acid sequence.",
       "thai": "การเสียสภาพธรรมชาติของโปรตีน",
       "example": "Heating the egg white causes denaturation of the proteins.",
       "collocation": "protein denaturation",
@@ -3978,7 +4145,8 @@
       "related": "denaturation-coagulation",
       "familyPrompt": "The enzyme was _____ at 80 °C and lost activity.",
       "familyAnswer": "denatured",
-      "clozeAnswer": "denaturation"
+      "clozeAnswer": "denaturation",
+      "pronunciation": "dee-nay-chuh-RAY-shuhn"
     },
     {
       "id": "food-bioavailability",
@@ -4001,7 +4169,8 @@
       "related": null,
       "familyPrompt": "Haem iron is more _____ than non-haem iron.",
       "familyAnswer": "bioavailable",
-      "clozeAnswer": "bioavailability"
+      "clozeAnswer": "bioavailability",
+      "pronunciation": "by-oh-uh-vay-luh-BIL-i-tee"
     },
     {
       "id": "food-maillard-reaction",
@@ -4024,7 +4193,8 @@
       "related": "maillard-caramelisation",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Maillard reaction"
+      "clozeAnswer": "Maillard reaction",
+      "pronunciation": "MAY-luhd re-AC-shuhn"
     },
     {
       "id": "food-gelatinisation",
@@ -4048,14 +4218,15 @@
       "related": "gelatinisation-retrogradation",
       "familyPrompt": "The granules _____ at about 65 °C in this starch.",
       "familyAnswer": "gelatinise",
-      "clozeAnswer": "gelatinisation"
+      "clozeAnswer": "gelatinisation",
+      "pronunciation": "je-lat-i-ny-SA-tion"
     },
     {
       "id": "food-water-activity",
       "word": "water activity",
       "category": "food",
       "source": "Food and Nutritional Chemistry",
-      "definition": "a measure of how freely the water in a food is available for microbes and chemical reactions, written as aw.",
+      "definition": "a measure (aw) of how available the water in a food is for microbes and reactions: the vapour pressure of that water compared with pure water.",
       "thai": "ค่ากิจกรรมของน้ำ (aw)",
       "example": "Lowering the water activity of a food can slow microbial growth.",
       "collocation": "lowering the water activity",
@@ -4070,7 +4241,8 @@
       "related": "water-activity-hygroscopic",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "water activity"
+      "clozeAnswer": "water activity",
+      "pronunciation": "WAW-tuh ac-TIV-i-tee"
     },
     {
       "id": "food-emulsion",
@@ -4094,7 +4266,8 @@
       "related": "emulsion-coalescence",
       "familyPrompt": "Lecithin can _____ oil in water.",
       "familyAnswer": "emulsify",
-      "clozeAnswer": "emulsion"
+      "clozeAnswer": "emulsion",
+      "pronunciation": "i-MUL-shuhn"
     },
     {
       "id": "food-rancidity",
@@ -4117,7 +4290,8 @@
       "related": "rancidity-peroxidation",
       "familyPrompt": "The oil smelled _____ after two weeks at room temperature.",
       "familyAnswer": "rancid",
-      "clozeAnswer": "rancidity"
+      "clozeAnswer": "rancidity",
+      "pronunciation": "ran-SID-i-tee"
     },
     {
       "id": "food-antioxidant",
@@ -4141,7 +4315,8 @@
       "related": "antioxidant-free-radical",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "antioxidants"
+      "clozeAnswer": "antioxidants",
+      "pronunciation": "an-tee-OX-i-duhnt"
     },
     {
       "id": "food-hydrolysis",
@@ -4165,7 +4340,8 @@
       "related": "hydrolysis-reducing-sugar",
       "familyPrompt": "_____ rancidity releases free fatty acids.",
       "familyAnswer": "Hydrolytic",
-      "clozeAnswer": "hydrolysis"
+      "clozeAnswer": "hydrolysis",
+      "pronunciation": "hy-DROL-i-sis"
     },
     {
       "id": "food-caramelisation",
@@ -4189,7 +4365,8 @@
       "related": "maillard-caramelisation",
       "familyPrompt": "The sugar began to _____ at 160 °C.",
       "familyAnswer": "caramelise",
-      "clozeAnswer": "Caramelisation"
+      "clozeAnswer": "Caramelisation",
+      "pronunciation": "ca-ruh-mel-eye-SA-tion"
     },
     {
       "id": "food-retrogradation",
@@ -4212,7 +4389,8 @@
       "related": "gelatinisation-retrogradation",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "retrogradation"
+      "clozeAnswer": "retrogradation",
+      "pronunciation": "ret-roh-gruh-DAY-shuhn"
     },
     {
       "id": "food-peroxidation",
@@ -4236,7 +4414,8 @@
       "related": "rancidity-peroxidation",
       "familyPrompt": "The _____ value is one measure of early oxidation.",
       "familyAnswer": "peroxide",
-      "clozeAnswer": "peroxidation"
+      "clozeAnswer": "peroxidation",
+      "pronunciation": "per-ox-i-DAY-shuhn"
     },
     {
       "id": "food-hydrogenation",
@@ -4260,7 +4439,8 @@
       "related": "hydrogenation-unsaturated",
       "familyPrompt": "_____ fats are usually firmer at room temperature.",
       "familyAnswer": "Hydrogenated",
-      "clozeAnswer": "hydrogenation"
+      "clozeAnswer": "hydrogenation",
+      "pronunciation": "hy-droj-uh-NAY-shuhn"
     },
     {
       "id": "food-carotenoid",
@@ -4284,7 +4464,8 @@
       "related": "carotenoid-polyphenol",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Carotenoids"
+      "clozeAnswer": "Carotenoids",
+      "pronunciation": "kuh-ROT-uh-noyd"
     },
     {
       "id": "food-polyphenol",
@@ -4308,7 +4489,8 @@
       "related": "carotenoid-polyphenol",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "polyphenols"
+      "clozeAnswer": "polyphenols",
+      "pronunciation": "pol-ee-FEE-nol"
     },
     {
       "id": "food-enzymatic-browning",
@@ -4331,7 +4513,8 @@
       "related": "maillard-caramelisation",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "enzymatic browning"
+      "clozeAnswer": "enzymatic browning",
+      "pronunciation": "en-zy-MAT-ic BROWN-ing"
     },
     {
       "id": "food-glycaemic",
@@ -4355,7 +4538,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "glycaemic"
+      "clozeAnswer": "glycaemic",
+      "pronunciation": "gly-SEE-mic"
     },
     {
       "id": "food-fortification",
@@ -4379,7 +4563,8 @@
       "related": null,
       "familyPrompt": "The milk was _____ with vitamin D.",
       "familyAnswer": "fortified",
-      "clozeAnswer": "Fortification"
+      "clozeAnswer": "Fortification",
+      "pronunciation": "for-ti-fi-CAY-shuhn"
     },
     {
       "id": "food-amphiphilic",
@@ -4402,7 +4587,8 @@
       "related": "amphiphilic-hydrophobic",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "amphiphilic"
+      "clozeAnswer": "amphiphilic",
+      "pronunciation": "am-fi-FIL-ic"
     },
     {
       "id": "food-peptide",
@@ -4418,7 +4604,7 @@
         "peptides",
         "polypeptide"
       ],
-      "hint": "peptos = digested or cooked → a short digested piece of a protein",
+      "hint": "from Greek pepsis = digestion — a short chain of amino acids (a protein is a long polypeptide)",
       "picture": "none",
       "pictureId": null,
       "informal": null,
@@ -4426,7 +4612,8 @@
       "related": "peptide-hydrolysis",
       "familyPrompt": "A _____ is a long peptide chain.",
       "familyAnswer": "polypeptide",
-      "clozeAnswer": "peptides"
+      "clozeAnswer": "peptides",
+      "pronunciation": "PEP-tide"
     },
     {
       "id": "food-micronutrient",
@@ -4449,7 +4636,8 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "micronutrient"
+      "clozeAnswer": "micronutrient",
+      "pronunciation": "my-kroh-NYOO-tree-uhnt"
     },
     {
       "id": "food-reducing-sugar",
@@ -4472,7 +4660,8 @@
       "related": "hydrolysis-reducing-sugar",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "reducing sugar"
+      "clozeAnswer": "reducing sugar",
+      "pronunciation": "ri-DYOO-sing SHU-guh"
     },
     {
       "id": "food-volatile",
@@ -4496,7 +4685,8 @@
       "related": null,
       "familyPrompt": "The _____ of these flavour compounds is high at oven temperature.",
       "familyAnswer": "volatility",
-      "clozeAnswer": "volatile"
+      "clozeAnswer": "volatile",
+      "pronunciation": "VOL-uh-tile"
     },
     {
       "id": "food-unsaturated",
@@ -4520,7 +4710,8 @@
       "related": "hydrogenation-unsaturated",
       "familyPrompt": "_____ of the fatty-acid chain increases the risk of oxidation.",
       "familyAnswer": "Unsaturation",
-      "clozeAnswer": "unsaturated"
+      "clozeAnswer": "unsaturated",
+      "pronunciation": "un-SACH-uh-ray-tid"
     },
     {
       "id": "food-coagulation",
@@ -4544,7 +4735,8 @@
       "related": "denaturation-coagulation",
       "familyPrompt": "The milk _____ after acid was added.",
       "familyAnswer": "coagulated",
-      "clozeAnswer": "coagulation"
+      "clozeAnswer": "coagulation",
+      "pronunciation": "coh-ag-yuh-LAY-shuhn"
     },
     {
       "id": "food-syneresis",
@@ -4566,7 +4758,8 @@
       "related": "gelatinisation-retrogradation",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Syneresis"
+      "clozeAnswer": "Syneresis",
+      "pronunciation": "si-NEAR-uh-sis"
     },
     {
       "id": "food-hydrophobic",
@@ -4590,7 +4783,8 @@
       "related": "amphiphilic-hydrophobic",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "Hydrophobic"
+      "clozeAnswer": "Hydrophobic",
+      "pronunciation": "hy-druh-FOH-bic"
     },
     {
       "id": "food-crystallisation",
@@ -4614,7 +4808,8 @@
       "related": null,
       "familyPrompt": "The fat _____ in a more stable form after tempering.",
       "familyAnswer": "crystallised",
-      "clozeAnswer": "crystallisation"
+      "clozeAnswer": "crystallisation",
+      "pronunciation": "cris-tuh-ly-SA-tion"
     },
     {
       "id": "food-hygroscopic",
@@ -4629,7 +4824,7 @@
         "hygroscopic",
         "hygroscopicity"
       ],
-      "hint": "hygro = moisture + scopic = looking or taking towards → it pulls water out of the air",
+      "hint": "hygro = moisture; named from a hygroscope, an instrument that shows dampness — the powder takes up water from the air",
       "picture": "none",
       "pictureId": null,
       "informal": null,
@@ -4637,7 +4832,8 @@
       "related": "water-activity-hygroscopic",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "hygroscopic"
+      "clozeAnswer": "hygroscopic",
+      "pronunciation": "hy-gruh-SCOP-ic"
     },
     {
       "id": "food-amylose",
@@ -4661,7 +4857,8 @@
       "related": "gelatinisation-retrogradation",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "amylose"
+      "clozeAnswer": "amylose",
+      "pronunciation": "AM-i-lohs"
     },
     {
       "id": "food-digestibility",
@@ -4685,7 +4882,8 @@
       "related": "bioavailability-digestibility",
       "familyPrompt": "Raw starch is less _____ than cooked starch.",
       "familyAnswer": "digestible",
-      "clozeAnswer": "digestibility"
+      "clozeAnswer": "digestibility",
+      "pronunciation": "dy-jes-tuh-BIL-i-tee"
     },
     {
       "id": "food-free-radical",
@@ -4701,7 +4899,7 @@
         "free radicals",
         "free-radical"
       ],
-      "hint": "free = not paired + radical = a reactive group → an unpaired electron looking for a partner, which can start a chain of damage",
+      "hint": "a radical not bound in a molecule, with an unpaired electron, so it is highly reactive and can start a chain of damage",
       "picture": "none",
       "pictureId": null,
       "informal": null,
@@ -4709,7 +4907,8 @@
       "related": "antioxidant-free-radical",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "free-radical"
+      "clozeAnswer": "free-radical",
+      "pronunciation": "free RAD-i-kuhl"
     },
     {
       "id": "food-chelation",
@@ -4733,7 +4932,8 @@
       "related": null,
       "familyPrompt": "Citrate can _____ calcium in solution.",
       "familyAnswer": "chelate",
-      "clozeAnswer": "chelation"
+      "clozeAnswer": "chelation",
+      "pronunciation": "kee-LAY-shuhn"
     },
     {
       "id": "food-viscosity",
@@ -4757,7 +4957,8 @@
       "related": null,
       "familyPrompt": "The sauce became more _____ as it cooled.",
       "familyAnswer": "viscous",
-      "clozeAnswer": "viscosity"
+      "clozeAnswer": "viscosity",
+      "pronunciation": "vis-COS-i-tee"
     },
     {
       "id": "food-water-holding-capacity",
@@ -4780,7 +4981,8 @@
       "related": "water-activity-hygroscopic",
       "familyPrompt": null,
       "familyAnswer": null,
-      "clozeAnswer": "water-holding capacity"
+      "clozeAnswer": "water-holding capacity",
+      "pronunciation": "WAW-tuh hohl-ding cuh-PAS-i-tee"
     }
   ]
 }

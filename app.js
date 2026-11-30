@@ -25,6 +25,10 @@
     revealHint: false,
     draftSentence: "",
     game: null,
+    reportFor: null,
+    reportNote: "",
+    usage: null,
+    flash: "",
   };
 
   /* ---------- helpers ---------- */
@@ -104,14 +108,21 @@
     speechSynthesis.addEventListener("voiceschanged", loadVoices);
     loadVoices();
   }
+  function voiceScore(v) {
+    const blob = `${v.name || ""} ${v.voiceURI || ""} ${v.lang || ""}`.toLowerCase();
+    let s = 0;
+    if (/en-au/i.test(v.lang || "") || /australia/.test(blob)) s += 50;
+    else if (/en-gb/i.test(v.lang || "") || /united kingdom/.test(blob)) s += 40;
+    else if (/^en([-_]|$)/i.test(v.lang || "")) s += 8;
+    else return -1;
+    if (/\bpremium\b/.test(blob)) s += 30;
+    else if (/\benhanced\b/.test(blob)) s += 20;
+    return s + (v.localService ? 1 : 0);
+  }
   function pickVoice() {
-    const list = loadVoices();
-    return (
-      list.find((v) => /en-AU/i.test(v.lang)) ||
-      list.find((v) => /en-GB/i.test(v.lang)) ||
-      list.find((v) => /^en/i.test(v.lang)) ||
-      null
-    );
+    const list = loadVoices().filter((v) => voiceScore(v) >= 0);
+    if (!list.length) return null;
+    return list.slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0];
   }
   function speak(text, rate = 0.92) {
     if (typeof speechSynthesis === "undefined" || !text) return Promise.resolve();
@@ -203,6 +214,29 @@
     tx.objectStore("outbox").delete(id);
     await txDone(tx);
     state.outbox = state.outbox.filter((x) => x.id !== id);
+  }
+  async function getMeta(key) {
+    const db = await openDb();
+    const tx = db.transaction("meta", "readonly");
+    const req = tx.objectStore("meta").get(key);
+    const row = await new Promise((res, rej) => {
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+    await txDone(tx);
+    return row ? row.value : undefined;
+  }
+  async function setMeta(key, value) {
+    const db = await openDb();
+    const tx = db.transaction("meta", "readwrite");
+    tx.objectStore("meta").put({ key, value });
+    await txDone(tx);
+  }
+  async function deleteMeta(key) {
+    const db = await openDb();
+    const tx = db.transaction("meta", "readwrite");
+    tx.objectStore("meta").delete(key);
+    await txDone(tx);
   }
 
   /* ---------- SRS ---------- */
@@ -297,6 +331,207 @@
     }
     await addOutbox(item);
     return "queued";
+  }
+
+  /* ---------- Anonymous weekly usage (no typed answers, name, location, or device info) ---------- */
+  const GAME_KEYS = ["cloze", "rewrite", "listen", "collocate", "family", "spot", "challenge"];
+  function emptyAcc() {
+    const acc = {};
+    for (const k of GAME_KEYS) acc[k] = { ok: 0, n: 0 };
+    return acc;
+  }
+  function blankUsage() {
+    return {
+      anchor: 0,
+      lastSent: 0,
+      days: [],
+      minutes: [],
+      tod: { morning: 0, afternoon: 0, evening: 0, night: 0 },
+      runsCompleted: 0,
+      runsQuit: 0,
+      quitAt: {},
+      accCat: { formal: { ok: 0, n: 0 }, bio: { ok: 0, n: 0 }, food: { ok: 0, n: 0 } },
+      accGame: emptyAcc(),
+      missed: {},
+      taps: { thai: 0, hint: 0, listen: 0 },
+      challengePass: 0,
+      challengeTry: 0,
+      openRun: null,
+    };
+  }
+  function timeBucket(d = new Date()) {
+    const h = d.getHours();
+    if (h >= 5 && h < 12) return "morning";
+    if (h >= 12 && h < 17) return "afternoon";
+    if (h >= 17 && h < 21) return "evening";
+    return "night";
+  }
+  function pct(ok, n) {
+    return n ? Math.round((ok / n) * 100) : 0;
+  }
+  async function loadUsage() {
+    const saved = await getMeta("usage");
+    state.usage = saved && typeof saved === "object" ? { ...blankUsage(), ...saved } : blankUsage();
+    if (!state.usage.accGame || !state.usage.accCat) state.usage = { ...blankUsage(), ...state.usage, accGame: state.usage.accGame || emptyAcc(), accCat: state.usage.accCat || blankUsage().accCat };
+    if (!state.usage.anchor) {
+      state.usage.anchor = Date.now();
+      await saveUsage();
+    }
+  }
+  async function saveUsage() {
+    await setMeta("usage", state.usage);
+  }
+  function stageCounts() {
+    let neu = 0, learning = 0, mastered = 0;
+    for (const w of state.words) {
+      const p = getP(w.id);
+      if (!p.seen || p.stage === "new") neu += 1;
+      else if (p.stage === "known" || (p.interval >= 7 && p.reps >= 3)) mastered += 1;
+      else learning += 1;
+    }
+    return { new: neu, learning, mastered };
+  }
+  function buildWeeklyPayload() {
+    const u = state.usage;
+    const accOut = (obj, keys) => {
+      const out = {};
+      for (const k of keys) {
+        const row = obj[k] || { ok: 0, n: 0 };
+        out[k] = { ok: row.ok || 0, n: row.n || 0, pct: pct(row.ok, row.n) };
+      }
+      return out;
+    };
+    const missed = Object.entries(u.missed || {})
+      .map(([id, n]) => {
+        const w = state.byId.get(id);
+        return { id, w: w ? w.word : id, n };
+      })
+      .sort((a, b) => b.n - a.n || a.id.localeCompare(b.id))
+      .slice(0, 10);
+    return {
+      v: 1,
+      from: todayKey(new Date(u.anchor || Date.now())),
+      to: todayKey(),
+      daysPlayed: (u.days || []).length,
+      minutesPerRun: (u.minutes || []).map((m) => Math.round(m * 10) / 10),
+      tod: u.tod,
+      runs: { completed: u.runsCompleted || 0, quit: u.runsQuit || 0, quitAt: u.quitAt || {} },
+      accCat: accOut(u.accCat, ["formal", "bio", "food"]),
+      accGame: accOut(u.accGame, GAME_KEYS),
+      stages: stageCounts(),
+      missed,
+      taps: u.taps,
+      challenge: { pass: u.challengePass || 0, try: u.challengeTry || 0 },
+    };
+  }
+  function resetWeekCounters(keepAnchor) {
+    const lastSent = state.usage.lastSent;
+    const next = blankUsage();
+    next.anchor = keepAnchor;
+    next.lastSent = lastSent;
+    state.usage = next;
+  }
+  async function maybeSendWeekly() {
+    const u = state.usage;
+    const start = u.lastSent || u.anchor;
+    if (!start || Date.now() - start < 7 * DAY) return;
+    const payload = buildWeeklyPayload();
+    await queueFeedback("สรุปรายสัปดาห์", JSON.stringify(payload));
+    const now = Date.now();
+    resetWeekCounters(now);
+    state.usage.lastSent = now;
+    state.usage.anchor = now;
+    await saveUsage();
+  }
+  function quitLabel() {
+    const run = state.run;
+    if (!run) return "unknown";
+    const step = run.steps[run.index];
+    if (state.game && state.game.kind === "challenge") return "challenge";
+    if (!step) return "unknown";
+    if (step.type === "game") return step.game || "game";
+    if (step.type === "challenge-start" || step.type === "challenge") return "challenge";
+    return step.type;
+  }
+  async function rememberOpenRun() {
+    const run = state.run;
+    if (!run || run.usageClosed) return;
+    state.usage.openRun = { startedAt: run.startedAt, lastActive: Date.now(), at: quitLabel() };
+    await saveUsage();
+  }
+  async function finishRun(kind) {
+    const run = state.run;
+    if (!run || run.usageClosed) return;
+    run.usageClosed = true;
+    const u = state.usage;
+    const day = run.date || todayKey();
+    if (!u.days.includes(day)) u.days.push(day);
+    const end = Date.now();
+    const minutes = Math.max(0, (end - (run.startedAt || end)) / 60000);
+    u.minutes.push(Math.round(minutes * 10) / 10);
+    u.tod[timeBucket(new Date(run.startedAt || end))] = (u.tod[timeBucket(new Date(run.startedAt || end))] || 0) + 1;
+    if (kind === "completed") u.runsCompleted += 1;
+    else {
+      u.runsQuit += 1;
+      const at = quitLabel();
+      u.quitAt[at] = (u.quitAt[at] || 0) + 1;
+    }
+    if (run.challengeTries > 0) {
+      u.challengeTry += 1;
+      if (run.challengeStreak >= 3) u.challengePass += 1;
+    }
+    u.openRun = null;
+    await saveUsage();
+  }
+  async function closeDanglingRun() {
+    const open = state.usage && state.usage.openRun;
+    if (!open) return;
+    const u = state.usage;
+    const day = todayKey(new Date(open.startedAt || Date.now()));
+    if (!u.days.includes(day)) u.days.push(day);
+    const minutes = Math.max(0, ((open.lastActive || open.startedAt) - (open.startedAt || 0)) / 60000);
+    u.minutes.push(Math.round(minutes * 10) / 10);
+    const when = new Date(open.startedAt || Date.now());
+    u.tod[timeBucket(when)] = (u.tod[timeBucket(when)] || 0) + 1;
+    u.runsQuit += 1;
+    const at = open.at || "unknown";
+    u.quitAt[at] = (u.quitAt[at] || 0) + 1;
+    u.openRun = null;
+    await saveUsage();
+  }
+  async function trackAnswer(word, correct, game) {
+    const u = state.usage;
+    if (word && word.category && u.accCat[word.category]) {
+      u.accCat[word.category].n += 1;
+      if (correct) u.accCat[word.category].ok += 1;
+    }
+    const key = GAME_KEYS.includes(game) ? game : null;
+    if (key) {
+      u.accGame[key].n += 1;
+      if (correct) u.accGame[key].ok += 1;
+    }
+    if (!correct && word) u.missed[word.id] = (u.missed[word.id] || 0) + 1;
+    await saveUsage();
+  }
+  async function trackTap(kind) {
+    if (!state.usage || !state.usage.taps) return;
+    if (kind in state.usage.taps) state.usage.taps[kind] += 1;
+    await saveUsage();
+  }
+  async function resetAllLocalData() {
+    const db = await openDb();
+    const tx = db.transaction(["progress", "meta"], "readwrite");
+    tx.objectStore("progress").clear();
+    tx.objectStore("meta").delete("usage");
+    await txDone(tx);
+    const weekly = (state.outbox || []).filter((x) => x.topic === "สรุปรายสัปดาห์");
+    for (const item of weekly) await removeOutbox(item.id);
+    state.progress = new Map();
+    state.usage = blankUsage();
+    state.usage.anchor = Date.now();
+    await saveUsage();
+    state.run = null;
+    state.flash = "ลบความคืบหน้าบนเครื่องนี้แล้ว คำทั้งหมดกลับไปเป็นคำใหม่";
   }
 
   /* ---------- Diagrams ---------- */
@@ -475,13 +710,15 @@
       </div></div>
       <ul class="steps">${rows}</ul>
       <button class="btn" data-act="start" ${canStart ? "" : "disabled"}>${canStart ? "เริ่มรอบ 15 นาที" : "ยังไม่มีคำในรอบนี้"}</button>
-      <p class="foot-note">ไม่ต้องทำทุกวันติดกัน ก็กลับมาทบทวนได้</p>
+      ${state.flash ? `<p class="foot-note">${esc(state.flash)}</p>` : `<p class="foot-note">ไม่ต้องทำทุกวันติดกัน ก็กลับมาทบทวนได้</p>`}
       <div class="nav-row">
         <button type="button" data-act="weak">คำที่ยังไม่แม่น</button>
         <button type="button" data-act="feedback">ขอ / ติชม</button>
         <button type="button" data-act="install">วิธีติดตั้ง</button>
         <button type="button" data-act="backup">สำรองข้อมูล</button>
+        <button type="button" data-act="settings">ตั้งค่า</button>
       </div>`;
+    if (state.flash) state.flash = "";
   }
 
   function tileClass(t, g) {
@@ -503,6 +740,26 @@
       <p class="foot-note">แตะด้านหนึ่ง แล้วแตะคู่ของมัน</p>`;
   }
 
+  function bindReportNote() {
+    const el = document.getElementById("report-note");
+    if (!el) return;
+    el.addEventListener("input", () => { state.reportNote = el.value; });
+  }
+  function reportBlock(word) {
+    if (!word) return "";
+    const open = state.reportFor === word.id;
+    if (!open) {
+      return `<button type="button" class="report-btn" data-act="report-open" data-word="${esc(word.id)}">แจ้งคำนี้ผิด</button>`;
+    }
+    return `<div class="card report-card" id="report-box">
+      <p class="kicker">แจ้งคำนี้ผิด</p>
+      <p class="meta-line" style="margin-bottom:8px">${esc(word.word)} · ${esc(word.id)}</p>
+      <textarea class="field" id="report-note" placeholder="หมายเหตุเพิ่มเติม (ไม่บังคับ)…">${esc(state.reportNote || "")}</textarea>
+      <button class="btn" data-act="report-send" data-word="${esc(word.id)}">ส่งการแจ้ง</button>
+      <button class="btn ghost" data-act="report-cancel">ยกเลิก</button>
+    </div>`;
+  }
+
   function renderTeach(word, pos, total) {
     const src = word.category === "formal" ? "คำทางการ" : word.source;
     const pic = word.picture !== "none" && word.pictureId ? diagrams(word.pictureId) : "";
@@ -515,6 +772,7 @@
         <h1 class="word">${esc(word.word)}</h1>
         ${listenBtn(word.word)}
       </div>
+      ${word.pronunciation ? `<p class="pron">${esc(word.pronunciation)}</p>` : ""}
       <div class="card"><p class="kicker">ความหมาย</p><p style="margin:0;font-weight:500">${esc(word.definition)}</p></div>
       <button type="button" class="reveal ${thaiOpen ? "open" : ""}" data-act="thai">${thaiOpen ? `<span class="lab">คำแปลไทย</span><span class="body">${esc(word.thai || "—")}</span>` : "ดูคำแปลไทย"}</button>
       <button type="button" class="reveal ${hintOpen ? "open" : ""}" data-act="hint">${hintOpen ? `<span class="lab">ช่วยจำ</span><span class="body">${esc(word.hint)}</span>` : "ดูวิธีช่วยจำ"}</button>
@@ -527,9 +785,11 @@
       </div>
       <p class="sub" style="margin:4px 0 8px">แต่งประโยคสั้น ๆ  (หลังดูตัวอย่างแล้ว)</p>
       <textarea class="field" id="sentence" placeholder="พิมพ์ประโยคสั้น ๆ…">${esc(state.draftSentence)}</textarea>
-      <button class="btn" data-act="next-teach">ต่อคำถัดไป</button>`;
+      <button class="btn" data-act="next-teach">ต่อคำถัดไป</button>
+      ${reportBlock(word)}`;
     const ta = document.getElementById("sentence");
     if (ta) ta.addEventListener("input", () => { state.draftSentence = ta.value; });
+    bindReportNote();
   }
 
   function clozeMarkup(sentence, answer) {
@@ -639,7 +899,7 @@
         <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์รูปคำ…" />
         <button class="btn" data-act="check">ตรวจคำ</button>`;
     }
-    $app().innerHTML = `${head}${bar}<div style="height:14px"></div>${body}${renderFeedbackBanner()}`;
+    $app().innerHTML = `${head}${bar}<div style="height:14px"></div>${body}${renderFeedbackBanner()}${reportBlock(word)}`;
     const input = document.getElementById("answer");
     if (input) {
       input.value = (g && g.typed) || "";
@@ -647,6 +907,7 @@
       input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkAnswer(); } });
       if (!g || !g.checked) setTimeout(() => input.focus(), 50);
     }
+    bindReportNote();
   }
   function renderFeedbackBanner() {
     const g = state.game;
@@ -694,6 +955,7 @@
       <input class="field" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์คำที่นึกได้…" />
       <button class="btn" data-act="check-challenge">ตรวจคำ</button>
       ${renderChallengeBanner()}
+      ${reportBlock(word)}
       <p class="foot-note">ไม่มีแต้มหรือเหรียญ  ผ่านเมื่อใช้คำได้ติดกัน</p>`;
     const input = document.getElementById("answer");
     if (input) {
@@ -702,6 +964,7 @@
       input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkChallenge(); } });
       if (!g.checked) setTimeout(() => input.focus(), 50);
     }
+    bindReportNote();
   }
   function renderChallengeBanner() {
     const g = state.game;
@@ -713,6 +976,7 @@
 
   function renderDone() {
     const run = state.run;
+    finishRun("completed");
     const reviewN = run.reviewIds.length;
     const newN = run.newIds.length;
     const wrongIds = [...new Set(run.results.filter((r) => r.correct === false).map((r) => r.id))];
@@ -761,7 +1025,35 @@
         <li>อย่าล้างข้อมูลเว็บไซต์ของ Safari สำหรับแอปนี้ เพราะความคืบหน้าเก็บในเครื่อง ควรสำรองข้อมูลไว้ด้วย</li>
         <li>หลังเปิดครั้งแรก รายการคำที่เคยโหลดแล้วใช้ได้แม้เน็ตไม่ค่อยดี การอัปเดตรายการคำครั้งใหม่ต้องมีเน็ตสักครั้ง</li>
       </ol></div>
-      <p class="sub">เสียงอ่านใช้เสียงในเครื่องของ iPhone ไม่มีค่าใช้จ่ายเพิ่ม</p>`;
+      <p class="sub">เสียงอ่านใช้เสียงในเครื่องของ iPhone ไม่มีค่าใช้จ่ายเพิ่ม  วิธีตั้งเสียงภาษาอังกฤษแบบ Enhanced อยู่ในหน้าตั้งค่า</p>
+      <button class="btn ghost" data-act="settings">ไปหน้าตั้งค่าและเสียงอ่าน</button>`;
+  }
+  function renderSettings() {
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("กลับ", "home") })}
+      <h1>ตั้งค่า</h1>
+      <div class="card">
+        <p class="kicker">เสียงอ่านบน iPhone</p>
+        <p style="margin:0 0 8px;font-weight:500">แอปจะเลือกเสียงภาษาอังกฤษแบบออสเตรเลียหรืออังกฤษ ที่เป็น Enhanced หรือ Premium ให้เอง ถ้ามีในเครื่อง</p>
+        <p class="meta-line">บน iOS รุ่นใหม่: ตั้งค่า &gt; การเข้าถึง (Accessibility) &gt; อ่านและพูด (Read &amp; Speak) &gt; เสียง (Voices)</p>
+        <p class="meta-line">บน iOS 18 และรุ่นก่อนหน้า: ตั้งค่า &gt; การเข้าถึง &gt; Spoken Content &gt; Voices</p>
+        <ol class="plain-ol">
+          <li>เปิด Voices แล้วเลือก English (Australia) เช่น Karen, Matilda หรือ Lee แบบ Enhanced/Premium หรือ English (United Kingdom) เช่น Daniel, Jamie หรือ Serena</li>
+          <li>ดาวน์โหลดเสียงผ่าน Wi-Fi แล้วแตะเลือกเสียงนั้น</li>
+          <li>กลับมาเปิดแอปนี้ใหม่อีกครั้ง ไม่มีค่าใช้จ่ายเพิ่ม</li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="kicker">สรุปรายสัปดาห์แบบไม่ระบุชื่อ</p>
+        <p style="margin:0;font-weight:500">ทุก 7 วัน เมื่อเปิดแอปครั้งแรกหลังจากครบ 7 วัน แอปจะส่งสรุปการใช้งานแบบไม่ระบุชื่อไปให้ภัสดูว่าแอปช่วยน้ำได้แค่ไหน</p>
+        <p class="meta-line" style="margin-top:8px">สิ่งที่ส่ง: จำนวนวันที่เล่นและนาทีต่อรอบ, ช่วงเวลาที่เปิดใช้ (เช้า/บ่าย/เย็น/กลางคืน), รอบที่จบกับรอบที่ออกกลางคันและเกมที่ออก, ความแม่นตามหมวด (คำทางการ/ชีวะ/อาหาร) และตามเกมทั้ง 7 แบบ, จำนวนคำใหม่/กำลังเรียน/แม่นแล้ว, คำที่พลาดบ่อย 10 คำ (รหัสและคำ), จำนวนครั้งที่เปิดคำแปลไทย วิธีช่วยจำ และปุ่มฟัง, และผลโจทย์ท้ายรอบ 3 ข้อติด</p>
+        <p class="meta-line">ไม่มีการส่งคำที่พิมพ์, ชื่อ, ที่อยู่, ตำแหน่ง, หรือข้อมูลเครื่อง</p>
+      </div>
+      <div class="card">
+        <p class="kicker">ความคืบหน้าบนเครื่องนี้</p>
+        <p class="meta-line" style="margin-bottom:10px">การอัปเดตแอปจะไม่ลบความคืบหน้าให้อัตโนมัติ  ปุ่มด้านล่างลบเฉพาะข้อมูลบนเครื่องนี้</p>
+        <button class="btn danger" data-act="reset-all">เริ่มใหม่ทั้งหมด</button>
+      </div>`;
   }
   function renderBackup() {
     $app().innerHTML = `
@@ -795,7 +1087,10 @@
     state.revealThai = false;
     state.revealHint = false;
     state.draftSentence = "";
+    state.reportFor = null;
+    state.reportNote = "";
     state.game = null;
+    rememberOpenRun();
     if (!step || step.type === "done") return renderDone();
     if (step.type === "warmup") return startWarmup(step);
     if (step.type === "teach") {
@@ -941,6 +1236,7 @@
     const row = applyResult(word.id, correct);
     await saveProgress(row);
     state.run.results.push({ id: word.id, correct, game });
+    await trackAnswer(word, correct, game);
     if (!correct && state.run && !state.run.requeued.has(word.id)) {
       state.run.requeued.add(word.id);
       const insertAt = Math.min(state.run.index + 3, state.run.steps.length - 1);
@@ -1017,6 +1313,7 @@
     else run.challengeStreak = 0;
     await saveProgress(applyResult(word.id, ok));
     run.results.push({ id: word.id, correct: ok, game: "challenge" });
+    await trackAnswer(word, ok, "challenge");
     renderChallenge();
   }
   function afterChallengeItem() {
@@ -1067,7 +1364,7 @@
 
   function onClick(ev) {
     const speakBtn = ev.target.closest("[data-speak]");
-    if (speakBtn) { ev.preventDefault(); speak(speakBtn.getAttribute("data-speak")); return; }
+    if (speakBtn) { ev.preventDefault(); trackTap("listen"); speak(speakBtn.getAttribute("data-speak")); return; }
     const tile = ev.target.closest("[data-tile]");
     if (tile && state.game && state.game.kind === "warmup") { ev.preventDefault(); onWarmupTile(tile.getAttribute("data-tile")); return; }
     const spot = ev.target.closest("[data-spot]");
@@ -1085,13 +1382,32 @@
     const actBtn = ev.target.closest("[data-act]");
     if (!actBtn) return;
     ev.preventDefault();
-    handleAct(actBtn.getAttribute("data-act"));
+    handleAct(actBtn.getAttribute("data-act"), actBtn);
   }
-  async function handleAct(act) {
+  function evWordId(btn) {
+    return (btn && btn.getAttribute("data-word")) || state.reportFor;
+  }
+  function rerenderCurrent() {
+    const run = state.run;
+    if (!run) { renderHome(); return; }
+    const step = run.steps[run.index];
+    if (!step) { renderHome(); return; }
+    if (step.type === "teach") {
+      const list = run.steps.filter((s) => s.type === "teach");
+      const pos = list.findIndex((s) => s === step) + 1;
+      renderTeach(state.byId.get(step.wordId), pos, list.length);
+      return;
+    }
+    if (step.type === "game") { renderGame(); return; }
+    if (state.game && state.game.kind === "challenge") { renderChallenge(); return; }
+    beginCurrentStep();
+  }
+  async function handleAct(act, btn) {
     if (act === "home") { clearTimer(); state.run = null; renderHome(); return; }
     if (act === "abort") {
       clearTimer();
       if (confirm("ออกจากรอบนี้? ความคืบหน้าที่บันทึกแล้วยังอยู่ คำที่ยังไม่ถึงจะรอในรอบถัดไป")) {
+        await finishRun("quit");
         state.run = null;
         renderHome();
       }
@@ -1104,8 +1420,14 @@
       return;
     }
     if (act === "thai" || act === "hint") {
-      if (act === "thai") state.revealThai = !state.revealThai;
-      if (act === "hint") state.revealHint = !state.revealHint;
+      if (act === "thai") {
+        if (!state.revealThai) await trackTap("thai");
+        state.revealThai = !state.revealThai;
+      }
+      if (act === "hint") {
+        if (!state.revealHint) await trackTap("hint");
+        state.revealHint = !state.revealHint;
+      }
       const run = state.run;
       const step = run && run.steps[run.index];
       if (step && step.type === "teach") {
@@ -1141,9 +1463,47 @@
     if (act === "challenge-next") { afterChallengeItem(); return; }
     if (act === "feedback") { renderFeedback(); return; }
     if (act === "install") { renderInstall(); return; }
+    if (act === "settings") { renderSettings(); return; }
+    if (act === "reset-all") {
+      const ok = confirm("จะลบความคืบหน้าทั้งหมดบนเครื่องนี้ รวมถึงสถิติและสรุปรายสัปดาห์ การ์ดคำยังอยู่ แต่คำที่เรียนแล้วจะกลับไปเป็นคำใหม่ และย้อนกลับไม่ได้ ต้องการเริ่มใหม่ทั้งหมดจริง ๆ หรือไม่?");
+      if (!ok) return;
+      await resetAllLocalData();
+      renderHome();
+      return;
+    }
     if (act === "backup") { renderBackup(); return; }
     if (act === "weak") { renderWeak(); return; }
     if (act === "export") { exportBackup(); return; }
+    if (act === "report-open") {
+      const id = evWordId(btn);
+      state.reportFor = id;
+      state.reportNote = "";
+      rerenderCurrent();
+      document.getElementById("report-note")?.focus();
+      return;
+    }
+    if (act === "report-cancel") {
+      state.reportFor = null;
+      state.reportNote = "";
+      rerenderCurrent();
+      return;
+    }
+    if (act === "report-send") {
+      const id = evWordId(btn);
+      const word = state.byId.get(id);
+      if (!word) return;
+      const note = (document.getElementById("report-note")?.value || "").trim();
+      const message = note ? `${word.id} · ${word.word} — ${note}` : `${word.id} · ${word.word}`;
+      const result = await queueFeedback("แจ้งคำผิด", message);
+      state.reportFor = null;
+      state.reportNote = "";
+      rerenderCurrent();
+      const thanks = document.createElement("p");
+      thanks.className = "foot-note";
+      thanks.textContent = result === "sent" ? "รับเรื่องแล้ว จะถูกรวบรวมไปอ่านเป็นรอบ" : "ตอนนี้ไม่มีเน็ต ข้อความถูกเก็บไว้ในเครื่อง จะส่งเมื่อมีเน็ต";
+      document.querySelector(".report-btn")?.after(thanks);
+      return;
+    }
     if (act === "send-feedback") {
       const topic = document.getElementById("topic")?.value || "อื่น ๆ";
       const message = (document.getElementById("msg")?.value || "").trim();
@@ -1166,8 +1526,11 @@
       await openDb();
       await loadProgress();
       await loadOutbox();
+      await loadUsage();
+      await closeDanglingRun();
       window.addEventListener("online", () => flushOutbox());
       await flushOutbox();
+      await maybeSendWeekly();
       if ("serviceWorker" in navigator) {
         try { await navigator.serviceWorker.register("./sw.js"); } catch { /* first load may be offline */ }
       }
