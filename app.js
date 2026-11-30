@@ -381,6 +381,26 @@
   async function saveUsage() {
     await setMeta("usage", state.usage);
   }
+  function cloneData(x) {
+    return JSON.parse(JSON.stringify(x));
+  }
+  async function ensureDailySnapshot() {
+    const today = todayKey();
+    const snap = await getMeta("dailySnapshot");
+    if (snap && snap.date === today && Array.isArray(snap.progress) && snap.usageBaseline) return;
+    await setMeta("dailySnapshot", {
+      date: today,
+      progress: [...state.progress.values()].map((row) => cloneData(row)),
+      usageBaseline: cloneData(state.usage),
+    });
+  }
+  async function refreshUsageBaseline() {
+    const today = todayKey();
+    const snap = await getMeta("dailySnapshot");
+    if (!snap || snap.date !== today) return;
+    snap.usageBaseline = cloneData(state.usage);
+    await setMeta("dailySnapshot", snap);
+  }
   function stageCounts() {
     let neu = 0, learning = 0, mastered = 0;
     for (const w of state.words) {
@@ -434,7 +454,7 @@
   async function maybeSendWeekly() {
     const u = state.usage;
     const start = u.lastSent || u.anchor;
-    if (!start || Date.now() - start < 7 * DAY) return;
+    if (!start || Date.now() - start < 7 * DAY) return false;
     const payload = buildWeeklyPayload();
     await queueFeedback("สรุปรายสัปดาห์", JSON.stringify(payload));
     const now = Date.now();
@@ -442,6 +462,7 @@
     state.usage.lastSent = now;
     state.usage.anchor = now;
     await saveUsage();
+    return true;
   }
   function quitLabel() {
     const run = state.run;
@@ -523,6 +544,7 @@
     const tx = db.transaction(["progress", "meta"], "readwrite");
     tx.objectStore("progress").clear();
     tx.objectStore("meta").delete("usage");
+    tx.objectStore("meta").delete("dailySnapshot");
     await txDone(tx);
     const weekly = (state.outbox || []).filter((x) => x.topic === "สรุปรายสัปดาห์");
     for (const item of weekly) await removeOutbox(item.id);
@@ -530,8 +552,44 @@
     state.usage = blankUsage();
     state.usage.anchor = Date.now();
     await saveUsage();
+    await deleteMeta("dailySnapshot");
+    await ensureDailySnapshot();
     state.run = null;
     state.flash = "ลบความคืบหน้าบนเครื่องนี้แล้ว คำทั้งหมดกลับไปเป็นคำใหม่";
+  }
+  async function resetToday() {
+    const today = todayKey();
+    const snap = await getMeta("dailySnapshot");
+    state.run = null;
+    state.game = null;
+    if (!snap || snap.date !== today || !Array.isArray(snap.progress)) {
+      if (state.usage) {
+        state.usage.openRun = null;
+        await saveUsage();
+      }
+      state.flash = "ยังไม่มีจุดเริ่มของวันนี้ จึงยกเลิกได้แค่รอบที่เปิดอยู่  ความคืบหน้าก่อนหน้ายังอยู่";
+      return;
+    }
+    const lastSent = state.usage.lastSent;
+    const anchor = state.usage.anchor;
+    const baseline = snap.usageBaseline && typeof snap.usageBaseline === "object"
+      ? { ...blankUsage(), ...cloneData(snap.usageBaseline) }
+      : blankUsage();
+    baseline.lastSent = lastSent;
+    baseline.anchor = anchor;
+    baseline.openRun = null;
+    state.usage = baseline;
+    await saveUsage();
+    const rows = snap.progress.filter((r) => r && r.id).map((r) => cloneData(r));
+    const db = await openDb();
+    const tx = db.transaction("progress", "readwrite");
+    tx.objectStore("progress").clear();
+    for (const row of rows) tx.objectStore("progress").put(row);
+    await txDone(tx);
+    const map = new Map();
+    for (const row of rows) map.set(row.id, row);
+    state.progress = map;
+    state.flash = "ยกเลิกกิจกรรมของวันนี้แล้ว  คำกลับไปเป็นสภาพตอนต้นวัน และรอบวันนี้เริ่มใหม่ได้";
   }
 
   /* ---------- Diagrams ---------- */
@@ -1051,8 +1109,11 @@
       </div>
       <div class="card">
         <p class="kicker">ความคืบหน้าบนเครื่องนี้</p>
-        <p class="meta-line" style="margin-bottom:10px">การอัปเดตแอปจะไม่ลบความคืบหน้าให้อัตโนมัติ  ปุ่มด้านล่างลบเฉพาะข้อมูลบนเครื่องนี้</p>
-        <button class="btn danger" data-act="reset-all">เริ่มใหม่ทั้งหมด</button>
+        <p class="meta-line" style="margin-bottom:10px">การอัปเดตแอปจะไม่ลบความคืบหน้าให้อัตโนมัติ  เลือกได้ว่าจะเริ่มวันนี้ใหม่ หรือเริ่มใหม่ทั้งหมด</p>
+        <button class="btn ghost" data-act="reset-today">เริ่มวันนี้ใหม่</button>
+        <p class="meta-line">ยกเลิกเฉพาะวันนี้ ตามวันที่ในเครื่อง คำกลับไปเป็นสภาพตอนต้นวัน วันก่อนหน้ายังอยู่</p>
+        <button class="btn danger" data-act="reset-all" style="margin-top:12px">เริ่มใหม่ทั้งหมด</button>
+        <p class="meta-line">ลบความคืบหน้า สถิติ และสรุปรายสัปดาห์บนเครื่องนี้ การ์ดคำยังอยู่</p>
       </div>`;
   }
   function renderBackup() {
@@ -1464,6 +1525,13 @@
     if (act === "feedback") { renderFeedback(); return; }
     if (act === "install") { renderInstall(); return; }
     if (act === "settings") { renderSettings(); return; }
+    if (act === "reset-today") {
+      const ok = confirm("จะยกเลิกเฉพาะกิจกรรมของวันนี้ (ตามวันที่ในเครื่อง) คำจะกลับไปเป็นสภาพตอนต้นวัน รอบวันนี้เริ่มใหม่ได้ และความคืบหน้าของวันก่อนหน้ายังอยู่ ต้องการเริ่มวันนี้ใหม่หรือไม่?");
+      if (!ok) return;
+      await resetToday();
+      renderHome();
+      return;
+    }
     if (act === "reset-all") {
       const ok = confirm("จะลบความคืบหน้าทั้งหมดบนเครื่องนี้ รวมถึงสถิติและสรุปรายสัปดาห์ การ์ดคำยังอยู่ แต่คำที่เรียนแล้วจะกลับไปเป็นคำใหม่ และย้อนกลับไม่ได้ ต้องการเริ่มใหม่ทั้งหมดจริง ๆ หรือไม่?");
       if (!ok) return;
@@ -1527,10 +1595,11 @@
       await loadProgress();
       await loadOutbox();
       await loadUsage();
+      await ensureDailySnapshot();
       await closeDanglingRun();
       window.addEventListener("online", () => flushOutbox());
       await flushOutbox();
-      await maybeSendWeekly();
+      if (await maybeSendWeekly()) await refreshUsageBaseline();
       if ("serviceWorker" in navigator) {
         try { await navigator.serviceWorker.register("./sw.js"); } catch { /* first load may be offline */ }
       }
