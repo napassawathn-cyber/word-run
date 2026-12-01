@@ -1385,6 +1385,7 @@
     const a = norm(input), e = String(expected);
     let i = 0;
     while (i < a.length && i < e.length && a[i] === e[i].toLowerCase()) i++;
+    if (i >= e.length) return `<b>${esc(e)}</b> (ไม่ต้องเติมท้าย)`;
     return `${esc(e.slice(0, i))}<b>${esc(e.slice(i))}</b>`;
   }
   // Mixed-up word pairs: typed answer is a form of another word in the list.
