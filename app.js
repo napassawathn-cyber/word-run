@@ -333,7 +333,7 @@
     return "queued";
   }
 
-  /* ---------- Anonymous weekly usage (no typed answers, name, location, or device info) ---------- */
+  /* ---------- Anonymous weekly usage (wrong typed answers only; no name, location, or device info) ---------- */
   const GAME_KEYS = ["cloze", "rewrite", "listen", "collocate", "family", "spot", "challenge"];
   function emptyAcc() {
     const acc = {};
@@ -354,6 +354,7 @@
       accGame: emptyAcc(),
       missed: {},
       taps: { thai: 0, hint: 0, listen: 0 },
+      afterWrong: { n: 0, fixed: 0, revealed: 0 },
       challengePass: 0,
       challengeTry: 0,
       openRun: null,
@@ -370,9 +371,12 @@
     return n ? Math.round((ok / n) * 100) : 0;
   }
   async function loadUsage() {
+    const wl = await getMeta("wrongLog");
+    state.wrongLog = Array.isArray(wl) ? wl : [];
     const saved = await getMeta("usage");
     state.usage = saved && typeof saved === "object" ? { ...blankUsage(), ...saved } : blankUsage();
     if (!state.usage.accGame || !state.usage.accCat) state.usage = { ...blankUsage(), ...state.usage, accGame: state.usage.accGame || emptyAcc(), accCat: state.usage.accCat || blankUsage().accCat };
+    if (!state.usage.afterWrong) state.usage.afterWrong = { n: 0, fixed: 0, revealed: 0 };
     if (!state.usage.anchor) {
       state.usage.anchor = Date.now();
       await saveUsage();
@@ -441,6 +445,12 @@
       stages: stageCounts(),
       missed,
       taps: u.taps,
+      afterWrong: u.afterWrong || { n: 0, fixed: 0, revealed: 0 },
+      // Typed wrong answers since this week's start (approved by ภัส 1 Dec 2026, น้ำ told). Capped to keep the form entry small.
+      wrongTyped: (state.wrongLog || [])
+        .filter((x) => x.d >= todayKey(new Date(u.anchor || Date.now())))
+        .slice(-150)
+        .map((x) => [x.d, x.id, x.game, x.typed, x.want]),
       challenge: { pass: u.challengePass || 0, try: u.challengeTry || 0 },
     };
   }
@@ -545,7 +555,9 @@
     tx.objectStore("progress").clear();
     tx.objectStore("meta").delete("usage");
     tx.objectStore("meta").delete("dailySnapshot");
+    tx.objectStore("meta").delete("wrongLog");
     await txDone(tx);
+    state.wrongLog = [];
     const weekly = (state.outbox || []).filter((x) => x.topic === "สรุปรายสัปดาห์");
     for (const item of weekly) await removeOutbox(item.id);
     state.progress = new Map();
@@ -977,11 +989,17 @@
     if (g.timedOut) {
       return `<div class="banner info">หมดเวลาแล้ว ไม่ถือว่าแพ้<div class="model">${esc(g.model || "")}</div></div><button class="btn" data-act="advance">ไปต่อ</button>`;
     }
+    // First wrong try: no model sentence (it would give the answer away). Show it after a
+    // second wrong try or when she taps "ดูคำตอบ" (decided by ภัส 1 Dec 2026).
+    if (g.revealed || (g.wrongCount || 0) >= 2) {
+      return `<div class="banner bad">ยังไม่ถูก<div class="model">คำตอบ: ${esc(g.expected || "")}</div><div class="model">ประโยคตัวอย่าง: ${esc(g.model)}</div></div>
+      <button class="btn" data-act="advance">ไปต่อ</button>`;
+    }
     const hintBtn = !g.hintShown
       ? `<button class="btn ghost" data-act="show-hint">ดูคำใบ้</button>`
       : `<div class="banner info"><span class="kicker">คำใบ้</span><div>${esc(g.hintText)}</div></div>`;
-    return `<div class="banner bad">ยังไม่ถูก<div class="model">ประโยคตัวอย่าง: ${esc(g.model)}</div></div>${hintBtn}
-      <button class="btn ghost" data-act="reveal-ans">ดูคำตอบแล้วไปต่อ</button>
+    return `<div class="banner bad">ยังไม่ถูก</div>${hintBtn}
+      <button class="btn ghost" data-act="reveal-ans">ดูคำตอบ</button>
       <button class="btn" data-act="retry">ลองอีกครั้ง</button>`;
   }
 
@@ -1104,8 +1122,8 @@
       <div class="card">
         <p class="kicker">สรุปรายสัปดาห์แบบไม่ระบุชื่อ</p>
         <p style="margin:0;font-weight:500">ทุก 7 วัน เมื่อเปิดแอปครั้งแรกหลังจากครบ 7 วัน แอปจะส่งสรุปการใช้งานแบบไม่ระบุชื่อไปให้ภัสดูว่าแอปช่วยน้ำได้แค่ไหน</p>
-        <p class="meta-line" style="margin-top:8px">สิ่งที่ส่ง: จำนวนวันที่เล่นและนาทีต่อรอบ, ช่วงเวลาที่เปิดใช้ (เช้า/บ่าย/เย็น/กลางคืน), รอบที่จบกับรอบที่ออกกลางคันและเกมที่ออก, ความแม่นตามหมวด (คำทางการ/ชีวะ/อาหาร) และตามเกมทั้ง 7 แบบ, จำนวนคำใหม่/กำลังเรียน/แม่นแล้ว, คำที่พลาดบ่อย 10 คำ (รหัสและคำ), จำนวนครั้งที่เปิดคำแปลไทย วิธีช่วยจำ และปุ่มฟัง, และผลโจทย์ท้ายรอบ 3 ข้อติด</p>
-        <p class="meta-line">ไม่มีการส่งคำที่พิมพ์, ชื่อ, ที่อยู่, ตำแหน่ง, หรือข้อมูลเครื่อง</p>
+        <p class="meta-line" style="margin-top:8px">สิ่งที่ส่ง: จำนวนวันที่เล่นและนาทีต่อรอบ, ช่วงเวลาที่เปิดใช้ (เช้า/บ่าย/เย็น/กลางคืน), รอบที่จบกับรอบที่ออกกลางคันและเกมที่ออก, ความแม่นตามหมวด (คำทางการ/ชีวะ/อาหาร) และตามเกมทั้ง 7 แบบ, จำนวนคำใหม่/กำลังเรียน/แม่นแล้ว, คำที่พลาดบ่อย 10 คำ (รหัสและคำ), จำนวนครั้งที่เปิดคำแปลไทย วิธีช่วยจำ และปุ่มฟัง, ผลโจทย์ท้ายรอบ 3 ข้อติด, จำนวนข้อที่ผิดครั้งแรกแล้วแก้เองได้หรือกดดูคำตอบ, และคำที่พิมพ์ตอนตอบผิดในสัปดาห์นั้น (ไม่เกิน 150 ข้อ) เพื่อดูว่าพลาดแบบไหนบ่อย</p>
+        <p class="meta-line">ไม่มีการส่งคำที่พิมพ์ตอนตอบถูก, ชื่อ, ที่อยู่, ตำแหน่ง, หรือข้อมูลเครื่อง</p>
       </div>
       <div class="card">
         <p class="kicker">ความคืบหน้าบนเครื่องนี้</p>
@@ -1320,7 +1338,14 @@
     let expected = word.word;
     let input = (g.typed || "").trim();
     if (step.game === "cloze" || step.game === "listen") expected = word.clozeAnswer || word.word;
-    if (step.game === "rewrite" || step.game === "spot") expected = word.word;
+    if (step.game === "rewrite" || step.game === "spot") {
+      expected = word.word;
+      // The rewrite sentence is built from the example with clozeAnswer swapped out,
+      // so the answer must be that same inflected form (e.g. "continued", not "continue").
+      if (word.informal && word.clozeAnswer && new RegExp(`\\b${escapeRe(word.clozeAnswer)}\\b`, "i").test(word.example)) {
+        expected = word.clozeAnswer;
+      }
+    }
     if (step.game === "family") expected = g.answer;
     if (step.game === "collocate") {
       expected = word.collocation;
@@ -1331,7 +1356,22 @@
     const correct = typedOk;
     g.checked = true;
     g.correct = correct;
+    const priorWrong = g.wrongCount || 0;
+    if (!correct) g.wrongCount = priorWrong + 1;
     g.expected = expected;
+    // On-device only (never in the weekly summary): what she typed when wrong, for ภัส to review from an export.
+    if (!correct) {
+      state.wrongLog = state.wrongLog || [];
+      state.wrongLog.push({ d: todayKey(), id: word.id, game: step.game, typed: String(input || "").slice(0, 80), want: expected });
+      if (state.wrongLog.length > 500) state.wrongLog = state.wrongLog.slice(-500);
+      await setMeta("wrongLog", state.wrongLog);
+    }
+    const aw = state.usage && (state.usage.afterWrong = state.usage.afterWrong || { n: 0, fixed: 0, revealed: 0 });
+    if (aw) {
+      if (!correct && priorWrong === 0) aw.n += 1;
+      if (correct && priorWrong > 0) aw.fixed += 1;
+      await saveUsage();
+    }
     g.model = word.example;
     g.note = preferredSpellingNote(input, expected);
     g.hintText = hintFor(word, step.game);
@@ -1396,7 +1436,7 @@
   }
 
   function exportBackup() {
-    const payload = { app: "word-run", version: 1, exported: new Date().toISOString(), progress: [...state.progress.values()] };
+    const payload = { app: "word-run", version: 1, exported: new Date().toISOString(), progress: [...state.progress.values()], wrongAnswers: state.wrongLog || [] };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -1518,7 +1558,14 @@
       renderGame();
       return;
     }
-    if (act === "reveal-ans") { advance(); return; }
+    if (act === "reveal-ans") {
+      if (state.game && !state.game.revealed) {
+        state.game.revealed = true;
+        if (state.usage) { state.usage.afterWrong = state.usage.afterWrong || { n: 0, fixed: 0, revealed: 0 }; state.usage.afterWrong.revealed += 1; await saveUsage(); }
+      }
+      renderGame();
+      return;
+    }
     if (act === "challenge-go") { startChallengeItem(); return; }
     if (act === "check-challenge") { await checkChallenge(); return; }
     if (act === "challenge-next") { afterChallengeItem(); return; }
