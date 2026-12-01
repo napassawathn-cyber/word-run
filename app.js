@@ -373,6 +373,7 @@
   async function loadUsage() {
     const wl = await getMeta("wrongLog");
     state.wrongLog = Array.isArray(wl) ? wl : [];
+    state.lastDone = (await getMeta("lastDone")) || "";
     const saved = await getMeta("usage");
     state.usage = saved && typeof saved === "object" ? { ...blankUsage(), ...saved } : blankUsage();
     if (!state.usage.accGame || !state.usage.accCat) state.usage = { ...blankUsage(), ...state.usage, accGame: state.usage.accGame || emptyAcc(), accCat: state.usage.accCat || blankUsage().accCat };
@@ -501,7 +502,7 @@
     const minutes = Math.max(0, (end - (run.startedAt || end)) / 60000);
     u.minutes.push(Math.round(minutes * 10) / 10);
     u.tod[timeBucket(new Date(run.startedAt || end))] = (u.tod[timeBucket(new Date(run.startedAt || end))] || 0) + 1;
-    if (kind === "completed") u.runsCompleted += 1;
+    if (kind === "completed") { u.runsCompleted += 1; state.lastDone = day; await setMeta("lastDone", day); }
     else {
       u.runsQuit += 1;
       const at = quitLabel();
@@ -556,6 +557,8 @@
     tx.objectStore("meta").delete("usage");
     tx.objectStore("meta").delete("dailySnapshot");
     tx.objectStore("meta").delete("wrongLog");
+    tx.objectStore("meta").delete("lastDone");
+    state.lastDone = "";
     await txDone(tx);
     state.wrongLog = [];
     const weekly = (state.outbox || []).filter((x) => x.topic === "สรุปรายสัปดาห์");
@@ -574,6 +577,8 @@
     const snap = await getMeta("dailySnapshot");
     state.run = null;
     state.game = null;
+    state.lastDone = ""; state.extraOk = false;
+    await setMeta("lastDone", "");
     if (!snap || snap.date !== today || !Array.isArray(snap.progress)) {
       if (state.usage) {
         state.usage.openRun = null;
@@ -630,6 +635,15 @@
   }
 
   /* ---------- Run planning ---------- */
+  // Mixed new words per day (ภัส 1 Dec 2026): about half formal, rest split bio/food; e.g. 8 -> 4/2/2.
+  function newQuota(n, unseen) {
+    const f = Math.ceil(n / 2), b = Math.ceil((n - f) / 2);
+    const q = { formal: f, bio: b, food: n - f - b };
+    let spare = 0;
+    for (const c of CAT_ORDER) { const t = Math.min(q[c], unseen[c]); spare += q[c] - t; q[c] = t; }
+    for (const c of CAT_ORDER) { const t = Math.min(spare, unseen[c] - q[c]); q[c] += t; spare -= t; }
+    return q;
+  }
   function wordsByCat(cat) {
     return state.words.filter((w) => w.category === cat);
   }
@@ -646,15 +660,20 @@
     else if (reviews.length < 6) newTarget = 8;
     const usedGroups = new Set();
     const newWords = [];
-    for (const cat of CAT_ORDER) {
-      const candidates = wordsByCat(cat).filter((w) => isUnseen(w.id));
-      for (const w of candidates) {
-        if (newWords.length >= newTarget) break;
+    const unseenN = { formal: 0, bio: 0, food: 0 };
+    for (const w of state.words) if (isUnseen(w.id)) unseenN[w.category]++;
+    const quota = newQuota(newTarget, unseenN);
+    const addFrom = (cat, limit) => {
+      for (const w of wordsByCat(cat).filter((x) => isUnseen(x.id))) {
+        if (limit <= 0 || newWords.length >= newTarget) break;
+        if (newWords.some((n) => n.id === w.id)) continue;
         if (w.related && usedGroups.has(w.related)) continue;
-        newWords.push(w);
+        newWords.push(w); limit--;
         if (w.related) usedGroups.add(w.related);
       }
-    }
+    };
+    for (const cat of CAT_ORDER) addFrom(cat, quota[cat]);
+    for (const cat of CAT_ORDER) addFrom(cat, newTarget); // fill gaps left by related-word skips
     const known = state.words.filter((w) => isKnown(w.id) && !newWords.some((n) => n.id === w.id));
     const warmupPairs = known.length >= 4 ? shuffle(known).slice(0, Math.min(6, known.length)) : [];
     const steps = [];
@@ -716,13 +735,7 @@
     newN = Math.min(newN, CAT_ORDER.reduce((n, c) => n + unseen[c], 0));
     const dueBy = { formal: 0, bio: 0, food: 0 };
     for (const w of due.slice(0, reviewN)) dueBy[w.category]++;
-    let left = newN;
-    const newBy = { formal: 0, bio: 0, food: 0 };
-    for (const c of CAT_ORDER) {
-      const take = Math.min(left, unseen[c]);
-      newBy[c] = take;
-      left -= take;
-    }
+    const newBy = newQuota(newN, unseen);
     const byCat = {};
     for (const c of CAT_ORDER) byCat[c] = { review: dueBy[c], neu: newBy[c], total: dueBy[c] + newBy[c] };
     return { due: due.length, unseen, reviewN, newN, byCat };
@@ -765,9 +778,27 @@
       return `<li class="${idx === 0 ? "on" : ""}"><div class="num">${idx + 1}</div><div class="body"><div class="title">${esc(CAT_TH[c])}  ${row.total} คำ</div><div class="hint">${idx === 0 ? "เริ่มที่นี่ก่อน" : esc(hint)}</div></div></li>`;
     }).join("");
     const canStart = plan.reviewN + plan.newN > 0;
+    if (state.lastDone === todayKey() && !state.extraOk) {
+      $app().innerHTML = `
+      ${topbar({ brand: "" })}
+      <h1>วันนี้ครบแล้ว</h1>
+      <p class="sub">เก่งมาก พรุ่งนี้มีคำใหม่กับคำทบทวนรอให้</p>
+      <div class="card"><p class="muted">ถ้ายังอยากเล่นต่อ กดเล่นเพิ่มได้ ไม่บังคับ</p></div>
+      <button class="btn ghost" data-act="play-extra" ${canStart ? "" : "disabled"}>${canStart ? "เล่นเพิ่ม" : "วันนี้ไม่มีคำเหลือแล้ว"}</button>
+      ${state.flash ? `<p class="foot-note">${esc(state.flash)}</p>` : ""}
+      <div class="nav-row">
+        <button type="button" data-act="weak">คำที่ยังไม่แม่น</button>
+        <button type="button" data-act="feedback">ขอ / ติชม</button>
+        <button type="button" data-act="install">วิธีติดตั้ง</button>
+        <button type="button" data-act="backup">สำรองข้อมูล</button>
+        <button type="button" data-act="settings">ตั้งค่า</button>
+      </div>`;
+      if (state.flash) state.flash = "";
+      return;
+    }
     $app().innerHTML = `
       ${topbar({ brand: "" })}
-      <h1>รอบวันนี้</h1>
+      <h1>${state.extraOk ? "เล่นเพิ่ม" : "รอบวันนี้"}</h1>
       <p class="sub">ประมาณ 15–20 นาที · ส่วนใหญ่เป็นทบทวน</p>
       <div class="card"><div class="ring-row">
         <div class="ring">${ringSvg(ratio)}</div>
@@ -1124,6 +1155,8 @@
         <p style="margin:0;font-weight:500">ทุก 7 วัน เมื่อเปิดแอปครั้งแรกหลังจากครบ 7 วัน แอปจะส่งสรุปการใช้งานแบบไม่ระบุชื่อไปให้ภัสดูว่าแอปช่วยน้ำได้แค่ไหน</p>
         <p class="meta-line" style="margin-top:8px">สิ่งที่ส่ง: จำนวนวันที่เล่นและนาทีต่อรอบ, ช่วงเวลาที่เปิดใช้ (เช้า/บ่าย/เย็น/กลางคืน), รอบที่จบกับรอบที่ออกกลางคันและเกมที่ออก, ความแม่นตามหมวด (คำทางการ/ชีวะ/อาหาร) และตามเกมทั้ง 7 แบบ, จำนวนคำใหม่/กำลังเรียน/แม่นแล้ว, คำที่พลาดบ่อย 10 คำ (รหัสและคำ), จำนวนครั้งที่เปิดคำแปลไทย วิธีช่วยจำ และปุ่มฟัง, ผลโจทย์ท้ายรอบ 3 ข้อติด, จำนวนข้อที่ผิดครั้งแรกแล้วแก้เองได้หรือกดดูคำตอบ, และคำที่พิมพ์ตอนตอบผิดในสัปดาห์นั้น (ไม่เกิน 150 ข้อ) เพื่อดูว่าพลาดแบบไหนบ่อย</p>
         <p class="meta-line">ไม่มีการส่งคำที่พิมพ์ตอนตอบถูก, ชื่อ, ที่อยู่, ตำแหน่ง, หรือข้อมูลเครื่อง</p>
+        <button class="btn ghost" data-act="send-summary-now" style="margin-top:10px">ส่งสรุปตอนนี้</button>
+        <p class="meta-line" id="send-now-note">ส่งสรุปเท่าที่มีถึงตอนนี้ให้ภัสดู ไม่กระทบสรุปอัตโนมัติทุก 7 วัน</p>
       </div>
       <div class="card">
         <p class="kicker">ความคืบหน้าบนเครื่องนี้</p>
@@ -1514,6 +1547,7 @@
       }
       return;
     }
+    if (act === "play-extra") { state.extraOk = true; renderHome(); return; }
     if (act === "start") {
       state.run = planRun();
       if (!state.run.newIds.length && !state.run.reviewIds.length) { renderHome(); return; }
@@ -1572,6 +1606,14 @@
     if (act === "feedback") { renderFeedback(); return; }
     if (act === "install") { renderInstall(); return; }
     if (act === "settings") { renderSettings(); return; }
+    if (act === "send-summary-now") {
+      // Manual mid-week snapshot (ภัส 1 Dec 2026). Does NOT reset weekly counters or lastSent.
+      const payload = { ...buildWeeklyPayload(), manual: true };
+      const res = await queueFeedback("สรุปรายสัปดาห์", JSON.stringify(payload)); // same topic value: the Form may only accept known topics; "manual":true marks it
+      const note = document.getElementById("send-now-note");
+      if (note) note.textContent = res === "sent" ? "ส่งแล้ว ขอบคุณนะ" : "ยังไม่มีเน็ต เก็บไว้ส่งให้อัตโนมัติเมื่อออนไลน์";
+      return;
+    }
     if (act === "reset-today") {
       const ok = confirm("จะยกเลิกเฉพาะกิจกรรมของวันนี้ (ตามวันที่ในเครื่อง) คำจะกลับไปเป็นสภาพตอนต้นวัน รอบวันนี้เริ่มใหม่ได้ และความคืบหน้าของวันก่อนหน้ายังอยู่ ต้องการเริ่มวันนี้ใหม่หรือไม่?");
       if (!ok) return;
