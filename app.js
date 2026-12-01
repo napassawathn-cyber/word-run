@@ -677,7 +677,7 @@
     const known = state.words.filter((w) => isKnown(w.id) && !newWords.some((n) => n.id === w.id));
     const warmupPairs = known.length >= 4 ? shuffle(known).slice(0, Math.min(6, known.length)) : [];
     const steps = [];
-    if (warmupPairs.length >= 4) steps.push({ type: "warmup", words: warmupPairs, seconds: 45 });
+    if (warmupPairs.length >= 4) steps.push({ type: "warmup", words: warmupPairs, seconds: 90 }); // 90s per น้ำ's request 1 Dec 2026
     for (const w of newWords) steps.push({ type: "teach", wordId: w.id });
     const gameWords = shuffle([...newWords, ...reviews]);
     let prevType = "";
@@ -1013,9 +1013,15 @@
   function renderFeedbackBanner() {
     const g = state.game;
     if (!g || !g.checked) return "";
+    const run0 = state.run && state.run.steps[state.run.index];
+    const curWord = run0 && run0.wordId ? state.byId.get(run0.wordId) : null;
+    const cmp = g.confused && curWord && state.byId.get(g.confused) ? compareCard(curWord, state.byId.get(g.confused)) : "";
+    if (g.correct && g.formFix) {
+      return `<div class="banner form">ถูกคำแล้ว ✓ แค่ต้องเป็น ${g.formFix}</div>${cmp}<button class="btn" data-act="advance">ไปต่อ</button>`;
+    }
     if (g.correct) {
       const note = g.note ? `<div class="model">${esc(g.note)}</div>` : "";
-      return `<div class="banner ok">ถูกแล้ว${note}</div><button class="btn" data-act="advance">ไปต่อ</button>`;
+      return `<div class="banner ok">ถูกแล้ว${note}</div>${cmp}<button class="btn" data-act="advance">ไปต่อ</button>`;
     }
     if (g.timedOut) {
       return `<div class="banner info">หมดเวลาแล้ว ไม่ถือว่าแพ้<div class="model">${esc(g.model || "")}</div></div><button class="btn" data-act="advance">ไปต่อ</button>`;
@@ -1023,7 +1029,7 @@
     // First wrong try: no model sentence (it would give the answer away). Show it after a
     // second wrong try or when she taps "ดูคำตอบ" (decided by ภัส 1 Dec 2026).
     if (g.revealed || (g.wrongCount || 0) >= 2) {
-      return `<div class="banner bad">ยังไม่ถูก<div class="model">คำตอบ: ${esc(g.expected || "")}</div><div class="model">ประโยคตัวอย่าง: ${esc(g.model)}</div></div>
+      return `<div class="banner bad">ยังไม่ถูก<div class="model">คำตอบ: ${esc(g.expected || "")}</div><div class="model">ประโยคตัวอย่าง: ${esc(g.model)}</div></div>${cmp}
       <button class="btn" data-act="advance">ไปต่อ</button>`;
     }
     const hintBtn = !g.hintShown
@@ -1225,7 +1231,7 @@
       ...pairs.map((p) => ({ key: "w-" + p.id, pair: p.id, side: "word", label: p.word, state: "" })),
       ...pairs.map((p) => ({ key: "m-" + p.id, pair: p.id, side: "meaning", label: p.meaning, state: "" })),
     ]);
-    state.game = { kind: "warmup", pairs, tiles, selected: null, matched: 0, remaining: step.seconds || 45, timedOut: false };
+    state.game = { kind: "warmup", pairs, tiles, selected: null, matched: 0, remaining: step.seconds || 90, timedOut: false };
     renderWarmup();
     startTimer(() => {
       state.game.timedOut = true;
@@ -1361,6 +1367,41 @@
     if (game === "rewrite" || game === "spot") return `ขึ้นต้นด้วย “${word.word[0]}…”`;
     return `ขึ้นต้นด้วย “${(word.clozeAnswer || word.word)[0]}…” · คำคู่: ${word.collocation}`;
   }
+  // Right word, wrong ending (น้ำ's request 1 Dec 2026): accept the word, show the correct form in yellow.
+  function wordForms(base) {
+    const w = norm(base);
+    if (!w || w.includes(" ")) return new Set([w]);
+    const f = new Set([w, w + "s", w + "es", w + "ed", w + "d", w + "ing"]);
+    if (w.endsWith("e")) { f.add(w.slice(0, -1) + "ing"); }
+    if (w.endsWith("y")) { f.add(w.slice(0, -1) + "ies"); f.add(w.slice(0, -1) + "ied"); }
+    return f;
+  }
+  function isFormSlip(input, expected, word) {
+    const a = norm(input), e = norm(expected);
+    if (!a || a === e || a.includes(" ")) return false;
+    return wordForms(word.word).has(a) && wordForms(word.word).has(e);
+  }
+  function formHighlight(input, expected) {
+    const a = norm(input), e = String(expected);
+    let i = 0;
+    while (i < a.length && i < e.length && a[i] === e[i].toLowerCase()) i++;
+    return `${esc(e.slice(0, i))}<b>${esc(e.slice(i))}</b>`;
+  }
+  // Mixed-up word pairs: typed answer is a form of another word in the list.
+  const CONFUSE_TIPS = {
+    "formal-conduct|formal-establish": "จำง่ายๆ: สร้าง/ตั้งของใหม่ขึ้นมา → establish · ลงมือทำงาน/ทดลอง → conduct",
+  };
+  function findConfused(input, word) {
+    const a = norm(input);
+    if (!a || a.includes(" ")) return null;
+    return state.words.find((w) => w.id !== word.id && wordForms(w.word).has(a)) || null;
+  }
+  function compareCard(word, other) {
+    const key = [word.id, other.id].sort().join("|");
+    const tip = CONFUSE_TIPS[key] ? `<p><b>${esc(CONFUSE_TIPS[key])}</b></p>` : "";
+    const row = (w) => `<p><b>${esc(w.word)}</b> = ${esc(w.thai || "")}<br><span class="muted">${esc(w.definition || "")}</span><br><i>${esc(w.example || "")}</i></p>`;
+    return `<div class="compare"><p class="kicker">ระวังสลับกัน</p>${row(word)}${row(other)}${tip}</div>`;
+  }
   async function checkAnswer(choiceIndex) {
     const run = state.run;
     const step = run.steps[run.index];
@@ -1386,7 +1427,24 @@
       if (typeof choiceIndex === "number") g.picked = choiceIndex;
     }
     const typedOk = answersMatch(input, expected);
-    const correct = typedOk;
+    const typedGame = ["cloze", "listen", "rewrite", "spot"].includes(step.game);
+    const formSlip = !typedOk && typedGame && isFormSlip(input, expected, word);
+    const correct = typedOk || formSlip;
+    g.formFix = formSlip ? formHighlight(input, expected) : "";
+    if (formSlip) {
+      state.wrongLog = state.wrongLog || [];
+      state.wrongLog.push({ d: todayKey(), id: word.id, game: step.game + "-form", typed: String(input || "").slice(0, 80), want: expected });
+      if (state.wrongLog.length > 500) state.wrongLog = state.wrongLog.slice(-500);
+      await setMeta("wrongLog", state.wrongLog);
+    }
+    if (!typedOk && !formSlip && typedGame && !g.confused) {
+      const other = findConfused(input, word);
+      if (other) {
+        g.confused = other.id;
+        const op = getP(other.id);
+        if (op.seen && op.due > Date.now()) { op.due = Date.now(); await saveProgress(op); } // bring the mixed-up word back soon
+      }
+    }
     g.checked = true;
     g.correct = correct;
     const priorWrong = g.wrongCount || 0;
@@ -1419,7 +1477,7 @@
         else if (i === g.picked) btn.classList.add("bad");
       });
     }
-    if (correct) setTimeout(() => { if (state.game === g && g.correct) advance(); }, 900);
+    if (correct && !g.formFix && !g.confused) setTimeout(() => { if (state.game === g && g.correct) advance(); }, 900);
   }
   function startChallengeItem() {
     const run = state.run;
