@@ -447,13 +447,30 @@
       missed,
       taps: u.taps,
       afterWrong: u.afterWrong || { n: 0, fixed: 0, revealed: 0 },
-      // Typed wrong answers since this week's start (approved by ภัส 1 Dec 2026, น้ำ told). Capped to keep the form entry small.
+      // Typed wrong answers since this week's start (approved by ภัส 1 Dec 2026, น้ำ told). Full list; sendSummary() splits it into rows of 150 (ภัส chose option 3, 1 Dec 2026).
       wrongTyped: (state.wrongLog || [])
         .filter((x) => x.d >= todayKey(new Date(u.anchor || Date.now())))
-        .slice(-150)
         .map((x) => [x.d, x.id, x.game, x.typed, x.want]),
       challenge: { pass: u.challengePass || 0, try: u.challengeTry || 0 },
     };
+  }
+  // Send a summary as one or more form rows: 150 wrong answers per row so each cell stays far under Google Sheets' 50,000-character limit.
+  // Every row of one send shares "sid" and carries "part": [i, total]; only part 1 has the other numbers.
+  const WRONG_CHUNK = 150;
+  async function sendSummary(payload) {
+    const all = payload.wrongTyped || [];
+    const total = Math.max(1, Math.ceil(all.length / WRONG_CHUNK));
+    const sid = uid();
+    let allSent = true;
+    for (let i = 0; i < total; i++) {
+      const chunk = all.slice(i * WRONG_CHUNK, (i + 1) * WRONG_CHUNK);
+      const head = { v: payload.v, from: payload.from, to: payload.to, sid, part: [i + 1, total] };
+      if (payload.manual) head.manual = true;
+      const msg = i === 0 ? { ...payload, ...head, wrongTyped: chunk } : { ...head, wrongTyped: chunk };
+      const res = await queueFeedback("สรุปรายสัปดาห์", JSON.stringify(msg));
+      if (res !== "sent") allSent = false;
+    }
+    return allSent ? "sent" : "queued";
   }
   function resetWeekCounters(keepAnchor) {
     const lastSent = state.usage.lastSent;
@@ -467,7 +484,7 @@
     const start = u.lastSent || u.anchor;
     if (!start || Date.now() - start < 7 * DAY) return false;
     const payload = buildWeeklyPayload();
-    await queueFeedback("สรุปรายสัปดาห์", JSON.stringify(payload));
+    await sendSummary(payload);
     const now = Date.now();
     resetWeekCounters(now);
     state.usage.lastSent = now;
@@ -1159,7 +1176,7 @@
       <div class="card">
         <p class="kicker">สรุปรายสัปดาห์แบบไม่ระบุชื่อ</p>
         <p style="margin:0;font-weight:500">ทุก 7 วัน เมื่อเปิดแอปครั้งแรกหลังจากครบ 7 วัน แอปจะส่งสรุปการใช้งานแบบไม่ระบุชื่อไปให้ภัสดูว่าแอปช่วยน้ำได้แค่ไหน</p>
-        <p class="meta-line" style="margin-top:8px">สิ่งที่ส่ง: จำนวนวันที่เล่นและนาทีต่อรอบ, ช่วงเวลาที่เปิดใช้ (เช้า/บ่าย/เย็น/กลางคืน), รอบที่จบกับรอบที่ออกกลางคันและเกมที่ออก, ความแม่นตามหมวด (คำทางการ/ชีวะ/อาหาร) และตามเกมทั้ง 7 แบบ, จำนวนคำใหม่/กำลังเรียน/แม่นแล้ว, คำที่พลาดบ่อย 10 คำ (รหัสและคำ), จำนวนครั้งที่เปิดคำแปลไทย วิธีช่วยจำ และปุ่มฟัง, ผลโจทย์ท้ายรอบ 3 ข้อติด, จำนวนข้อที่ผิดครั้งแรกแล้วแก้เองได้หรือกดดูคำตอบ, และคำที่พิมพ์ตอนตอบผิดในสัปดาห์นั้น (ไม่เกิน 150 ข้อ) เพื่อดูว่าพลาดแบบไหนบ่อย</p>
+        <p class="meta-line" style="margin-top:8px">สิ่งที่ส่ง: จำนวนวันที่เล่นและนาทีต่อรอบ, ช่วงเวลาที่เปิดใช้ (เช้า/บ่าย/เย็น/กลางคืน), รอบที่จบกับรอบที่ออกกลางคันและเกมที่ออก, ความแม่นตามหมวด (คำทางการ/ชีวะ/อาหาร) และตามเกมทั้ง 7 แบบ, จำนวนคำใหม่/กำลังเรียน/แม่นแล้ว, คำที่พลาดบ่อย 10 คำ (รหัสและคำ), จำนวนครั้งที่เปิดคำแปลไทย วิธีช่วยจำ และปุ่มฟัง, ผลโจทย์ท้ายรอบ 3 ข้อติด, จำนวนข้อที่ผิดครั้งแรกแล้วแก้เองได้หรือกดดูคำตอบ, และคำที่พิมพ์ตอนตอบผิดในสัปดาห์นั้นทุกข้อ (ถ้าเกิน 150 ข้อจะแบ่งส่งเป็นหลายส่วน) เพื่อดูว่าพลาดแบบไหนบ่อย</p>
         <p class="meta-line">ไม่มีการส่งคำที่พิมพ์ตอนตอบถูก, ชื่อ, ที่อยู่, ตำแหน่ง, หรือข้อมูลเครื่อง</p>
         <button class="btn ghost" data-act="send-summary-now" style="margin-top:10px">ส่งสรุปตอนนี้</button>
         <p class="meta-line" id="send-now-note">ส่งสรุปเท่าที่มีถึงตอนนี้ให้ภัสดู ไม่กระทบสรุปอัตโนมัติทุก 7 วัน</p>
@@ -1435,7 +1452,7 @@
     if (formSlip) {
       state.wrongLog = state.wrongLog || [];
       state.wrongLog.push({ d: todayKey(), id: word.id, game: step.game + "-form", typed: String(input || "").slice(0, 80), want: expected });
-      if (state.wrongLog.length > 500) state.wrongLog = state.wrongLog.slice(-500);
+      if (state.wrongLog.length > 1000) state.wrongLog = state.wrongLog.slice(-1000);
       await setMeta("wrongLog", state.wrongLog);
     }
     if (!typedOk && !formSlip && typedGame && !g.confused) {
@@ -1455,7 +1472,7 @@
     if (!correct) {
       state.wrongLog = state.wrongLog || [];
       state.wrongLog.push({ d: todayKey(), id: word.id, game: step.game, typed: String(input || "").slice(0, 80), want: expected });
-      if (state.wrongLog.length > 500) state.wrongLog = state.wrongLog.slice(-500);
+      if (state.wrongLog.length > 1000) state.wrongLog = state.wrongLog.slice(-1000);
       await setMeta("wrongLog", state.wrongLog);
     }
     const aw = state.usage && (state.usage.afterWrong = state.usage.afterWrong || { n: 0, fixed: 0, revealed: 0 });
@@ -1668,7 +1685,7 @@
     if (act === "send-summary-now") {
       // Manual mid-week snapshot (ภัส 1 Dec 2026). Does NOT reset weekly counters or lastSent.
       const payload = { ...buildWeeklyPayload(), manual: true };
-      const res = await queueFeedback("สรุปรายสัปดาห์", JSON.stringify(payload)); // same topic value: the Form may only accept known topics; "manual":true marks it
+      const res = await sendSummary(payload); // same topic value: the Form may only accept known topics; "manual":true marks it
       const note = document.getElementById("send-now-note");
       if (note) note.textContent = res === "sent" ? "ส่งแล้ว ขอบคุณนะ" : "ยังไม่มีเน็ต เก็บไว้ส่งให้อัตโนมัติเมื่อออนไลน์";
       return;
