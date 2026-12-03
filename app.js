@@ -59,12 +59,23 @@
   }
   function norm(s) {
     return String(s ?? "")
+      .normalize("NFKC")
+      .replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, "")
+      .replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g, " ")
+      .replace(/[\u2011\u2010\u2212]/g, "-")
       .trim()
       .toLowerCase()
-      .replace(/[’']/g, "'")
-      .replace(/[.,;:!?()]/g, "")
-      .replace(/[-–—]/g, " ")
-      .replace(/\s+/g, " ");
+      .replace(/[’‘`´]/g, "'")
+      .replace(/[“”«»]/g, "")
+      .replace(/[.,;:!?()[\]{}]/g, "")
+      .replace(/[-–—−‐‑]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function liveTyped(g) {
+    const el = document.getElementById("answer");
+    if (g && el) g.typed = el.value;
+    return (g && g.typed) || "";
   }
   function toUS(s) {
     return s
@@ -1099,6 +1110,7 @@
   function renderChallengeBanner() {
     const g = state.game;
     if (!g || !g.checked) return "";
+    if (g.correct && g.formFix) return `<div class="banner form">ถูกคำแล้ว ✓ แค่ต้องเป็น ${g.formFix}</div><button class="btn" data-act="challenge-next">ไปต่อ</button>`;
     if (g.correct) return `<div class="banner ok">ถูกแล้ว  คำนี้คือ ${esc(g.expected)}</div><button class="btn" data-act="challenge-next">ไปต่อ</button>`;
     return `<div class="banner bad">ยังไม่ถูก  คำที่ต้องการคือ ${esc(g.expected)}<div class="model">${esc(g.model)}</div></div>
       <button class="btn" data-act="challenge-next">ไปต่อ  (รอบติดกันเริ่มใหม่)</button>`;
@@ -1427,6 +1439,7 @@
     const word = state.byId.get(step.wordId);
     const g = state.game;
     if (!g || (g.checked && g.correct)) return;
+    if (!(step.game === "collocate" && typeof choiceIndex === "number")) liveTyped(g);
     let expected = word.word;
     let input = (g.typed || "").trim();
     if (step.game === "cloze" || step.game === "listen") expected = word.clozeAnswer || word.word;
@@ -1509,14 +1522,25 @@
   }
   async function checkChallenge() {
     const g = state.game;
-    const word = state.byId.get(g.wordId);
     if (!g || g.checked) return;
-    const ok = answersMatch(g.typed, word.word);
+    const word = state.byId.get(g.wordId);
+    const input = liveTyped(g);
+    const expected = word.word;
+    const typedOk = answersMatch(input, expected);
+    const formSlip = !typedOk && isFormSlip(input, expected, word);
+    const ok = typedOk || formSlip;
     g.checked = true;
     g.correct = ok;
-    g.expected = word.word;
+    g.expected = expected;
+    g.formFix = formSlip ? formHighlight(input, expected) : "";
     g.model = word.example;
-    g.note = preferredSpellingNote(g.typed, word.word);
+    g.note = preferredSpellingNote(input, expected);
+    if (formSlip) {
+      state.wrongLog = state.wrongLog || [];
+      state.wrongLog.push({ d: todayKey(), id: word.id, game: "challenge-form", typed: String(input || "").slice(0, 80), want: expected });
+      if (state.wrongLog.length > 1000) state.wrongLog = state.wrongLog.slice(-1000);
+      await setMeta("wrongLog", state.wrongLog);
+    }
     const run = state.run;
     run.challengeTries += 1;
     if (ok) run.challengeStreak += 1;
