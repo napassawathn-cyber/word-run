@@ -578,7 +578,7 @@ def formal():
     add(
         id="formal-derive", word="derive",
         definition="to obtain something from a source, or to come from that source.",
-        thai="ได้มาจาก / อนุพัทธ์จาก",
+        thai="ได้มาจาก / อนุพันธ์จาก",
         example="The figures were derived from three independent trials.",
         collocation="derived from trials",
         family=["derive", "derivation", "derivative"],

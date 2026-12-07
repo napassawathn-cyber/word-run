@@ -1127,7 +1127,7 @@
     if (!g || !g.checked) return "";
     if (g.correct && g.formFix) return `<div class="banner form">ถูกคำแล้ว ✓ แค่ต้องเป็น ${g.formFix}</div><button class="btn" data-act="challenge-next">ไปต่อ</button>`;
     if (g.correct) return `<div class="banner ok">ถูกแล้ว  คำนี้คือ ${esc(g.expected)}</div><button class="btn" data-act="challenge-next">ไปต่อ</button>`;
-    if (g.formSlipExplain) return `<div class="banner bad"><b>ผิดรูปคำ</b><div class="model">${esc(g.formSlipExplain)}</div><div class="model">คำที่ถูกคือ ${esc(g.expected)}</div></div>
+    if (g.formSlipExplain) return `<div class="banner bad"><b>Wrong word form</b><div class="model">${esc(g.formSlipExplain)}</div><div class="model">The correct word is ${esc(g.expected)}</div></div>
       <button class="btn" data-act="challenge-next">ไปต่อ  (รอบติดกันเริ่มใหม่)</button>`;
     return `<div class="banner bad">ยังไม่ถูก  คำที่ต้องการคือ ${esc(g.expected)}<div class="model">${esc(g.model)}</div></div>
       <button class="btn" data-act="challenge-next">ไปต่อ  (รอบติดกันเริ่มใหม่)</button>`;
@@ -1468,11 +1468,11 @@
     return false;
   }
   // Wrong part of speech in the same family (ภัส, 7 Dec 2026): not counted
-  // correct, labelled ผิดรูปคำ, and scheduled like a wrong answer. Only used
+  // correct, labelled "Wrong word form", and scheduled like a wrong answer. Only used
   // in the meaning-to-word challenge. Inflections of the same word and POS
   // still go through isFormSlip and count as correct.
   function fallbackFormSlipExplain(word) {
-    return "คำนี้เป็นคนละรูปคำกับที่โจทย์ถาม คำตอบคือ " + (word && word.word ? word.word : "");
+    return "This is a different form of the word. Answer: " + (word && word.word ? word.word : "");
   }
   function findFormSlip(input, word) {
     const a = norm(input);
