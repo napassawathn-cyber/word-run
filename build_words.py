@@ -10,6 +10,7 @@ from cards_formal import formal
 from cards_bio import bio
 from cards_food import food
 from pronunciations import PRON
+from form_slips import FORM_SLIPS
 
 ROOT = Path(__file__).resolve().parent
 DROP_FORMAL = {"formal-therefore", "formal-widespread", "formal-sustain"}
@@ -104,6 +105,16 @@ def normalise(card: dict) -> dict:
     accepted = [str(a).strip() for a in (card.get("accepted") or []) if str(a).strip()]
     if accepted:
         out["accepted"] = list(dict.fromkeys(accepted))
+    form_slips = card.get("formSlips") or FORM_SLIPS.get(out["id"]) or {}
+    if form_slips:
+        cleaned = {}
+        for form, expl in form_slips.items():
+            form = str(form).strip()
+            expl = str(expl).strip()
+            if form and expl:
+                cleaned[form] = expl
+        if cleaned:
+            out["formSlips"] = cleaned
     if out["category"] == "formal":
         out["picture"] = "none"
         out["pictureId"] = None

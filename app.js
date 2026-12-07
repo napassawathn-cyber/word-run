@@ -1127,6 +1127,8 @@
     if (!g || !g.checked) return "";
     if (g.correct && g.formFix) return `<div class="banner form">ถูกคำแล้ว ✓ แค่ต้องเป็น ${g.formFix}</div><button class="btn" data-act="challenge-next">ไปต่อ</button>`;
     if (g.correct) return `<div class="banner ok">ถูกแล้ว  คำนี้คือ ${esc(g.expected)}</div><button class="btn" data-act="challenge-next">ไปต่อ</button>`;
+    if (g.formSlipExplain) return `<div class="banner bad"><b>ผิดรูปคำ</b><div class="model">${esc(g.formSlipExplain)}</div><div class="model">คำที่ถูกคือ ${esc(g.expected)}</div></div>
+      <button class="btn" data-act="challenge-next">ไปต่อ  (รอบติดกันเริ่มใหม่)</button>`;
     return `<div class="banner bad">ยังไม่ถูก  คำที่ต้องการคือ ${esc(g.expected)}<div class="model">${esc(g.model)}</div></div>
       <button class="btn" data-act="challenge-next">ไปต่อ  (รอบติดกันเริ่มใหม่)</button>`;
   }
@@ -1452,8 +1454,8 @@
     return wordForms(word.word).has(a) && wordForms(word.word).has(e);
   }
   // Meaning-to-word questions (end-of-round challenge) may list extra accepted
-  // forms per card, e.g. calculation for calculate. Not used in cloze/family/
-  // rewrite/spot, which ask for a specific form.
+  // forms per card. Not used in cloze/family/rewrite/spot, which ask for a
+  // specific form. Wrong-POS family members are not accepted; see findFormSlip.
   function isAcceptedAlt(input, word) {
     const a = norm(input);
     if (!a || !word || !Array.isArray(word.accepted)) return false;
@@ -1464,6 +1466,27 @@
       if (forms.has(a) || forms.has(toUS(a))) return true;
     }
     return false;
+  }
+  // Wrong part of speech in the same family (ภัส, 7 Dec 2026): not counted
+  // correct, labelled ผิดรูปคำ, and scheduled like a wrong answer. Only used
+  // in the meaning-to-word challenge. Inflections of the same word and POS
+  // still go through isFormSlip and count as correct.
+  function fallbackFormSlipExplain(word) {
+    return "คำนี้เป็นคนละรูปคำกับที่โจทย์ถาม คำตอบคือ " + (word && word.word ? word.word : "");
+  }
+  function findFormSlip(input, word) {
+    const a = norm(input);
+    if (!a || !word || !word.formSlips || typeof word.formSlips !== "object") return null;
+    for (const key of Object.keys(word.formSlips)) {
+      if (!key) continue;
+      const expl = word.formSlips[key] || fallbackFormSlipExplain(word);
+      if (answersMatch(input, key)) return { key, expl };
+      const forms = wordForms(key);
+      for (const f of forms) {
+        if (a === f || toUS(a) === toUS(f)) return { key, expl };
+      }
+    }
+    return null;
   }
   function formHighlight(input, expected) {
     const a = norm(input), e = String(expected);
@@ -1582,18 +1605,27 @@
     const input = liveTyped(g);
     const expected = word.word;
     const typedOk = answersMatch(input, expected);
-    const formSlip = !typedOk && isFormSlip(input, expected, word);
-    const acceptedAlt = !typedOk && !formSlip && isAcceptedAlt(input, word);
-    const ok = typedOk || formSlip || acceptedAlt;
+    const inflectionSlip = !typedOk && isFormSlip(input, expected, word);
+    const acceptedAlt = !typedOk && !inflectionSlip && isAcceptedAlt(input, word);
+    const posHit = !typedOk && !inflectionSlip && !acceptedAlt ? findFormSlip(input, word) : null;
+    const formSlip = inflectionSlip || !!posHit;
+    const ok = typedOk || inflectionSlip || acceptedAlt;
     g.checked = true;
     g.correct = ok;
     g.expected = expected;
-    g.formFix = formSlip ? formHighlight(input, expected) : "";
+    g.formFix = inflectionSlip ? formHighlight(input, expected) : "";
+    g.formSlipExplain = posHit ? posHit.expl : "";
     g.model = word.example;
     g.note = preferredSpellingNote(input, expected);
-    if (formSlip) {
+    if (inflectionSlip) {
       state.wrongLog = state.wrongLog || [];
       state.wrongLog.push({ d: todayKey(), id: word.id, game: "challenge-form", typed: String(input || "").slice(0, 80), want: expected });
+      if (state.wrongLog.length > 1000) state.wrongLog = state.wrongLog.slice(-1000);
+      await setMeta("wrongLog", state.wrongLog);
+    }
+    if (posHit) {
+      state.wrongLog = state.wrongLog || [];
+      state.wrongLog.push({ d: todayKey(), id: word.id, game: "challenge-pos", typed: String(input || "").slice(0, 80), want: expected });
       if (state.wrongLog.length > 1000) state.wrongLog = state.wrongLog.slice(-1000);
       await setMeta("wrongLog", state.wrongLog);
     }

@@ -29,6 +29,9 @@
       "related": null,
       "familyPrompt": "The _____ of the trial delayed the results by a week.",
       "familyAnswer": "postponement",
+      "formSlips": {
+        "postponement": "postponement เป็นคำนาม (การเลื่อนออกไป) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ postpone"
+      },
       "clozeAnswer": "postpone",
       "pronunciation": "pos-PONE"
     },
@@ -54,6 +57,10 @@
       "related": null,
       "familyPrompt": "A full _____ of the contamination is now under way.",
       "familyAnswer": "investigation",
+      "formSlips": {
+        "investigation": "investigation เป็นคำนาม (การตรวจสอบ / การสืบหาข้อเท็จจริง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ investigate",
+        "investigative": "investigative เป็นคำคุณศัพท์ (ที่เกี่ยวกับการสืบสวน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ investigate"
+      },
       "clozeAnswer": "investigate",
       "pronunciation": "in-VES-ti-gate"
     },
@@ -104,6 +111,9 @@
       "related": null,
       "familyPrompt": "A _____ of this trend would raise the final count.",
       "familyAnswer": "continuation",
+      "formSlips": {
+        "continuation": "continuation เป็นคำนาม (การทำต่อไป / ความต่อเนื่อง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ continue"
+      },
       "clozeAnswer": "continued",
       "pronunciation": "con-TIN-yoo"
     },
@@ -154,6 +164,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "establishment": "establishment เป็นคำนาม (การจัดตั้ง / สถาบันที่จัดตั้งขึ้น) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ establish"
+      },
       "clozeAnswer": "established",
       "pronunciation": "i-STAB-lish"
     },
@@ -204,6 +217,9 @@
       "related": null,
       "familyPrompt": "Sterile technique is a basic _____ in this practical.",
       "familyAnswer": "requirement",
+      "formSlips": {
+        "requirement": "requirement เป็นคำนาม (ข้อกำหนด / สิ่งที่จำเป็นต้องมี) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ require"
+      },
       "clozeAnswer": "requires",
       "pronunciation": "ri-QUIRE"
     },
@@ -229,6 +245,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "provision": "provision เป็นคำนาม (การจัดให้ / สิ่งที่จัดไว้ให้) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ provide"
+      },
       "clozeAnswer": "provides",
       "pronunciation": "pruh-VIDE"
     },
@@ -254,6 +273,10 @@
       "related": null,
       "familyPrompt": "This is a clear _____ of product inhibition.",
       "familyAnswer": "demonstration",
+      "formSlips": {
+        "demonstration": "demonstration เป็นคำนาม (การแสดงให้เห็น) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ demonstrate",
+        "demonstrable": "demonstrable เป็นคำคุณศัพท์ (ที่แสดงให้เห็นได้) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ demonstrate"
+      },
       "clozeAnswer": "demonstrate",
       "pronunciation": "DEM-uhn-strate"
     },
@@ -279,6 +302,9 @@
       "related": null,
       "familyPrompt": "Closer _____ of the plates revealed mixed growth.",
       "familyAnswer": "examination",
+      "formSlips": {
+        "examination": "examination เป็นคำนาม (การตรวจดูอย่างละเอียด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ examine"
+      },
       "clozeAnswer": "examined",
       "pronunciation": "ig-ZAM-in"
     },
@@ -304,6 +330,10 @@
       "related": null,
       "familyPrompt": "This factor deserves further _____.",
       "familyAnswer": "consideration",
+      "formSlips": {
+        "consideration": "consideration เป็นคำนาม (การพิจารณา) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ consider",
+        "considerable": "considerable เป็นคำคุณศัพท์ (มากพอสมควร) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ consider"
+      },
       "clozeAnswer": "consider",
       "pronunciation": "con-SID-er"
     },
@@ -329,6 +359,9 @@
       "related": null,
       "familyPrompt": "A brief _____ of error sources is included below.",
       "familyAnswer": "discussion",
+      "formSlips": {
+        "discussion": "discussion เป็นคำนาม (การอภิปราย) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ discuss"
+      },
       "clozeAnswer": "discusses",
       "pronunciation": "di-SCUSS"
     },
@@ -379,6 +412,9 @@
       "related": "determine-calculate",
       "familyPrompt": "Accurate _____ of moisture is essential here.",
       "familyAnswer": "determination",
+      "formSlips": {
+        "determination": "determination เป็นคำนาม (การหาค่า / การสรุปให้แน่นอน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ determine"
+      },
       "clozeAnswer": "determined",
       "pronunciation": "di-TER-min"
     },
@@ -404,6 +440,10 @@
       "related": null,
       "familyPrompt": "This is a useful _____ of spoilage.",
       "familyAnswer": "indicator",
+      "formSlips": {
+        "indication": "indication เป็นคำนาม (ข้อบ่งชี้) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ indicate",
+        "indicator": "indicator เป็นคำนาม (ตัวบ่งชี้) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ indicate"
+      },
       "clozeAnswer": "indicates",
       "pronunciation": "IN-di-cate"
     },
@@ -429,6 +469,9 @@
       "related": null,
       "familyPrompt": "The _____ was to repeat the trial at a lower dose.",
       "familyAnswer": "proposal",
+      "formSlips": {
+        "proposal": "proposal เป็นคำนาม (ข้อเสนอ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ propose"
+      },
       "clozeAnswer": "propose",
       "pronunciation": "pruh-POSE"
     },
@@ -504,6 +547,9 @@
       "related": null,
       "familyPrompt": "Complete _____ of the contaminant was not achieved.",
       "familyAnswer": "elimination",
+      "formSlips": {
+        "elimination": "elimination เป็นคำนาม (การกำจัดออกให้หมด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ eliminate"
+      },
       "clozeAnswer": "eliminate",
       "pronunciation": "i-LIM-i-nate"
     },
@@ -529,6 +575,9 @@
       "related": "maintain-sustain",
       "familyPrompt": "Regular _____ of the pH meter is required.",
       "familyAnswer": "maintenance",
+      "formSlips": {
+        "maintenance": "maintenance เป็นคำนาม (การรักษาให้คงที่) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ maintain"
+      },
       "clozeAnswer": "maintains",
       "pronunciation": "mayn-TAIN"
     },
@@ -554,6 +603,10 @@
       "related": null,
       "familyPrompt": "Starch is a major _____ of the flour.",
       "familyAnswer": "constituent",
+      "formSlips": {
+        "constituent": "constituent เป็นคำนามหรือคำคุณศัพท์ (ส่วนประกอบ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ constitute",
+        "constitution": "constitution เป็นคำนาม (องค์ประกอบ / การก่อตั้ง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ constitute"
+      },
       "clozeAnswer": "constitute",
       "pronunciation": "CON-sti-tyoot"
     },
@@ -571,9 +624,6 @@
         "calculation",
         "calculated"
       ],
-      "accepted": [
-        "calculation"
-      ],
       "hint": "calculus = a small stone once used for counting → work out the number",
       "picture": "none",
       "pictureId": null,
@@ -582,6 +632,9 @@
       "related": "determine-calculate",
       "familyPrompt": "Show each _____ clearly in the results table.",
       "familyAnswer": "calculation",
+      "formSlips": {
+        "calculation": "calculation เป็นคำนาม (การคำนวณ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ calculate"
+      },
       "clozeAnswer": "calculated",
       "pronunciation": "CAL-cyu-late"
     },
@@ -607,6 +660,10 @@
       "related": null,
       "familyPrompt": "Give an _____ if the exact figure is not known.",
       "familyAnswer": "approximation",
+      "formSlips": {
+        "approximate": "approximate เป็นคำคุณศัพท์หรือกริยา (โดยประมาณ / ประมาณค่า) แต่โจทย์ถามหาคำวิเศษณ์ คำตอบคือ approximately",
+        "approximation": "approximation เป็นคำนาม (ค่าประมาณ) แต่โจทย์ถามหาคำวิเศษณ์ คำตอบคือ approximately"
+      },
       "clozeAnswer": "approximately",
       "pronunciation": "uh-PROX-si-mit-lee"
     },
@@ -632,6 +689,10 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "sufficiently": "sufficiently เป็นคำวิเศษณ์ (อย่างเพียงพอ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ sufficient",
+        "sufficiency": "sufficiency เป็นคำนาม (ความเพียงพอ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ sufficient"
+      },
       "clozeAnswer": "sufficient",
       "pronunciation": "suh-FISH-uhnt"
     },
@@ -657,6 +718,9 @@
       "related": null,
       "familyPrompt": "Better _____ of the leftover fraction would reduce waste.",
       "familyAnswer": "utilisation",
+      "formSlips": {
+        "utilisation": "utilisation เป็นคำนาม (การใช้ประโยชน์) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ utilise"
+      },
       "clozeAnswer": "utilise",
       "pronunciation": "YOO-ti-lize"
     },
@@ -682,6 +746,9 @@
       "related": null,
       "familyPrompt": "_____ of the trial is scheduled for Monday.",
       "familyAnswer": "Commencement",
+      "formSlips": {
+        "commencement": "commencement เป็นคำนาม (การเริ่มต้น) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ commence"
+      },
       "clozeAnswer": "commence",
       "pronunciation": "cuh-MENCE"
     },
@@ -707,6 +774,10 @@
       "related": null,
       "familyPrompt": "The main _____ is stated in the final paragraph.",
       "familyAnswer": "conclusion",
+      "formSlips": {
+        "conclusion": "conclusion เป็นคำนาม (ข้อสรุป / การยุติ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ conclude",
+        "conclusive": "conclusive เป็นคำคุณศัพท์ (ที่สรุปได้ชัด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ conclude"
+      },
       "clozeAnswer": "conclude",
       "pronunciation": "con-CLUDE"
     },
@@ -732,6 +803,9 @@
       "related": null,
       "familyPrompt": "Risk _____ must be completed before the practical.",
       "familyAnswer": "assessment",
+      "formSlips": {
+        "assessment": "assessment เป็นคำนาม (การประเมิน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ assess"
+      },
       "clozeAnswer": "assess",
       "pronunciation": "uh-SESS"
     },
@@ -757,6 +831,10 @@
       "related": null,
       "familyPrompt": "Further _____ is needed to confirm the peak identity.",
       "familyAnswer": "analysis",
+      "formSlips": {
+        "analysis": "analysis เป็นคำนาม (การวิเคราะห์) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ analyse",
+        "analytical": "analytical เป็นคำคุณศัพท์ (ที่เกี่ยวกับการวิเคราะห์) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ analyse"
+      },
       "clozeAnswer": "analysed",
       "pronunciation": "AN-uh-lize"
     },
@@ -782,6 +860,10 @@
       "related": "significant-substantial",
       "familyPrompt": "The _____ of this change is still unclear.",
       "familyAnswer": "significance",
+      "formSlips": {
+        "significance": "significance เป็นคำนาม (นัยสำคัญ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ significant",
+        "significantly": "significantly เป็นคำวิเศษณ์ (อย่างมีนัยสำคัญ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ significant"
+      },
       "clozeAnswer": "significant",
       "pronunciation": "sig-NIF-i-kuhnt"
     },
@@ -806,6 +888,9 @@
       "related": "prior-subsequent",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "subsequently": "subsequently เป็นคำวิเศษณ์ (หลังจากนั้น) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ subsequent"
+      },
       "clozeAnswer": "Subsequent",
       "pronunciation": "SUB-si-kwuhnt"
     },
@@ -831,6 +916,10 @@
       "related": "prior-subsequent",
       "familyPrompt": "Safety takes _____ over speed in this procedure.",
       "familyAnswer": "priority",
+      "formSlips": {
+        "priority": "priority เป็นคำนาม (ความสำคัญอันดับก่อน) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ prior",
+        "prioritise": "prioritise เป็นกริยา (จัดลำดับความสำคัญ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ prior"
+      },
       "clozeAnswer": "prior",
       "pronunciation": "PRY-or"
     },
@@ -856,6 +945,10 @@
       "related": null,
       "familyPrompt": "_____ the reaction by adding the enzyme.",
       "familyAnswer": "Initiate",
+      "formSlips": {
+        "initially": "initially เป็นคำวิเศษณ์ (ในตอนแรก) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ initial",
+        "initiate": "initiate เป็นกริยา (เริ่มต้น) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ initial"
+      },
       "clozeAnswer": "initial",
       "pronunciation": "i-NISH-uhl"
     },
@@ -881,6 +974,10 @@
       "related": "consequently-therefore",
       "familyPrompt": "A possible _____ is underestimation of the true value.",
       "familyAnswer": "consequence",
+      "formSlips": {
+        "consequence": "consequence เป็นคำนาม (ผลที่ตามมา) แต่โจทย์ถามหาคำวิเศษณ์ คำตอบคือ consequently",
+        "consequent": "consequent เป็นคำคุณศัพท์ (ที่เป็นผลตามมา) แต่โจทย์ถามหาคำวิเศษณ์ คำตอบคือ consequently"
+      },
       "clozeAnswer": "consequently",
       "pronunciation": "CON-si-kwuhnt-lee"
     },
@@ -906,6 +1003,9 @@
       "related": "significant-substantial",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "substantially": "substantially เป็นคำวิเศษณ์ (อย่างมากพอสมควร) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ substantial"
+      },
       "clozeAnswer": "substantial",
       "pronunciation": "sub-STAN-shuhl"
     },
@@ -931,6 +1031,10 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "essentially": "essentially เป็นคำวิเศษณ์ (โดยพื้นฐาน) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ essential",
+        "essence": "essence เป็นคำนาม (สาระสำคัญ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ essential"
+      },
       "clozeAnswer": "essential",
       "pronunciation": "i-SEN-shuhl"
     },
@@ -956,6 +1060,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "inherently": "inherently เป็นคำวิเศษณ์ (โดยธรรมชาติ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ inherent"
+      },
       "clozeAnswer": "inherent",
       "pronunciation": "in-HEHR-uhnt"
     },
@@ -981,6 +1088,9 @@
       "related": "attenuate-inhibit",
       "familyPrompt": "_____ of the pathogen is a classic vaccine strategy.",
       "familyAnswer": "Attenuation",
+      "formSlips": {
+        "attenuation": "attenuation เป็นคำนาม (การทำให้อ่อนลง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ attenuate"
+      },
       "clozeAnswer": "attenuate",
       "pronunciation": "uh-TEN-yoo-ate"
     },
@@ -1006,6 +1116,10 @@
       "related": "attenuate-inhibit",
       "familyPrompt": "The zone of _____ was measured in millimetres.",
       "familyAnswer": "inhibition",
+      "formSlips": {
+        "inhibition": "inhibition เป็นคำนาม (การยับยั้ง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ inhibit",
+        "inhibitor": "inhibitor เป็นคำนาม (สารยับยั้ง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ inhibit"
+      },
       "clozeAnswer": "inhibit",
       "pronunciation": "in-HIB-it"
     },
@@ -1031,6 +1145,10 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "facilitation": "facilitation เป็นคำนาม (การอำนวยให้ง่ายขึ้น) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ facilitate",
+        "facilitator": "facilitator เป็นคำนาม (ผู้หรือสิ่งที่อำนวยให้ง่ายขึ้น) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ facilitate"
+      },
       "clozeAnswer": "facilitates",
       "pronunciation": "fuh-SIL-i-tate"
     },
@@ -1056,6 +1174,9 @@
       "related": null,
       "familyPrompt": "Flavour _____ was greatest at 80 °C.",
       "familyAnswer": "enhancement",
+      "formSlips": {
+        "enhancement": "enhancement เป็นคำนาม (การเสริมให้ดีหรือแรงขึ้น) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ enhance"
+      },
       "clozeAnswer": "enhance",
       "pronunciation": "en-HAHNCE"
     },
@@ -1081,6 +1202,9 @@
       "related": "omit-exclude",
       "familyPrompt": "This _____ may have biased the count downwards.",
       "familyAnswer": "omission",
+      "formSlips": {
+        "omission": "omission เป็นคำนาม (การละไว้ / สิ่งที่ไม่ได้ใส่) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ omit"
+      },
       "clozeAnswer": "omits",
       "pronunciation": "oh-MIT"
     },
@@ -1106,6 +1230,9 @@
       "related": null,
       "familyPrompt": "In the _____ step, the sample was cooled on ice.",
       "familyAnswer": "preceding",
+      "formSlips": {
+        "precedent": "precedent เป็นคำนาม (บรรทัดฐาน / สิ่งที่เกิดขึ้นมาก่อน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ precede"
+      },
       "clozeAnswer": "precedes",
       "pronunciation": "pri-SEED"
     },
@@ -1131,6 +1258,10 @@
       "related": null,
       "familyPrompt": "_____ heat will denature the enzyme.",
       "familyAnswer": "Excessive",
+      "formSlips": {
+        "excess": "excess เป็นคำนาม (ปริมาณที่เกิน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ exceed",
+        "excessive": "excessive เป็นคำคุณศัพท์ (ที่มากเกินไป) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ exceed"
+      },
       "clozeAnswer": "exceed",
       "pronunciation": "ik-SEED"
     },
@@ -1156,6 +1287,9 @@
       "related": null,
       "familyPrompt": "A dietary _____ was applied during the trial.",
       "familyAnswer": "restriction",
+      "formSlips": {
+        "restriction": "restriction เป็นคำนาม (ข้อจำกัด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ restrict"
+      },
       "clozeAnswer": "restricted",
       "pronunciation": "ri-STRICT"
     },
@@ -1181,6 +1315,9 @@
       "related": "obtain-acquire",
       "familyPrompt": "Data _____ took longer than planned.",
       "familyAnswer": "acquisition",
+      "formSlips": {
+        "acquisition": "acquisition เป็นคำนาม (การได้มา) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ acquire"
+      },
       "clozeAnswer": "acquired",
       "pronunciation": "uh-QUIRE"
     },
@@ -1206,6 +1343,10 @@
       "related": null,
       "familyPrompt": "A _____ of this compound is used as a standard.",
       "familyAnswer": "derivative",
+      "formSlips": {
+        "derivation": "derivation เป็นคำนาม (การได้มาจาก / ที่มา) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ derive",
+        "derivative": "derivative เป็นคำคุณศัพท์หรือคำนาม (ที่อนุพัทธ์มา / สารอนุพันธ์) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ derive"
+      },
       "clozeAnswer": "derived",
       "pronunciation": "di-RIVE"
     },
@@ -1231,6 +1372,10 @@
       "related": null,
       "familyPrompt": "This is an _____ example of product inhibition.",
       "familyAnswer": "illustrative",
+      "formSlips": {
+        "illustration": "illustration เป็นคำนาม (ตัวอย่างประกอบ / ภาพประกอบ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ illustrate",
+        "illustrative": "illustrative เป็นคำคุณศัพท์ (ที่ใช้ยกตัวอย่างให้เห็นภาพ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ illustrate"
+      },
       "clozeAnswer": "illustrates",
       "pronunciation": "IL-uh-strate"
     },
@@ -1256,6 +1401,10 @@
       "related": null,
       "familyPrompt": "The _____ in this unit is on safe laboratory practice.",
       "familyAnswer": "emphasis",
+      "formSlips": {
+        "emphasis": "emphasis เป็นคำนาม (การเน้น / จุดเน้น) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ emphasise",
+        "emphatic": "emphatic เป็นคำคุณศัพท์ (ที่เน้นอย่างชัด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ emphasise"
+      },
       "clozeAnswer": "emphasise",
       "pronunciation": "EM-fuh-size"
     },
@@ -1281,6 +1430,10 @@
       "related": null,
       "familyPrompt": "Further _____ was requested by the marker.",
       "familyAnswer": "clarification",
+      "formSlips": {
+        "clarification": "clarification เป็นคำนาม (การทำให้ชัดเจน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ clarify",
+        "clear": "clear เป็นคำคุณศัพท์ (ที่ชัดเจน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ clarify"
+      },
       "clozeAnswer": "clarify",
       "pronunciation": "CLA-ri-fy"
     },
@@ -1306,6 +1459,9 @@
       "related": null,
       "familyPrompt": "An alternative _____ is that the assay lacked power.",
       "familyAnswer": "interpretation",
+      "formSlips": {
+        "interpretation": "interpretation เป็นคำนาม (การตีความ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ interpret"
+      },
       "clozeAnswer": "interpret",
       "pronunciation": "in-TER-pret"
     },
@@ -1331,6 +1487,10 @@
       "related": null,
       "familyPrompt": "This outcome was not _____.",
       "familyAnswer": "predictable",
+      "formSlips": {
+        "prediction": "prediction เป็นคำนาม (คำทำนาย) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ predict",
+        "predictable": "predictable เป็นคำคุณศัพท์ (ที่ทำนายได้) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ predict"
+      },
       "clozeAnswer": "predicts",
       "pronunciation": "pri-DICT"
     },
@@ -1356,6 +1516,9 @@
       "related": "confirm-verify",
       "familyPrompt": "_____ by PCR is still required.",
       "familyAnswer": "Confirmation",
+      "formSlips": {
+        "confirmation": "confirmation เป็นคำนาม (การยืนยัน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ confirm"
+      },
       "clozeAnswer": "confirm",
       "pronunciation": "con-FIRM"
     },
@@ -1381,6 +1544,10 @@
       "related": null,
       "familyPrompt": "Make a clear _____ between accuracy and precision.",
       "familyAnswer": "distinction",
+      "formSlips": {
+        "distinction": "distinction เป็นคำนาม (ข้อแตกต่าง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ distinguish",
+        "distinct": "distinct เป็นคำคุณศัพท์ (ที่แตกต่างอย่างชัด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ distinguish"
+      },
       "clozeAnswer": "distinguish",
       "pronunciation": "di-STING-gwish"
     },
@@ -1406,6 +1573,10 @@
       "related": null,
       "familyPrompt": "Species _____ took two days.",
       "familyAnswer": "identification",
+      "formSlips": {
+        "identification": "identification เป็นคำนาม (การระบุ / การจำแนก) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ identify",
+        "identifiable": "identifiable เป็นคำคุณศัพท์ (ที่ระบุได้) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ identify"
+      },
       "clozeAnswer": "identify",
       "pronunciation": "i-DEN-ti-fy"
     },
@@ -1456,6 +1627,9 @@
       "related": "outline-summarise",
       "familyPrompt": "A one-page _____ is enough for the appendix.",
       "familyAnswer": "summary",
+      "formSlips": {
+        "summary": "summary เป็นคำนาม (บทสรุป) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ summarise"
+      },
       "clozeAnswer": "summarises",
       "pronunciation": "SUM-uh-rize"
     },
@@ -1481,6 +1655,9 @@
       "related": null,
       "familyPrompt": "No suitable _____ was available on the day.",
       "familyAnswer": "substitute",
+      "formSlips": {
+        "substitution": "substitution เป็นคำนาม (การใช้แทน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ substitute"
+      },
       "clozeAnswer": "substituted",
       "pronunciation": "SUB-sti-tyoot"
     },
@@ -1506,6 +1683,10 @@
       "related": null,
       "familyPrompt": "This is only partial _____ for the lost activity.",
       "familyAnswer": "compensation",
+      "formSlips": {
+        "compensation": "compensation เป็นคำนาม (การชดเชย) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ compensate",
+        "compensatory": "compensatory เป็นคำคุณศัพท์ (ที่ใช้ชดเชย) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ compensate"
+      },
       "clozeAnswer": "compensate",
       "pronunciation": "COM-pen-sate"
     },
@@ -1531,6 +1712,10 @@
       "related": null,
       "familyPrompt": "Lipid oxidation is a major _____ to off-flavour.",
       "familyAnswer": "contributor",
+      "formSlips": {
+        "contribution": "contribution เป็นคำนาม (ส่วนที่ทำให้เกิด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ contribute",
+        "contributor": "contributor เป็นคำนาม (ผู้หรือสิ่งที่มีส่วนทำให้เกิด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ contribute"
+      },
       "clozeAnswer": "contribute",
       "pronunciation": "con-TRIB-yoot"
     },
@@ -1556,6 +1741,9 @@
       "related": null,
       "familyPrompt": "Daily _____ in pH were recorded.",
       "familyAnswer": "fluctuations",
+      "formSlips": {
+        "fluctuation": "fluctuation เป็นคำนาม (ความผันผวน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ fluctuate"
+      },
       "clozeAnswer": "fluctuated",
       "pronunciation": "FLUK-choo-ate"
     },
@@ -1581,6 +1769,10 @@
       "related": null,
       "familyPrompt": "The _____ of the two methods was acceptable.",
       "familyAnswer": "consistency",
+      "formSlips": {
+        "consistency": "consistency เป็นคำนาม (ความสอดคล้อง / ความคงเส้นคงวา) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ consistent",
+        "consistently": "consistently เป็นคำวิเศษณ์ (อย่างคงเส้นคงวา) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ consistent"
+      },
       "clozeAnswer": "consistent",
       "pronunciation": "con-SIS-tuhnt"
     },
@@ -1606,6 +1798,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "discrepant": "discrepant เป็นคำคุณศัพท์ (ที่ไม่ตรงกัน) แต่โจทย์ถามหาคำนาม คำตอบคือ discrepancy"
+      },
       "clozeAnswer": "discrepancy",
       "pronunciation": "di-SKREP-uhn-see"
     },
@@ -1631,6 +1826,9 @@
       "related": null,
       "familyPrompt": "The authors _____ that pH is the main factor.",
       "familyAnswer": "hypothesise",
+      "formSlips": {
+        "hypothesise": "hypothesise เป็นกริยา (ตั้งสมมติฐาน) แต่โจทย์ถามหาคำนาม คำตอบคือ hypothesis"
+      },
       "clozeAnswer": "hypothesis",
       "pronunciation": "hy-POTH-i-sis"
     },
@@ -1656,6 +1854,10 @@
       "related": null,
       "familyPrompt": "These results _____ a need for tighter temperature control.",
       "familyAnswer": "imply",
+      "formSlips": {
+        "imply": "imply เป็นกริยา (สื่อเป็นนัย) แต่โจทย์ถามหาคำนาม คำตอบคือ implication",
+        "implied": "implied เป็นกริยาหรือคำคุณศัพท์ (ที่สื่อเป็นนัย / ที่เป็นนัย) แต่โจทย์ถามหาคำนาม คำตอบคือ implication"
+      },
       "clozeAnswer": "implication",
       "pronunciation": "im-pli-CAY-shuhn"
     },
@@ -1681,6 +1883,10 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "limit": "limit เป็นกริยาหรือคำนาม (จำกัด / ขีดจำกัด) แต่โจทย์ถามหาคำนาม คำตอบคือ limitation",
+        "limited": "limited เป็นคำคุณศัพท์หรือกริยา (ที่ถูกจำกัด) แต่โจทย์ถามหาคำนาม คำตอบคือ limitation"
+      },
       "clozeAnswer": "limitation",
       "pronunciation": "lim-i-TAY-shuhn"
     },
@@ -1706,6 +1912,9 @@
       "related": null,
       "familyPrompt": "A _____ weakness is the lack of a true blank.",
       "familyAnswer": "methodological",
+      "formSlips": {
+        "methodological": "methodological เป็นคำคุณศัพท์ (ที่เกี่ยวกับระเบียบวิธี) แต่โจทย์ถามหาคำนาม คำตอบคือ methodology"
+      },
       "clozeAnswer": "methodology",
       "pronunciation": "meth-uh-DOL-uh-jee"
     },
@@ -1731,6 +1940,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "phenomenal": "phenomenal เป็นคำคุณศัพท์ (ที่น่าทึ่ง / ที่เป็นปรากฏการณ์) แต่โจทย์ถามหาคำนาม คำตอบคือ phenomenon"
+      },
       "clozeAnswer": "phenomenon",
       "pronunciation": "fuh-NOM-uh-non"
     },
@@ -1756,6 +1968,9 @@
       "related": null,
       "familyPrompt": "The _____ of this test to food safety is clear.",
       "familyAnswer": "relevance",
+      "formSlips": {
+        "relevance": "relevance เป็นคำนาม (ความเกี่ยวข้องโดยตรง) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ relevant"
+      },
       "clozeAnswer": "relevant",
       "pronunciation": "REL-uh-vuhnt"
     },
@@ -1781,6 +1996,10 @@
       "related": "valid-reliable",
       "familyPrompt": "We still need to _____ the new assay against the reference method.",
       "familyAnswer": "validate",
+      "formSlips": {
+        "validity": "validity เป็นคำนาม (ความถูกต้องน่าเชื่อถือ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ valid",
+        "validate": "validate เป็นกริยา (ทำให้ใช้ได้ / ตรวจสอบว่าใช้ได้) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ valid"
+      },
       "clozeAnswer": "valid",
       "pronunciation": "VAL-id"
     },
@@ -1806,6 +2025,10 @@
       "related": "valid-reliable",
       "familyPrompt": "The _____ of the counts improved after staff training.",
       "familyAnswer": "reliability",
+      "formSlips": {
+        "reliability": "reliability เป็นคำนาม (ความเชื่อถือได้) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ reliable",
+        "reliably": "reliably เป็นคำวิเศษณ์ (อย่างเชื่อถือได้) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ reliable"
+      },
       "clozeAnswer": "reliable",
       "pronunciation": "ri-LY-uh-buhl"
     },
@@ -1831,6 +2054,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "negligibly": "negligibly เป็นคำวิเศษณ์ (น้อยจนไม่นับ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ negligible"
+      },
       "clozeAnswer": "negligible",
       "pronunciation": "NEG-li-juh-buhl"
     },
@@ -1856,6 +2082,10 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "tentatively": "tentatively เป็นคำวิเศษณ์ (อย่างยังไม่สรุปแน่นอน) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ tentative",
+        "tentativeness": "tentativeness เป็นคำนาม (ความยังไม่สรุปแน่นอน) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ tentative"
+      },
       "clozeAnswer": "tentative",
       "pronunciation": "TEN-tuh-tiv"
     },
@@ -1881,6 +2111,10 @@
       "related": "explicit-implicit",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "explicitly": "explicitly เป็นคำวิเศษณ์ (อย่างชัดเจนโดยตรง) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ explicit",
+        "explicitness": "explicitness เป็นคำนาม (ความที่กล่าวไว้ชัดเจน) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ explicit"
+      },
       "clozeAnswer": "explicit",
       "pronunciation": "ik-SPLIS-it"
     },
@@ -1906,6 +2140,10 @@
       "related": "explicit-implicit",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "implicitly": "implicitly เป็นคำวิเศษณ์ (เป็นนัย) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ implicit",
+        "implication": "implication เป็นคำนาม (นัย / ข้อสืบเนื่อง) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ implicit"
+      },
       "clozeAnswer": "implicit",
       "pronunciation": "im-PLIS-it"
     },
@@ -1931,6 +2169,9 @@
       "related": null,
       "familyPrompt": "The _____ of bench space was uneven.",
       "familyAnswer": "allocation",
+      "formSlips": {
+        "allocation": "allocation เป็นคำนาม (การจัดสรร) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ allocate"
+      },
       "clozeAnswer": "allocated",
       "pronunciation": "AL-uh-cate"
     },
@@ -1956,6 +2197,9 @@
       "related": null,
       "familyPrompt": "A _____ of the raw counts is in Appendix A.",
       "familyAnswer": "compilation",
+      "formSlips": {
+        "compilation": "compilation เป็นคำนาม (สิ่งที่รวบรวมจัดทำ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ compile"
+      },
       "clozeAnswer": "compiled",
       "pronunciation": "cuhm-PILE"
     },
@@ -1981,6 +2225,10 @@
       "related": null,
       "familyPrompt": "Solvent _____ was repeated twice.",
       "familyAnswer": "extraction",
+      "formSlips": {
+        "extraction": "extraction เป็นคำนาม (การสกัด / การดึงออกมา) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ extract",
+        "extractable": "extractable เป็นคำคุณศัพท์ (ที่สกัดได้) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ extract"
+      },
       "clozeAnswer": "extracted",
       "pronunciation": "ik-STRACT"
     },
@@ -2006,6 +2254,9 @@
       "related": null,
       "familyPrompt": "This _____ is only valid if the blank is stable.",
       "familyAnswer": "inference",
+      "formSlips": {
+        "inference": "inference เป็นคำนาม (ข้ออนุมาน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ infer"
+      },
       "clozeAnswer": "infer",
       "pronunciation": "in-FER"
     },
@@ -2031,6 +2282,9 @@
       "related": null,
       "familyPrompt": "A brief _____ of the sample size is needed.",
       "familyAnswer": "justification",
+      "formSlips": {
+        "justification": "justification เป็นคำนาม (เหตุผลสนับสนุน) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ justify"
+      },
       "clozeAnswer": "justify",
       "pronunciation": "JUS-ti-fy"
     },
@@ -2056,6 +2310,9 @@
       "related": "modify-transform",
       "familyPrompt": "A minor _____ reduced the run time.",
       "familyAnswer": "modification",
+      "formSlips": {
+        "modification": "modification เป็นคำนาม (การดัดแปลงเล็กน้อย) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ modify"
+      },
       "clozeAnswer": "modified",
       "pronunciation": "MOD-i-fy"
     },
@@ -2106,6 +2363,10 @@
       "related": null,
       "familyPrompt": "Keep the delay to a _____.",
       "familyAnswer": "minimum",
+      "formSlips": {
+        "minimum": "minimum เป็นคำนาม (ค่าต่ำสุด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ minimise",
+        "minimal": "minimal เป็นคำคุณศัพท์ (ที่น้อยที่สุด) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ minimise"
+      },
       "clozeAnswer": "minimise",
       "pronunciation": "MIN-i-mize"
     },
@@ -2131,6 +2392,9 @@
       "related": "confirm-verify",
       "familyPrompt": "Independent _____ of the counts is recommended.",
       "familyAnswer": "verification",
+      "formSlips": {
+        "verification": "verification เป็นคำนาม (การตรวจสอบความถูกต้อง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ verify"
+      },
       "clozeAnswer": "verified",
       "pronunciation": "VE-ri-fy"
     },
@@ -2206,6 +2470,9 @@
       "related": "modify-transform",
       "familyPrompt": "This _____ is not reversible on cooling.",
       "familyAnswer": "transformation",
+      "formSlips": {
+        "transformation": "transformation เป็นคำนาม (การเปลี่ยนรูปอย่างสิ้นเชิง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ transform"
+      },
       "clozeAnswer": "transforms",
       "pronunciation": "trans-FORM"
     },
@@ -2231,6 +2498,9 @@
       "related": null,
       "familyPrompt": "Late _____ will not be marked.",
       "familyAnswer": "submission",
+      "formSlips": {
+        "submission": "submission เป็นคำนาม (การส่งอย่างเป็นทางการ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ submit"
+      },
       "clozeAnswer": "submitted",
       "pronunciation": "sub-MIT"
     },
@@ -2256,6 +2526,9 @@
       "related": null,
       "familyPrompt": "Complete _____ of activity was not achieved.",
       "familyAnswer": "restoration",
+      "formSlips": {
+        "restoration": "restoration เป็นคำนาม (การทำให้กลับสู่สภาพเดิม) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ restore"
+      },
       "clozeAnswer": "restore",
       "pronunciation": "ri-STORE"
     },
@@ -2281,6 +2554,9 @@
       "related": null,
       "familyPrompt": "There is a strict _____ on open flames in this room.",
       "familyAnswer": "prohibition",
+      "formSlips": {
+        "prohibition": "prohibition เป็นคำนาม (ข้อห้าม) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ prohibit"
+      },
       "clozeAnswer": "prohibited",
       "pronunciation": "pruh-HIB-it"
     },
@@ -2306,6 +2582,10 @@
       "related": null,
       "familyPrompt": "A sticky _____ was left on the glassware.",
       "familyAnswer": "residue",
+      "formSlips": {
+        "residue": "residue เป็นคำนาม (สิ่งตกค้าง) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ residual",
+        "residually": "residually เป็นคำวิเศษณ์ (อย่างตกค้าง) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ residual"
+      },
       "clozeAnswer": "Residual",
       "pronunciation": "ri-ZIJ-oo-uhl"
     },
@@ -2355,6 +2635,9 @@
       "related": null,
       "familyPrompt": "There was little _____ between replicates.",
       "familyAnswer": "variation",
+      "formSlips": {
+        "vary": "vary เป็นกริยา (แปรผัน) แต่โจทย์ถามหาคำนาม คำตอบคือ variable"
+      },
       "clozeAnswer": "variable",
       "pronunciation": "VAIR-ee-uh-buhl"
     },
@@ -2380,6 +2663,10 @@
       "related": null,
       "familyPrompt": "Gram-positive rods were _____ in the smear.",
       "familyAnswer": "predominant",
+      "formSlips": {
+        "predominantly": "predominantly เป็นคำวิเศษณ์ (เป็นส่วนใหญ่) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ predominant",
+        "predominance": "predominance เป็นคำนาม (ความเป็นส่วนใหญ่) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ predominant"
+      },
       "clozeAnswer": "predominant",
       "pronunciation": "pri-DOM-i-nuhnt"
     },
@@ -2405,6 +2692,10 @@
       "related": "conventional-novel",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "conventionally": "conventionally เป็นคำวิเศษณ์ (ตามวิธีที่ใช้กันทั่วไป) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ conventional",
+        "convention": "convention เป็นคำนาม (ธรรมเนียม / วิธีที่ใช้กันทั่วไป) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ conventional"
+      },
       "clozeAnswer": "conventional",
       "pronunciation": "con-VEN-shuh-nuhl"
     },
@@ -2430,6 +2721,10 @@
       "related": "conventional-novel",
       "familyPrompt": "The _____ of the approach is its shorter run time.",
       "familyAnswer": "novelty",
+      "formSlips": {
+        "novelty": "novelty เป็นคำนาม (ความแปลกใหม่) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ novel",
+        "novelly": "novelly เป็นคำวิเศษณ์ (อย่างแปลกใหม่) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ novel"
+      },
       "clozeAnswer": "novel",
       "pronunciation": "NOV-uhl"
     },
@@ -2455,6 +2750,9 @@
       "related": null,
       "familyPrompt": "No further _____ was required.",
       "familyAnswer": "intervention",
+      "formSlips": {
+        "intervention": "intervention เป็นคำนาม (การเข้าแทรก / การแทรกแซง) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ intervene"
+      },
       "clozeAnswer": "intervene",
       "pronunciation": "in-ter-VEEN"
     },
@@ -2480,6 +2778,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "revelation": "revelation เป็นคำนาม (สิ่งที่ถูกเปิดเผย) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ reveal"
+      },
       "clozeAnswer": "revealed",
       "pronunciation": "ri-VEEL"
     },
@@ -2505,6 +2806,10 @@
       "related": "omit-exclude",
       "familyPrompt": "The _____ criteria are listed in Table 2.",
       "familyAnswer": "exclusion",
+      "formSlips": {
+        "exclusion": "exclusion เป็นคำนาม (การตัดออก) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ exclude",
+        "exclusive": "exclusive เป็นคำคุณศัพท์ (ที่ตัดผู้อื่นออก / เฉพาะ) แต่โจทย์ขึ้นต้นด้วย to แปลว่าถามหากริยา คำตอบคือ exclude"
+      },
       "clozeAnswer": "excluded",
       "pronunciation": "ik-SKLOOD"
     },
@@ -2530,6 +2835,9 @@
       "related": "inoculum-isolate",
       "familyPrompt": "_____ the plate with a sterile loop.",
       "familyAnswer": "Inoculate",
+      "formSlips": {
+        "inoculate": "inoculate เป็นกริยา (หยอดหัวเชื้อ / ปลูกเชื้อ) แต่โจทย์ถามหาคำนาม คำตอบคือ inoculum"
+      },
       "clozeAnswer": "inoculum",
       "pronunciation": "i-NOK-yuh-luhm"
     },
@@ -2555,6 +2863,10 @@
       "related": null,
       "familyPrompt": "The laboratory strain is relatively _____.",
       "familyAnswer": "avirulent",
+      "formSlips": {
+        "virulent": "virulent เป็นคำคุณศัพท์ (ที่ก่อโรคได้รุนแรง) แต่โจทย์ถามหาคำนาม คำตอบคือ virulence",
+        "avirulent": "avirulent เป็นคำคุณศัพท์ (ที่ไม่ก่อโรค) แต่โจทย์ถามหาคำนาม คำตอบคือ virulence"
+      },
       "clozeAnswer": "virulence",
       "pronunciation": "VI-ruh-luhns"
     },
@@ -2580,6 +2892,9 @@
       "related": "sensitivity-specificity",
       "familyPrompt": "The isolate was _____ to gentamicin.",
       "familyAnswer": "susceptible",
+      "formSlips": {
+        "susceptible": "susceptible เป็นคำคุณศัพท์ (ที่ไวต่อยาหรือต่อการติดเชื้อ) แต่โจทย์ถามหาคำนาม คำตอบคือ susceptibility"
+      },
       "clozeAnswer": "susceptibility",
       "pronunciation": "suh-sep-tuh-BIL-i-tee"
     },
@@ -2629,6 +2944,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "fastidiously": "fastidiously เป็นคำวิเศษณ์ (อย่างเลี้ยงยาก) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ fastidious"
+      },
       "clozeAnswer": "fastidious",
       "pronunciation": "fa-STID-ee-uhs"
     },
@@ -2654,6 +2972,9 @@
       "related": null,
       "familyPrompt": "The isolate was strongly _____ on blood agar.",
       "familyAnswer": "haemolytic",
+      "formSlips": {
+        "haemolytic": "haemolytic เป็นคำคุณศัพท์ (ที่ทำให้เม็ดเลือดแดงแตก) แต่โจทย์ถามหาคำนาม คำตอบคือ haemolysis"
+      },
       "clozeAnswer": "haemolysis",
       "pronunciation": "hee-MOL-i-sis"
     },
@@ -2703,6 +3024,9 @@
       "related": "colonisation-contamination",
       "familyPrompt": "The organism can _____ medical devices.",
       "familyAnswer": "colonise",
+      "formSlips": {
+        "colonise": "colonise เป็นกริยา (เข้าอาศัยและเจริญ) แต่โจทย์ถามหาคำนาม คำตอบคือ colonisation"
+      },
       "clozeAnswer": "colonisation",
       "pronunciation": "col-uh-ny-SA-tion"
     },
@@ -2728,6 +3052,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "opportunist": "opportunist เป็นคำนาม (เชื้อหรือสิ่งที่ฉวยโอกาส) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ opportunistic"
+      },
       "clozeAnswer": "opportunistic",
       "pronunciation": "op-uh-too-NIS-tic"
     },
@@ -2776,6 +3103,9 @@
       "related": "aseptic-contamination",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "asepsis": "asepsis เป็นคำนาม (ภาวะปลอดเชื้อ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ aseptic"
+      },
       "clozeAnswer": "Aseptic",
       "pronunciation": "ay-SEP-tic"
     },
@@ -2874,6 +3204,10 @@
       "related": null,
       "familyPrompt": "_____ media help fastidious organisms to grow.",
       "familyAnswer": "Enriched",
+      "formSlips": {
+        "enrich": "enrich เป็นกริยา (เพิ่มจำนวนเชื้อเป้าหมาย) แต่โจทย์ถามหาคำนาม คำตอบคือ enrichment",
+        "enriched": "enriched เป็นกริยาหรือคำคุณศัพท์ (ที่ถูกเพิ่มจำนวนแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ enrichment"
+      },
       "clozeAnswer": "enrichment",
       "pronunciation": "en-RICH-muhnt"
     },
@@ -2899,6 +3233,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "selective": "selective เป็นคำคุณศัพท์ (แบบเลือก / ที่ยอมให้บางอย่างเจริญ) แต่โจทย์ถามหาคำนาม คำตอบคือ selective medium"
+      },
       "clozeAnswer": "selective medium",
       "pronunciation": "se-LEC-tive MEE-dee-uhm"
     },
@@ -2924,6 +3261,9 @@
       "related": null,
       "familyPrompt": "Heat treatment reduced _____ by two log units.",
       "familyAnswer": "viability",
+      "formSlips": {
+        "viability": "viability เป็นคำนาม (ความมีชีวิตและเจริญได้) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ viable"
+      },
       "clozeAnswer": "viable",
       "pronunciation": "VY-uh-buhl"
     },
@@ -2949,6 +3289,9 @@
       "related": "facultative-anaerobe",
       "familyPrompt": "The culture was grown under _____ conditions.",
       "familyAnswer": "anaerobic",
+      "formSlips": {
+        "anaerobic": "anaerobic เป็นคำคุณศัพท์ (ที่เจริญโดยไม่มีออกซิเจน) แต่โจทย์ถามหาคำนาม คำตอบคือ anaerobe"
+      },
       "clozeAnswer": "anaerobic",
       "pronunciation": "AN-uh-robe"
     },
@@ -2999,6 +3342,10 @@
       "related": "sensitivity-specificity",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "specific": "specific เป็นคำคุณศัพท์ (ที่จำเพาะ) แต่โจทย์ถามหาคำนาม คำตอบคือ specificity",
+        "specifically": "specifically เป็นคำวิเศษณ์ (อย่างจำเพาะ) แต่โจทย์ถามหาคำนาม คำตอบคือ specificity"
+      },
       "clozeAnswer": "specificity",
       "pronunciation": "spess-i-FIS-i-tee"
     },
@@ -3023,6 +3370,9 @@
       "related": "sensitivity-specificity",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "sensitive": "sensitive เป็นคำคุณศัพท์ (ที่ไว) แต่โจทย์ถามหาคำนาม คำตอบคือ sensitivity"
+      },
       "clozeAnswer": "sensitivity",
       "pronunciation": "sen-si-TIV-i-tee"
     },
@@ -3048,6 +3398,9 @@
       "related": "coagulase-coagulation",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "coagulase-positive": "coagulase-positive เป็นคำคุณศัพท์ (ที่ให้ผลบวกต่อโคอะกูเลส) แต่โจทย์ถามหาคำนาม คำตอบคือ coagulase"
+      },
       "clozeAnswer": "coagulase",
       "pronunciation": "coh-AG-yuh-laze"
     },
@@ -3073,6 +3426,9 @@
       "related": null,
       "familyPrompt": "An antibody can act as an _____.",
       "familyAnswer": "opsonin",
+      "formSlips": {
+        "opsonise": "opsonise เป็นกริยา (เคลือบเชื้อให้ถูกกินได้ง่ายขึ้น) แต่โจทย์ถามหาคำนาม คำตอบคือ opsonisation"
+      },
       "clozeAnswer": "Opsonisation",
       "pronunciation": "op-so-ni-SA-tion"
     },
@@ -3171,6 +3527,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "complementary": "complementary เป็นคำคุณศัพท์ (ที่เสริมกัน / ที่เกี่ยวกับระบบคอมพลีเมนต์) แต่โจทย์ถามหาคำนาม คำตอบคือ complement"
+      },
       "clozeAnswer": "Complement",
       "pronunciation": "COM-pli-muhnt"
     },
@@ -3196,6 +3555,9 @@
       "related": "opsonisation-phagocytosis",
       "familyPrompt": "Neutrophils are professional _____.",
       "familyAnswer": "phagocytes",
+      "formSlips": {
+        "phagocytic": "phagocytic เป็นคำคุณศัพท์ (ที่เกี่ยวกับการกลืนกิน) แต่โจทย์ถามหาคำนาม คำตอบคือ phagocytosis"
+      },
       "clozeAnswer": "phagocytosis",
       "pronunciation": "fag-uh-sy-TOH-sis"
     },
@@ -3220,6 +3582,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "hypersensitive": "hypersensitive เป็นคำคุณศัพท์ (ที่ตอบสนองไวเกิน) แต่โจทย์ถามหาคำนาม คำตอบคือ hypersensitivity"
+      },
       "clozeAnswer": "hypersensitivity",
       "pronunciation": "hy-per-sen-si-TIV-i-tee"
     },
@@ -3293,6 +3658,10 @@
       "related": "tolerance-autoimmunity",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "tolerant": "tolerant เป็นคำคุณศัพท์ (ที่ทนต่อแอนติเจน) แต่โจทย์ถามหาคำนาม คำตอบคือ tolerance",
+        "tolerise": "tolerise เป็นกริยา (ทำให้ทนต่อแอนติเจน) แต่โจทย์ถามหาคำนาม คำตอบคือ tolerance"
+      },
       "clozeAnswer": "tolerance",
       "pronunciation": "TOL-uh-ruhns"
     },
@@ -3318,6 +3687,9 @@
       "related": "tolerance-autoimmunity",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "autoimmune": "autoimmune เป็นคำคุณศัพท์ (ที่ต่อต้านตนเอง) แต่โจทย์ถามหาคำนาม คำตอบคือ autoimmunity"
+      },
       "clozeAnswer": "autoimmunity",
       "pronunciation": "aw-toh-i-MYOO-ni-tee"
     },
@@ -3368,6 +3740,10 @@
       "related": null,
       "familyPrompt": "The antiserum can _____ the toxin in vitro.",
       "familyAnswer": "neutralise",
+      "formSlips": {
+        "neutralise": "neutralise เป็นกริยา (ทำให้เป็นกลาง / ยับยั้งฤทธิ์) แต่โจทย์ถามหาคำนาม คำตอบคือ neutralisation",
+        "neutralising": "neutralising เป็นกริยาหรือคำคุณศัพท์ (ที่ยับยั้งฤทธิ์) แต่โจทย์ถามหาคำนาม คำตอบคือ neutralisation"
+      },
       "clozeAnswer": "Neutralising",
       "pronunciation": "new-truh-ly-SA-tion"
     },
@@ -3418,6 +3794,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "antigen-presenting": "antigen-presenting เป็นคำคุณศัพท์ (ที่นำเสนอแอนติเจน) แต่โจทย์ถามหาคำนาม คำตอบคือ antigen presentation"
+      },
       "clozeAnswer": "antigen presentation",
       "pronunciation": "AN-ti-jen pre-zen-TAY-shuhn"
     },
@@ -3442,6 +3821,9 @@
       "related": null,
       "familyPrompt": "_____ cells are cleared by phagocytes.",
       "familyAnswer": "Apoptotic",
+      "formSlips": {
+        "apoptotic": "apoptotic เป็นคำคุณศัพท์ (ที่เกี่ยวกับการตายแบบโปรแกรม) แต่โจทย์ถามหาคำนาม คำตอบคือ apoptosis"
+      },
       "clozeAnswer": "apoptosis",
       "pronunciation": "ap-op-TOH-sis"
     },
@@ -3490,6 +3872,10 @@
       "related": "innate-adaptive",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "adapt": "adapt เป็นกริยา (ปรับตัว) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ adaptive",
+        "adaptation": "adaptation เป็นคำนาม (การปรับตัว) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ adaptive"
+      },
       "clozeAnswer": "adaptive",
       "pronunciation": "uh-DAP-tiv"
     },
@@ -3514,6 +3900,9 @@
       "related": "tolerance-autoimmunity",
       "familyPrompt": "The lymphocytes became _____ after repeated stimulation without costimulation.",
       "familyAnswer": "anergic",
+      "formSlips": {
+        "anergic": "anergic เป็นคำคุณศัพท์ (ที่ไม่ตอบสนองต่อแอนติเจน) แต่โจทย์ถามหาคำนาม คำตอบคือ anergy"
+      },
       "clozeAnswer": "anergy",
       "pronunciation": "AN-er-jee"
     },
@@ -3539,6 +3928,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "clone": "clone เป็นคำนาม (โคลน / กลุ่มเซลล์จากต้นกำเนิดเดียว) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ monoclonal"
+      },
       "clozeAnswer": "monoclonal",
       "pronunciation": "mon-uh-CLOH-nuhl"
     },
@@ -3564,6 +3956,9 @@
       "related": "cytokine-chemotaxis",
       "familyPrompt": "The chemokine is a _____ signal for the cells.",
       "familyAnswer": "chemotactic",
+      "formSlips": {
+        "chemotactic": "chemotactic เป็นคำคุณศัพท์ (ที่เกี่ยวกับการเคลื่อนที่เข้าหรือหนีสารเคมี) แต่โจทย์ถามหาคำนาม คำตอบคือ chemotaxis"
+      },
       "clozeAnswer": "chemotaxis",
       "pronunciation": "kee-moh-TAX-is"
     },
@@ -3589,6 +3984,10 @@
       "related": "attenuate-inhibit",
       "familyPrompt": "Live vaccines are made by _____ of the wild-type organism.",
       "familyAnswer": "attenuation",
+      "formSlips": {
+        "attenuate": "attenuate เป็นกริยา (ทำเชื้อให้โรคอ่อนลง) แต่โจทย์ถามหาคำนาม คำตอบคือ attenuation",
+        "attenuated": "attenuated เป็นกริยาหรือคำคุณศัพท์ (ที่ถูกทำให้อ่อนลง) แต่โจทย์ถามหาคำนาม คำตอบคือ attenuation"
+      },
       "clozeAnswer": "attenuated",
       "pronunciation": "uh-ten-yoo-AY-shuhn"
     },
@@ -3614,6 +4013,10 @@
       "related": "transpiration-stomata",
       "familyPrompt": "Water _____ through the stomata when they are open.",
       "familyAnswer": "transpires",
+      "formSlips": {
+        "transpire": "transpire เป็นกริยา (คายน้ำ) แต่โจทย์ถามหาคำนาม คำตอบคือ transpiration",
+        "transpirational": "transpirational เป็นคำคุณศัพท์ (ที่เกี่ยวกับการคายน้ำ) แต่โจทย์ถามหาคำนาม คำตอบคือ transpiration"
+      },
       "clozeAnswer": "transpiration",
       "pronunciation": "tran-spi-RAY-shuhn"
     },
@@ -3638,6 +4041,9 @@
       "related": null,
       "familyPrompt": "_____ tissue remains able to divide.",
       "familyAnswer": "Meristematic",
+      "formSlips": {
+        "meristematic": "meristematic เป็นคำคุณศัพท์ (ที่เป็นเนื้อเยื่อเจริญ) แต่โจทย์ถามหาคำนาม คำตอบคือ meristem"
+      },
       "clozeAnswer": "meristem",
       "pronunciation": "MER-i-stem"
     },
@@ -3663,6 +4069,9 @@
       "related": "osmoregulation-homeostasis",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "osmoregulatory": "osmoregulatory เป็นคำคุณศัพท์ (ที่ควบคุมสมดุลน้ำและสารละลาย) แต่โจทย์ถามหาคำนาม คำตอบคือ osmoregulation"
+      },
       "clozeAnswer": "osmoregulation",
       "pronunciation": "oz-moh-reg-yuh-LAY-shuhn"
     },
@@ -3688,6 +4097,9 @@
       "related": "transpiration-stomata",
       "familyPrompt": "_____ conductance falls when the plant is drought-stressed.",
       "familyAnswer": "Stomatal",
+      "formSlips": {
+        "stomatal": "stomatal เป็นคำคุณศัพท์ (ที่เกี่ยวกับปากใบ) แต่โจทย์ถามหาคำนาม คำตอบคือ stomata"
+      },
       "clozeAnswer": "stomata",
       "pronunciation": "STOH-muh-tuh"
     },
@@ -3712,6 +4124,9 @@
       "related": "osmoregulation-homeostasis",
       "familyPrompt": "This is a _____ response to a rise in temperature.",
       "familyAnswer": "homeostatic",
+      "formSlips": {
+        "homeostatic": "homeostatic เป็นคำคุณศัพท์ (ที่คงตัวภายในร่างกาย) แต่โจทย์ถามหาคำนาม คำตอบคือ homeostasis"
+      },
       "clozeAnswer": "homeostasis",
       "pronunciation": "hoh-mee-oh-STAY-sis"
     },
@@ -3782,6 +4197,9 @@
       "related": null,
       "familyPrompt": "Flowering in this species is under _____ control.",
       "familyAnswer": "photoperiodic",
+      "formSlips": {
+        "photoperiodic": "photoperiodic เป็นคำคุณศัพท์ (ที่ตอบสนองต่อช่วงแสง) แต่โจทย์ถามหาคำนาม คำตอบคือ photoperiod"
+      },
       "clozeAnswer": "photoperiod",
       "pronunciation": "foh-toh-PEER-ee-uhd"
     },
@@ -3806,6 +4224,9 @@
       "related": "turgor-cuticle",
       "familyPrompt": "Well-watered cells become _____.",
       "familyAnswer": "turgid",
+      "formSlips": {
+        "turgid": "turgid เป็นคำคุณศัพท์ (ที่เต่ง) แต่โจทย์ถามหาคำนาม คำตอบคือ turgor"
+      },
       "clozeAnswer": "turgor",
       "pronunciation": "TUR-guh"
     },
@@ -3879,6 +4300,9 @@
       "related": null,
       "familyPrompt": "_____ cells give the stem its rigidity.",
       "familyAnswer": "Lignified",
+      "formSlips": {
+        "lignified": "lignified เป็นกริยาหรือคำคุณศัพท์ (ที่สะสมลิกนินแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ lignification"
+      },
       "clozeAnswer": "Lignification",
       "pronunciation": "lig-ni-fi-CAY-shuhn"
     },
@@ -3903,6 +4327,9 @@
       "related": "diploid-gamete",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "diploidy": "diploidy เป็นคำนาม (ภาวะที่มีโครโมโซมสองชุด) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ diploid"
+      },
       "clozeAnswer": "diploid",
       "pronunciation": "DIP-loyd"
     },
@@ -3953,6 +4380,10 @@
       "related": null,
       "familyPrompt": "The two species are _____ distinct.",
       "familyAnswer": "morphologically",
+      "formSlips": {
+        "morphological": "morphological เป็นคำคุณศัพท์ (ที่เกี่ยวกับรูปร่างลักษณะ) แต่โจทย์ถามหาคำนาม คำตอบคือ morphology",
+        "morphologically": "morphologically เป็นคำวิเศษณ์ (ในทางรูปร่างลักษณะ) แต่โจทย์ถามหาคำนาม คำตอบคือ morphology"
+      },
       "clozeAnswer": "morphology",
       "pronunciation": "mor-PHOL-uh-jee"
     },
@@ -4001,6 +4432,9 @@
       "related": null,
       "familyPrompt": "This is a _____ relationship: both partners gain.",
       "familyAnswer": "mutualistic",
+      "formSlips": {
+        "mutualistic": "mutualistic เป็นคำคุณศัพท์ (ที่ได้ประโยชน์ร่วมกัน) แต่โจทย์ถามหาคำนาม คำตอบคือ mutualism"
+      },
       "clozeAnswer": "mutualism",
       "pronunciation": "MYOO-choo-uh-liz-uhm"
     },
@@ -4051,6 +4485,10 @@
       "related": "xylem-phloem",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "translocate": "translocate เป็นกริยา (ลำเลียงสารอาหาร) แต่โจทย์ถามหาคำนาม คำตอบคือ translocation",
+        "translocated": "translocated เป็นกริยาหรือคำคุณศัพท์ (ที่ถูกลำเลียงแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ translocation"
+      },
       "clozeAnswer": "Translocation",
       "pronunciation": "trans-loh-CAY-shuhn"
     },
@@ -4075,6 +4513,9 @@
       "related": "turgor-cuticle",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "cuticular": "cuticular เป็นคำคุณศัพท์ (ที่เกี่ยวกับชั้นคิวติเคิล) แต่โจทย์ถามหาคำนาม คำตอบคือ cuticle"
+      },
       "clozeAnswer": "cuticle",
       "pronunciation": "KYOO-ti-kuhl"
     },
@@ -4123,6 +4564,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "abscise": "abscise เป็นกริยา (หลุดร่วง) แต่โจทย์ถามหาคำนาม คำตอบคือ abscission"
+      },
       "clozeAnswer": "abscission zone",
       "pronunciation": "ab-SISH-uhn"
     },
@@ -4148,6 +4592,10 @@
       "related": "denaturation-coagulation",
       "familyPrompt": "The enzyme was _____ at 80 °C and lost activity.",
       "familyAnswer": "denatured",
+      "formSlips": {
+        "denature": "denature เป็นกริยา (ทำให้เสียสภาพธรรมชาติ) แต่โจทย์ถามหาคำนาม คำตอบคือ denaturation",
+        "denatured": "denatured เป็นกริยาหรือคำคุณศัพท์ (ที่เสียสภาพธรรมชาติแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ denaturation"
+      },
       "clozeAnswer": "denaturation",
       "pronunciation": "dee-nay-chuh-RAY-shuhn"
     },
@@ -4172,6 +4620,9 @@
       "related": null,
       "familyPrompt": "Haem iron is more _____ than non-haem iron.",
       "familyAnswer": "bioavailable",
+      "formSlips": {
+        "bioavailable": "bioavailable เป็นคำคุณศัพท์ (ที่ร่างกายดูดซึมและใช้ได้) แต่โจทย์ถามหาคำนาม คำตอบคือ bioavailability"
+      },
       "clozeAnswer": "bioavailability",
       "pronunciation": "by-oh-uh-vay-luh-BIL-i-tee"
     },
@@ -4221,6 +4672,10 @@
       "related": "gelatinisation-retrogradation",
       "familyPrompt": "The granules _____ at about 65 °C in this starch.",
       "familyAnswer": "gelatinise",
+      "formSlips": {
+        "gelatinise": "gelatinise เป็นกริยา (เกิดเจลาติไนเซชัน) แต่โจทย์ถามหาคำนาม คำตอบคือ gelatinisation",
+        "gelatinised": "gelatinised เป็นกริยาหรือคำคุณศัพท์ (ที่เกิดเจลาติไนเซชันแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ gelatinisation"
+      },
       "clozeAnswer": "gelatinisation",
       "pronunciation": "je-lat-i-ny-SA-tion"
     },
@@ -4269,6 +4724,9 @@
       "related": "emulsion-coalescence",
       "familyPrompt": "Lecithin can _____ oil in water.",
       "familyAnswer": "emulsify",
+      "formSlips": {
+        "emulsify": "emulsify เป็นกริยา (ทำเป็นอิมัลชัน) แต่โจทย์ถามหาคำนาม คำตอบคือ emulsion"
+      },
       "clozeAnswer": "emulsion",
       "pronunciation": "i-MUL-shuhn"
     },
@@ -4293,6 +4751,9 @@
       "related": "rancidity-peroxidation",
       "familyPrompt": "The oil smelled _____ after two weeks at room temperature.",
       "familyAnswer": "rancid",
+      "formSlips": {
+        "rancid": "rancid เป็นคำคุณศัพท์ (ที่หืน) แต่โจทย์ถามหาคำนาม คำตอบคือ rancidity"
+      },
       "clozeAnswer": "rancidity",
       "pronunciation": "ran-SID-i-tee"
     },
@@ -4318,6 +4779,9 @@
       "related": "antioxidant-free-radical",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "antioxidative": "antioxidative เป็นคำคุณศัพท์ (ที่ต้านออกซิเดชัน) แต่โจทย์ถามหาคำนาม คำตอบคือ antioxidant"
+      },
       "clozeAnswer": "antioxidants",
       "pronunciation": "an-tee-OX-i-duhnt"
     },
@@ -4343,6 +4807,10 @@
       "related": "hydrolysis-reducing-sugar",
       "familyPrompt": "_____ rancidity releases free fatty acids.",
       "familyAnswer": "Hydrolytic",
+      "formSlips": {
+        "hydrolyse": "hydrolyse เป็นกริยา (แยกพันธะด้วยน้ำ) แต่โจทย์ถามหาคำนาม คำตอบคือ hydrolysis",
+        "hydrolytic": "hydrolytic เป็นคำคุณศัพท์ (ที่เกี่ยวกับไฮโดรลิซิส) แต่โจทย์ถามหาคำนาม คำตอบคือ hydrolysis"
+      },
       "clozeAnswer": "hydrolysis",
       "pronunciation": "hy-DROL-i-sis"
     },
@@ -4368,6 +4836,9 @@
       "related": "maillard-caramelisation",
       "familyPrompt": "The sugar began to _____ at 160 °C.",
       "familyAnswer": "caramelise",
+      "formSlips": {
+        "caramelise": "caramelise เป็นกริยา (ทำให้น้ำตาลเป็นคาราเมล) แต่โจทย์ถามหาคำนาม คำตอบคือ caramelisation"
+      },
       "clozeAnswer": "Caramelisation",
       "pronunciation": "ca-ruh-mel-eye-SA-tion"
     },
@@ -4392,6 +4863,9 @@
       "related": "gelatinisation-retrogradation",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "retrograde": "retrograde เป็นกริยาหรือคำคุณศัพท์ (จัดเรียงใหม่ / ที่เกิดรีโทรเกรเดชัน) แต่โจทย์ถามหาคำนาม คำตอบคือ retrogradation"
+      },
       "clozeAnswer": "retrogradation",
       "pronunciation": "ret-roh-gruh-DAY-shuhn"
     },
@@ -4417,6 +4891,9 @@
       "related": "rancidity-peroxidation",
       "familyPrompt": "The _____ value is one measure of early oxidation.",
       "familyAnswer": "peroxide",
+      "formSlips": {
+        "peroxidise": "peroxidise เป็นกริยา (เกิดเปอร์ออกซิเดชัน) แต่โจทย์ถามหาคำนาม คำตอบคือ peroxidation"
+      },
       "clozeAnswer": "peroxidation",
       "pronunciation": "per-ox-i-DAY-shuhn"
     },
@@ -4442,6 +4919,10 @@
       "related": "hydrogenation-unsaturated",
       "familyPrompt": "_____ fats are usually firmer at room temperature.",
       "familyAnswer": "Hydrogenated",
+      "formSlips": {
+        "hydrogenate": "hydrogenate เป็นกริยา (เติมไฮโดรเจน) แต่โจทย์ถามหาคำนาม คำตอบคือ hydrogenation",
+        "hydrogenated": "hydrogenated เป็นกริยาหรือคำคุณศัพท์ (ที่ถูกเติมไฮโดรเจนแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ hydrogenation"
+      },
       "clozeAnswer": "hydrogenation",
       "pronunciation": "hy-droj-uh-NAY-shuhn"
     },
@@ -4492,6 +4973,9 @@
       "related": "carotenoid-polyphenol",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "polyphenolic": "polyphenolic เป็นคำคุณศัพท์ (ที่เป็นโพลีฟีนอล) แต่โจทย์ถามหาคำนาม คำตอบคือ polyphenol"
+      },
       "clozeAnswer": "polyphenols",
       "pronunciation": "pol-ee-FEE-nol"
     },
@@ -4541,6 +5025,9 @@
       "related": null,
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "glycaemia": "glycaemia เป็นคำนาม (ระดับน้ำตาลในเลือด) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ glycaemic"
+      },
       "clozeAnswer": "glycaemic",
       "pronunciation": "gly-SEE-mic"
     },
@@ -4566,6 +5053,10 @@
       "related": null,
       "familyPrompt": "The milk was _____ with vitamin D.",
       "familyAnswer": "fortified",
+      "formSlips": {
+        "fortify": "fortify เป็นกริยา (เสริมสารอาหาร) แต่โจทย์ถามหาคำนาม คำตอบคือ fortification",
+        "fortified": "fortified เป็นกริยาหรือคำคุณศัพท์ (ที่ถูกเสริมสารอาหารแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ fortification"
+      },
       "clozeAnswer": "Fortification",
       "pronunciation": "for-ti-fi-CAY-shuhn"
     },
@@ -4590,6 +5081,9 @@
       "related": "amphiphilic-hydrophobic",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "amphiphile": "amphiphile เป็นคำนาม (โมเลกุลที่มีทั้งส่วนชอบน้ำและไม่ชอบน้ำ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ amphiphilic"
+      },
       "clozeAnswer": "amphiphilic",
       "pronunciation": "am-fi-FIL-ic"
     },
@@ -4688,6 +5182,10 @@
       "related": null,
       "familyPrompt": "The _____ of these flavour compounds is high at oven temperature.",
       "familyAnswer": "volatility",
+      "formSlips": {
+        "volatility": "volatility เป็นคำนาม (ความระเหยง่าย) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ volatile",
+        "volatilise": "volatilise เป็นกริยา (ทำให้ระเหย) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ volatile"
+      },
       "clozeAnswer": "volatile",
       "pronunciation": "VOL-uh-tile"
     },
@@ -4713,6 +5211,10 @@
       "related": "hydrogenation-unsaturated",
       "familyPrompt": "_____ of the fatty-acid chain increases the risk of oxidation.",
       "familyAnswer": "Unsaturation",
+      "formSlips": {
+        "unsaturation": "unsaturation เป็นคำนาม (ภาวะไม่อิ่มตัว / การมีพันธะคู่) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ unsaturated",
+        "saturate": "saturate เป็นกริยา (ทำให้อิ่มตัว) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ unsaturated"
+      },
       "clozeAnswer": "unsaturated",
       "pronunciation": "un-SACH-uh-ray-tid"
     },
@@ -4738,6 +5240,10 @@
       "related": "denaturation-coagulation",
       "familyPrompt": "The milk _____ after acid was added.",
       "familyAnswer": "coagulated",
+      "formSlips": {
+        "coagulate": "coagulate เป็นกริยา (จับตัวเป็นก้อน) แต่โจทย์ถามหาคำนาม คำตอบคือ coagulation",
+        "coagulated": "coagulated เป็นกริยาหรือคำคุณศัพท์ (ที่จับตัวเป็นก้อนแล้ว) แต่โจทย์ถามหาคำนาม คำตอบคือ coagulation"
+      },
       "clozeAnswer": "coagulation",
       "pronunciation": "coh-ag-yuh-LAY-shuhn"
     },
@@ -4786,6 +5292,10 @@
       "related": "amphiphilic-hydrophobic",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "hydrophobicity": "hydrophobicity เป็นคำนาม (ความไม่ชอบน้ำ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ hydrophobic",
+        "hydrophobe": "hydrophobe เป็นคำนาม (สารหรือส่วนที่ไม่ชอบน้ำ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ hydrophobic"
+      },
       "clozeAnswer": "Hydrophobic",
       "pronunciation": "hy-druh-FOH-bic"
     },
@@ -4811,6 +5321,10 @@
       "related": null,
       "familyPrompt": "The fat _____ in a more stable form after tempering.",
       "familyAnswer": "crystallised",
+      "formSlips": {
+        "crystallise": "crystallise เป็นกริยา (ตกผลึก) แต่โจทย์ถามหาคำนาม คำตอบคือ crystallisation",
+        "crystalline": "crystalline เป็นคำคุณศัพท์ (ที่เป็นผลึก) แต่โจทย์ถามหาคำนาม คำตอบคือ crystallisation"
+      },
       "clozeAnswer": "crystallisation",
       "pronunciation": "cris-tuh-ly-SA-tion"
     },
@@ -4835,6 +5349,9 @@
       "related": "water-activity-hygroscopic",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "hygroscopicity": "hygroscopicity เป็นคำนาม (ความสามารถในการดูดความชื้นจากอากาศ) แต่โจทย์ถามหาคำคุณศัพท์ คำตอบคือ hygroscopic"
+      },
       "clozeAnswer": "hygroscopic",
       "pronunciation": "hy-gruh-SCOP-ic"
     },
@@ -4860,6 +5377,9 @@
       "related": "gelatinisation-retrogradation",
       "familyPrompt": null,
       "familyAnswer": null,
+      "formSlips": {
+        "amylose-rich": "amylose-rich เป็นคำคุณศัพท์ (ที่มีอะไมโลสสูง) แต่โจทย์ถามหาคำนาม คำตอบคือ amylose"
+      },
       "clozeAnswer": "amylose",
       "pronunciation": "AM-i-lohs"
     },
@@ -4885,6 +5405,10 @@
       "related": "bioavailability-digestibility",
       "familyPrompt": "Raw starch is less _____ than cooked starch.",
       "familyAnswer": "digestible",
+      "formSlips": {
+        "digestible": "digestible เป็นคำคุณศัพท์ (ที่ย่อยได้) แต่โจทย์ถามหาคำนาม คำตอบคือ digestibility",
+        "digest": "digest เป็นกริยา (ย่อย) แต่โจทย์ถามหาคำนาม คำตอบคือ digestibility"
+      },
       "clozeAnswer": "digestibility",
       "pronunciation": "dy-jes-tuh-BIL-i-tee"
     },
@@ -4935,6 +5459,10 @@
       "related": null,
       "familyPrompt": "Citrate can _____ calcium in solution.",
       "familyAnswer": "chelate",
+      "formSlips": {
+        "chelate": "chelate เป็นกริยาหรือคำนาม (จับไอออนแบบตะกร้อ / สารคีเลต) แต่โจทย์ถามหาคำนาม คำตอบคือ chelation",
+        "chelating": "chelating เป็นกริยาหรือคำคุณศัพท์ (ที่จับไอออนแบบตะกร้อ) แต่โจทย์ถามหาคำนาม คำตอบคือ chelation"
+      },
       "clozeAnswer": "chelation",
       "pronunciation": "kee-LAY-shuhn"
     },
@@ -4960,6 +5488,10 @@
       "related": null,
       "familyPrompt": "The sauce became more _____ as it cooled.",
       "familyAnswer": "viscous",
+      "formSlips": {
+        "viscous": "viscous เป็นคำคุณศัพท์ (ที่หนืด) แต่โจทย์ถามหาคำนาม คำตอบคือ viscosity",
+        "viscoelastic": "viscoelastic เป็นคำคุณศัพท์ (ที่ทั้งหนืดและยืดหยุ่น) แต่โจทย์ถามหาคำนาม คำตอบคือ viscosity"
+      },
       "clozeAnswer": "viscosity",
       "pronunciation": "vis-COS-i-tee"
     },

@@ -272,7 +272,6 @@ def formal():
         example="Cell density was calculated from the mean colony count.",
         collocation="calculate the density",
         family=["calculate", "calculation", "calculated"],
-        accepted=["calculation"],
         familyPrompt="Show each _____ clearly in the results table.",
         familyAnswer="calculation",
         hint="calculus = a small stone once used for counting → work out the number",
