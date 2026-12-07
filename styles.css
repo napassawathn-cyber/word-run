@@ -472,6 +472,25 @@ label.lab {
 }
 .weak-list .w { font-weight: 700; }
 .weak-list .d { color: var(--muted); font-size: 13px; }
+.weak-list .t { color: var(--accent); font-size: 13px; margin-top: 4px; }
+
+.review-scroll {
+  max-height: calc(100dvh - 280px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 8px;
+}
+.review-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding-top: 8px;
+  margin-left: -20px;
+  margin-right: -20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-shadow: 0 -12px 16px var(--bg);
+}
 
 .install ol { padding-left: 20px; color: var(--text); }
 .install li { margin-bottom: 10px; }

@@ -571,6 +571,9 @@
         "calculation",
         "calculated"
       ],
+      "accepted": [
+        "calculation"
+      ],
       "hint": "calculus = a small stone once used for counting → work out the number",
       "picture": "none",
       "pictureId": null,

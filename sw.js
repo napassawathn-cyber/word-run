@@ -1,5 +1,5 @@
 /* Service worker for รอบวันนี้. Paths are relative to this file so GitHub Pages subpaths work. */
-const CACHE = "word-run-v9";
+const CACHE = "word-run-v10";
 const ASSETS = [
   "./",
   "./index.html",

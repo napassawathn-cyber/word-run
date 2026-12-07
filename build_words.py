@@ -101,6 +101,9 @@ def normalise(card: dict) -> dict:
         "familyPrompt": (card.get("familyPrompt") or "").strip() or None,
         "familyAnswer": (card.get("familyAnswer") or "").strip() or None,
     }
+    accepted = [str(a).strip() for a in (card.get("accepted") or []) if str(a).strip()]
+    if accepted:
+        out["accepted"] = list(dict.fromkeys(accepted))
     if out["category"] == "formal":
         out["picture"] = "none"
         out["pictureId"] = None

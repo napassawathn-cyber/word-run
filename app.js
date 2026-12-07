@@ -46,6 +46,19 @@
     const day = String(d.getDate()).padStart(2, "0");
     return `${y}-${m}-${day}`;
   }
+  const REVIEW_SEEN_KEY = "word-run-daily-review";
+  function reviewSeenToday() {
+    try { return localStorage.getItem(REVIEW_SEEN_KEY) === todayKey(); }
+    catch { return false; }
+  }
+  function markReviewSeen() {
+    try { localStorage.setItem(REVIEW_SEEN_KEY, todayKey()); }
+    catch { /* private mode may block storage */ }
+  }
+  function clearReviewSeen() {
+    try { localStorage.removeItem(REVIEW_SEEN_KEY); }
+    catch { /* ignore */ }
+  }
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -579,6 +592,7 @@
     await saveUsage();
   }
   async function resetAllLocalData() {
+    clearReviewSeen();
     const db = await openDb();
     const tx = db.transaction(["progress", "meta"], "readwrite");
     tx.objectStore("progress").clear();
@@ -601,6 +615,7 @@
     state.flash = "ลบความคืบหน้าบนเครื่องนี้แล้ว คำทั้งหมดกลับไปเป็นคำใหม่";
   }
   async function resetToday() {
+    clearReviewSeen();
     const today = todayKey();
     const snap = await getMeta("dailySnapshot");
     state.run = null;
@@ -1228,6 +1243,32 @@
   }
 
   /* ---------- Game setup / checking ---------- */
+  function renderDailyReview(run) {
+    const section = (label, ids) => {
+      const words = (ids || []).map((id) => state.byId.get(id)).filter(Boolean);
+      if (!words.length) return "";
+      return `<p class="kicker" style="margin-top:12px">${esc(label)}</p>
+        <ul class="weak-list">${words.map((w) => `<li>
+          <div class="w">${esc(w.word)}</div>
+          <div class="d">${esc(w.definition || "")}</div>
+          ${w.thai ? `<div class="t">${esc(w.thai)}</div>` : ""}
+        </li>`).join("")}</ul>`;
+    };
+    const n = (run.newIds || []).length + (run.reviewIds || []).length;
+    $app().innerHTML = `
+      ${topbar({ left: backBtn("กลับ", "home") })}
+      <h1>ทบทวนคำวันนี้</h1>
+      <p class="sub">ดูความหมายสั้น ๆ ก่อนเริ่มรอบ  ${n} คำ</p>
+      <div class="review-scroll">
+        ${section("คำใหม่", run.newIds)}
+        ${section("ทบทวน", run.reviewIds)}
+      </div>
+      <div class="review-actions">
+        <button class="btn" data-act="review-start">เริ่มรอบ</button>
+        <button class="btn ghost" data-act="review-skip">ข้าม</button>
+        <p class="foot-note">หน้านี้ขึ้นครั้งเดียวต่อวัน บนเครื่องนี้</p>
+      </div>`;
+  }
   function beginCurrentStep() {
     const run = state.run;
     const step = run.steps[run.index];
@@ -1410,6 +1451,20 @@
     if (!a || a === e || a.includes(" ")) return false;
     return wordForms(word.word).has(a) && wordForms(word.word).has(e);
   }
+  // Meaning-to-word questions (end-of-round challenge) may list extra accepted
+  // forms per card, e.g. calculation for calculate. Not used in cloze/family/
+  // rewrite/spot, which ask for a specific form.
+  function isAcceptedAlt(input, word) {
+    const a = norm(input);
+    if (!a || !word || !Array.isArray(word.accepted)) return false;
+    for (const alt of word.accepted) {
+      if (!alt) continue;
+      if (answersMatch(input, alt)) return true;
+      const forms = wordForms(alt);
+      if (forms.has(a) || forms.has(toUS(a))) return true;
+    }
+    return false;
+  }
   function formHighlight(input, expected) {
     const a = norm(input), e = String(expected);
     let i = 0;
@@ -1528,7 +1583,8 @@
     const expected = word.word;
     const typedOk = answersMatch(input, expected);
     const formSlip = !typedOk && isFormSlip(input, expected, word);
-    const ok = typedOk || formSlip;
+    const acceptedAlt = !typedOk && !formSlip && isAcceptedAlt(input, word);
+    const ok = typedOk || formSlip || acceptedAlt;
     g.checked = true;
     g.correct = ok;
     g.expected = expected;
@@ -1651,6 +1707,13 @@
     if (act === "start") {
       state.run = planRun();
       if (!state.run.newIds.length && !state.run.reviewIds.length) { renderHome(); return; }
+      if (!reviewSeenToday()) { renderDailyReview(state.run); return; }
+      beginCurrentStep();
+      return;
+    }
+    if (act === "review-start" || act === "review-skip") {
+      markReviewSeen();
+      if (!state.run || (!state.run.newIds.length && !state.run.reviewIds.length)) { renderHome(); return; }
       beginCurrentStep();
       return;
     }
