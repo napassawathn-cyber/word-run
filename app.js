@@ -1517,7 +1517,8 @@
     const word = state.byId.get(step.wordId);
     const g = state.game;
     if (!g || (g.checked && g.correct)) return;
-    if (!(step.game === "collocate" && typeof choiceIndex === "number")) liveTyped(g);
+    const pickedChoice = (step.game === "collocate" || step.game === "family") && typeof choiceIndex === "number";
+    if (!pickedChoice) liveTyped(g);
     let expected = word.word;
     let input = (g.typed || "").trim();
     if (step.game === "cloze" || step.game === "listen") expected = word.clozeAnswer || word.word;
@@ -1529,7 +1530,13 @@
         expected = word.clozeAnswer;
       }
     }
-    if (step.game === "family") expected = g.answer;
+    if (step.game === "family") {
+      expected = g.answer;
+      if (typeof choiceIndex === "number") {
+        input = g.options[choiceIndex];
+        g.picked = choiceIndex;
+      }
+    }
     if (step.game === "collocate") {
       expected = word.collocation;
       input = typeof choiceIndex === "number" ? g.options[choiceIndex] : input;
